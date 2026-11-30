@@ -149,6 +149,11 @@
 
 @utility text-balance { text-wrap: balance; }
 
+.platform-hero-title {
+  font-family: "Oswald", "Plus Jakarta Sans", sans-serif;
+  letter-spacing: 0;
+}
+
 /* ============================================================
    Why Choose Us — card micro-animations
    ============================================================ */

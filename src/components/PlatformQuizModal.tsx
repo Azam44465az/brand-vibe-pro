@@ -1,3 +1,4 @@
+import { Button } from "./ui/button";
 import { useEffect, useState } from "react";
 import {
   X,
@@ -140,7 +141,7 @@ export function PlatformQuizModal({ config }: { config: PlatformQuizConfig }) {
       platform: config.platform,
       formats,
       planName: recommendation.name,
-      planPrice: recommendation.priceLabel,
+      ...(!config.fixedPackages ? { planPrice: recommendation.priceLabel } : {}),
     });
   };
 
@@ -336,12 +337,12 @@ export function PlatformQuizModal({ config }: { config: PlatformQuizConfig }) {
                   <div className="font-display mt-1 text-xl font-extrabold sm:text-2xl">
                     {recommendation.name}
                   </div>
-                  <div className="mt-3 flex items-baseline gap-1">
+                  {!config.fixedPackages && <div className="mt-3 flex items-baseline gap-1">
                     <span className="font-display text-3xl font-extrabold text-brand-yellow sm:text-4xl">
                       {recommendation.priceLabel}
                     </span>
-                    {!config.fixedPackages && <span className="text-sm font-semibold text-white/70">/month</span>}
-                  </div>
+                    <span className="text-sm font-semibold text-white/70">/month</span>
+                  </div>}
                 </div>
                 <div className="p-6">
                   <p className="text-sm text-ink/70">{recommendation.summary}</p>
@@ -357,12 +358,9 @@ export function PlatformQuizModal({ config }: { config: PlatformQuizConfig }) {
               </div>
 
               <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-                <button
-                  onClick={bookThis}
-                  className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-brand-blue px-6 py-3.5 text-sm font-semibold text-white shadow-[0_6px_0_0_var(--brand-blue-dark)] transition-all hover:translate-y-0.5 hover:shadow-[0_3px_0_0_var(--brand-blue-dark)]"
-                >
-                  Book this plan <ArrowRight className="h-4 w-4" />
-                </button>
+                <Button onClick={bookThis} className="h-12 flex-1 rounded-full px-6 font-semibold">
+                  {config.fixedPackages ? "Talk to us" : "Book this plan"} <ArrowRight />
+                </Button>
                 <button
                   onClick={() => setStep(0)}
                   className="inline-flex items-center justify-center gap-2 rounded-full border-2 border-ink/10 bg-white px-6 py-3.5 text-sm font-semibold text-ink transition-colors hover:border-ink/25"

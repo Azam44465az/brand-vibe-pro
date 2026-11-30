@@ -27,3 +27,8 @@
 
 # Call-to-action band imagery
 - [x] Use the sunlit studio couch photo as the full background of the closing CTA on Home, Instagram and YouTube, matching the See plans card with readable overlaid text and consistent controls.
+
+# Hidden prices and aligned platform openings
+- [x] Hide prices on Instagram and YouTube cards, comparisons and quiz-to-booking flow; use Talk to us.
+- [x] Align both opening sections with the homepage’s blue background, bold typography and minimal creator photos.
+- [x] Verify desktop/mobile appearance and package booking.

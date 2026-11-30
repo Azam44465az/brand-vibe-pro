@@ -1,7 +1,7 @@
 import { Check, CheckCircle2, ArrowRight, ChevronDown } from "lucide-react";
 import { Button } from "./ui/button";
 import { openBookingModal } from "./BookingModal";
-import { priceLabel, youtubeComparison, youtubePlans } from "../lib/youtube-pricing";
+import { youtubeComparison, youtubePlans } from "../lib/youtube-pricing";
 
 export function YouTubePricing() {
   return (
@@ -19,10 +19,8 @@ export function YouTubePricing() {
                   <h3 className="font-display text-3xl font-extrabold tracking-normal sm:text-4xl">{plan.name}</h3>
                   <p className="mt-3 min-h-[3rem] text-base">{plan.tagline}</p>
                   <p className="mt-2 text-xs font-semibold text-hero-muted">{plan.audience}</p>
-                  <p className="mt-7 font-display text-6xl font-extrabold tracking-normal">{plan.price === null ? "Custom" : `$${plan.price.toLocaleString("en-US")}`}</p>
-                  <p className="mt-2 h-5 text-sm text-hero-muted">{plan.price === null ? "Tailored to your content volume" : "per month"}</p>
-                  <Button variant={featured ? "default" : "outline"} onClick={() => openBookingModal({ platform: "YouTube", planName: plan.name, planPrice: priceLabel(plan.price) })} className={`mt-7 h-12 w-full max-w-xs rounded-md font-bold ${featured ? "" : "border-foreground/25 bg-background/60 text-foreground hover:bg-background"}`}>
-                    {featured ? "Talk to us" : "Get started"} <ArrowRight />
+                  <Button variant={featured ? "default" : "outline"} onClick={() => openBookingModal({ platform: "YouTube", planName: plan.name })} className={`mt-7 h-12 w-full max-w-xs rounded-md font-bold ${featured ? "" : "border-foreground/25 bg-background/60 text-foreground hover:bg-background"}`}>
+                    Talk to us <ArrowRight />
                   </Button>
                 </div>
                 <div className="mt-8 border-t border-foreground/10 pt-7">
@@ -44,7 +42,7 @@ export function YouTubePricing() {
           <div className="overflow-x-auto pb-6">
             <table className="w-full min-w-[640px] border-collapse text-left text-sm">
               <caption className="sr-only">YouTube package comparison</caption>
-              <thead><tr><th scope="col" className="w-[40%] border-b border-border p-4">Feature</th>{youtubePlans.map((plan) => <th scope="col" key={plan.name} className="w-[30%] border-b border-border p-4"><span className="block font-bold">{plan.name}</span><span className="mt-1 block font-normal text-muted-foreground">{priceLabel(plan.price)}</span></th>)}</tr></thead>
+              <thead><tr><th scope="col" className="w-[40%] border-b border-border p-4">Feature</th>{youtubePlans.map((plan) => <th scope="col" key={plan.name} className="w-[30%] border-b border-border p-4"><span className="block font-bold">{plan.name}</span></th>)}</tr></thead>
               {youtubeComparison.map((section) => (
                 <tbody key={section.title}>
                   <tr><th colSpan={3} className="bg-muted px-4 py-3 text-xs font-bold text-foreground">{section.title}</th></tr>
