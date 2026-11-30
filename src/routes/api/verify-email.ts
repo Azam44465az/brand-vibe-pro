@@ -1,3 +1,4 @@
+
 import { createFileRoute } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/api/verify-email")({
@@ -26,6 +27,8 @@ export const Route = createFileRoute("/api/verify-email")({
           const apiKey = process.env.ABSTRACT_API_KEY;
 
           if (!apiKey) {
+            console.error("ABSTRACT_API_KEY is missing");
+
             return Response.json({
               valid: false,
               message: "Email verification is temporarily unavailable.",
@@ -33,37 +36,45 @@ export const Route = createFileRoute("/api/verify-email")({
           }
 
           const url = new URL(
-            "https://emailvalidation.abstractapi.com/v1/"
+            "https://emailreputation.abstractapi.com/v1/"
           );
 
-          url.searchParams.set("api_key", apiKey);
           url.searchParams.set("email", email);
 
           const apiResponse = await fetch(url.toString(), {
+            headers: {
+              Authorization: `Bearer ${apiKey}`,
+            },
             signal: AbortSignal.timeout(10000),
           });
-console.log("Abstract API HTTP status:", apiResponse.status);
+
           if (!apiResponse.ok) {
-  const errorDetails = await apiResponse.text();
+            const errorDetails = await apiResponse.text();
 
-  console.error("ABSTRACT API FAILURE:", {
-    status: apiResponse.status,
-    details: errorDetails,
-  });
+            console.error("Abstract API failure:", {
+              status: apiResponse.status,
+              details: errorDetails,
+            });
 
-  return Response.json({
-    valid: false,
-    message: "Email verification service is temporarily unavailable.",
-  }, { status: 503 });
-}
+            return Response.json({
+              valid: false,
+              message: "Unable to verify this email. Please try again.",
+            }, { status: 503 });
+          }
 
           const result = await apiResponse.json();
 
-          const isValidFormat = result.is_valid_format?.value;
-          const isDisposable = result.is_disposable_email?.value;
-          const hasMx = result.is_mx_found?.value;
-          const deliverability = result.deliverability;
-          const suggestion = result.autocorrect || "";
+          const deliverability =
+            result.email_deliverability?.status;
+
+          const formatValid =
+            result.email_deliverability?.is_format_valid;
+
+          const disposable =
+            result.email_quality?.is_disposable;
+
+          const suggestion =
+            result.suggested_correction;
 
           if (suggestion) {
             return Response.json({
@@ -74,40 +85,28 @@ console.log("Abstract API HTTP status:", apiResponse.status);
             });
           }
 
-          if (isValidFormat === false) {
+          if (formatValid === false) {
             return Response.json({
               valid: false,
               message: "This email address format is invalid.",
             });
           }
 
-          if (isDisposable === true) {
+          if (disposable === true) {
             return Response.json({
               valid: false,
               message: "Temporary email addresses are not accepted.",
             });
           }
 
-          if (hasMx === false) {
+          if (deliverability === "undeliverable") {
             return Response.json({
               valid: false,
-              message: "This email domain cannot receive emails.",
+              message: "This email address cannot receive emails.",
             });
           }
 
-          if (deliverability === "UNDELIVERABLE") {
-            return Response.json({
-              valid: false,
-              message: "This email address appears to be undeliverable.",
-            });
-          }
-
-          if (
-            deliverability === "RISKY" ||
-            deliverability === "UNKNOWN" ||
-            isValidFormat == null ||
-            isDisposable == null
-          ) {
+          if (deliverability !== "deliverable") {
             return Response.json({
               valid: false,
               reason: "uncertain",
