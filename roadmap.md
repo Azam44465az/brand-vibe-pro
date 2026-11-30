@@ -44,3 +44,7 @@
 # Lead form flow refinement
 - [x] Ask contact preference last and replace large contact buttons with compact radio choices.
 - [x] Verify both contact choices and back navigation on desktop and mobile.
+
+# Email checks without OTP
+- [x] Add email syntax/domain checks, common typo suggestions and one-click correction.
+- [x] Verify invalid inputs, corrected emails and the completed form on desktop/mobile; mailbox existence is not verified.

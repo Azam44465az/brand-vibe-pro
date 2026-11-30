@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState, type ReactNode, type FormEvent } from "react";
 import { X, CheckCircle2, Sparkles, ArrowRight, ArrowLeft, Calendar, Loader2 } from "lucide-react";
 import { RadioGroup, RadioGroupItem } from "./ui/radio-group";
+import { Button } from "./ui/button";
+import { leadEmailSchema, suggestEmailCorrection } from "../lib/email-validation";
 import { leadContactSchema, leadIdentitySchema } from "../lib/lead-contact";
  
 export type BookingDetail = {
@@ -154,6 +156,7 @@ export function BookingModal({ defaultPlatform }: { defaultPlatform?: string }) 
   const [step, setStep] = useState<Step>(1);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
+  const [emailTouched, setEmailTouched] = useState(false);
   const [creatorProfileLink, setCreatorProfileLink] = useState("");
   const [preferredContactMethod, setPreferredContactMethod] = useState<"Email" | "WhatsApp">("Email");
   const [whatsappNumber, setWhatsappNumber] = useState("");
@@ -189,6 +192,7 @@ export function BookingModal({ defaultPlatform }: { defaultPlatform?: string }) 
       contactSent.current = false;
       setStep(1);
       setError("");
+      setEmailTouched(false);
       setOpen(true);
     };
     window.addEventListener("open-booking", onOpen);
@@ -240,6 +244,7 @@ export function BookingModal({ defaultPlatform }: { defaultPlatform?: string }) 
     if (submitting || step === "done") return;
  
     if (step === 1) {
+      setEmailTouched(true);
       if (!name.trim() || !email.trim() || platforms.length === 0) {
         setError("Please fill in every required field.");
         return;
@@ -295,6 +300,9 @@ export function BookingModal({ defaultPlatform }: { defaultPlatform?: string }) 
  
   const inputClass =
     "w-full rounded-xl border-2 border-ink/10 bg-white px-4 py-3 text-base text-ink outline-none focus:border-ink/40 sm:text-sm";
+  const emailResult = leadEmailSchema.safeParse(email);
+  const emailIssue = emailTouched && !emailResult.success ? emailResult.error.issues[0]?.message : null;
+  const emailSuggestion = emailTouched ? suggestEmailCorrection(email) : null;
  
   return (
     <div className="fixed inset-0 z-[110] flex items-end justify-center sm:items-center sm:p-4">
@@ -394,6 +402,7 @@ export function BookingModal({ defaultPlatform }: { defaultPlatform?: string }) 
                       className={inputClass}
                     />
                   </Field>
+                  <div>
                   <Field label="Email *">
                     <input
                       type="email"
@@ -401,12 +410,26 @@ export function BookingModal({ defaultPlatform }: { defaultPlatform?: string }) 
                       autoComplete="email"
                       autoCapitalize="off"
                       value={email}
-                      onChange={(e) => setEmail(e.target.value)}
+                      onChange={(e) => { setEmail(e.target.value); setEmailTouched(false); setError(""); }}
+                      onBlur={() => setEmailTouched(true)}
+                      aria-invalid={!!emailIssue}
+                      aria-describedby={emailIssue ? "lead-email-feedback" : undefined}
                       placeholder="you@brand.com"
                       maxLength={200}
                       className={inputClass}
                     />
                   </Field>
+                  {emailIssue && (
+                    <div id="lead-email-feedback" className="mt-2 text-sm text-destructive" role="status">
+                      <p>{emailIssue}</p>
+                      {emailSuggestion && (
+                        <Button type="button" variant="link" className="mt-1 h-auto whitespace-normal px-0 py-1 text-left text-primary" onClick={() => { setEmail(emailSuggestion); setError(""); setEmailTouched(true); }}>
+                          Use {emailSuggestion}
+                        </Button>
+                      )}
+                    </div>
+                  )}
+                  </div>
  
                   <Field label="Creator profile link (optional)">
                     <input
