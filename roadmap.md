@@ -36,3 +36,7 @@
 # Restore platform openings
 - [x] Restore the previous Instagram and YouTube opening layouts without undoing hidden prices or Talk to us buttons.
 - [x] Verify both restored openings and booking controls on desktop and mobile.
+
+# Lead contact options
+- [x] Add an optional creator profile link and Email / WhatsApp preference, with Email recommended and a conditional WhatsApp number.
+- [x] Verify validation, outgoing Web3Forms payloads and desktop/mobile form behavior; inbox delivery is not independently verified.

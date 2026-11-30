@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode, type FormEvent } from "react";
 import { X, CheckCircle2, Sparkles, ArrowRight, ArrowLeft, Calendar, Loader2 } from "lucide-react";
+import { Button } from "./ui/button";
+import { leadContactSchema } from "../lib/lead-contact";
  
 export type BookingDetail = {
   platform?: string;
@@ -50,7 +52,6 @@ const TIMEZONES = [
   "AEST / Australia",
 ];
  
-const EMAIL_RE = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
 const TOTAL_STEPS = 3;
  
 type Step = 1 | 2 | 3 | "done";
@@ -58,6 +59,9 @@ type Step = 1 | 2 | 3 | "done";
 export type LeadPayload = {
   name: string;
   email: string;
+  creatorProfileLink: string;
+  preferredContactMethod: "Email" | "WhatsApp";
+  whatsappNumber: string;
   platforms: string[];
   formats: string[];
   goals: string[];
@@ -73,7 +77,7 @@ export type LeadPayload = {
  * Single hand-off point for submissions.
  * "contact" fires when step 1 is completed (so a lead is kept even if they
  * leave later); "complete" fires when the last step is submitted.
- * Nothing is sent anywhere yet — the email delivery is wired in here next.
+ * Submissions are forwarded through the existing Web3Forms destination.
  */
 
 const WEB3FORMS_ACCESS_KEY = "21a70676-252c-48f2-b214-b482fa7a4b62";
@@ -82,6 +86,7 @@ async function sendLead(
   stage: "contact" | "complete",
   payload: LeadPayload
 ): Promise<void> {
+  const contact = leadContactSchema.parse(payload);
   const response = await fetch("https://api.web3forms.com/submit", {
     method: "POST",
     headers: {
@@ -94,8 +99,11 @@ async function sendLead(
         ? "New Website Lead - Contact Details"
         : "New Website Lead - Completed Booking",
       from_name: "Brand Vibe Pro Website",
-      name: payload.name,
-      email: payload.email,
+      name: contact.name,
+      email: contact.email,
+      creator_profile_link: contact.creatorProfileLink || "Not provided",
+      preferred_contact_method: contact.preferredContactMethod,
+      ...(contact.preferredContactMethod === "WhatsApp" ? { whatsapp_number: contact.whatsappNumber } : {}),
       submission_stage: stage,
       platforms: payload.platforms.join(", "),
       formats: payload.formats.join(", "),
@@ -145,6 +153,9 @@ export function BookingModal({ defaultPlatform }: { defaultPlatform?: string }) 
   const [step, setStep] = useState<Step>(1);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
+  const [creatorProfileLink, setCreatorProfileLink] = useState("");
+  const [preferredContactMethod, setPreferredContactMethod] = useState<"Email" | "WhatsApp">("Email");
+  const [whatsappNumber, setWhatsappNumber] = useState("");
   const [platforms, setPlatforms] = useState<string[]>(
     defaultPlatform ? [defaultPlatform] : ["Instagram"],
   );
@@ -209,6 +220,9 @@ export function BookingModal({ defaultPlatform }: { defaultPlatform?: string }) 
   const buildPayload = (): LeadPayload => ({
     name: name.trim(),
     email: email.trim(),
+    creatorProfileLink: creatorProfileLink.trim(),
+    preferredContactMethod,
+    whatsappNumber: preferredContactMethod === "WhatsApp" ? whatsappNumber.trim() : "",
     platforms,
     formats,
     goals,
@@ -229,8 +243,9 @@ export function BookingModal({ defaultPlatform }: { defaultPlatform?: string }) 
         setError("Please fill in every required field.");
         return;
       }
-      if (!EMAIL_RE.test(email.trim())) {
-        setError("Please enter a valid email address.");
+      const validated = leadContactSchema.safeParse(buildPayload());
+      if (!validated.success) {
+        setError(validated.error.issues[0]?.message ?? "Please check your contact details.");
         return;
       }
       setError("");
@@ -387,6 +402,58 @@ export function BookingModal({ defaultPlatform }: { defaultPlatform?: string }) 
                     />
                   </Field>
  
+                  <Field label="Creator profile link (optional)">
+                    <input
+                      type="url"
+                      inputMode="url"
+                      autoCapitalize="off"
+                      autoCorrect="off"
+                      value={creatorProfileLink}
+                      onChange={(e) => setCreatorProfileLink(e.target.value)}
+                      placeholder="https://www.instagram.com/yourprofile"
+                      maxLength={500}
+                      className={inputClass}
+                    />
+                  </Field>
+
+                  <fieldset>
+                    <legend className="mb-2 text-[11px] font-bold uppercase tracking-wider text-ink/60">Preferred contact method</legend>
+                    <div className="grid grid-cols-2 gap-3">
+                      {(["Email", "WhatsApp"] as const).map((method) => (
+                        <Button
+                          key={method}
+                          type="button"
+                          variant="outline"
+                          aria-pressed={preferredContactMethod === method}
+                          onClick={() => { setPreferredContactMethod(method); setError(""); }}
+                          className={`h-auto min-h-16 flex-col gap-1 rounded-lg border-2 px-3 py-3 ${preferredContactMethod === method ? "border-primary bg-muted text-foreground" : "border-border bg-background text-foreground"}`}
+                        >
+                          <span>{method}</span>
+                          {method === "Email" && <span className="text-[10px] font-semibold text-muted-foreground">Recommended</span>}
+                        </Button>
+                      ))}
+                    </div>
+                  </fieldset>
+
+                  {preferredContactMethod === "WhatsApp" && (
+                    <div>
+                    <Field label="WhatsApp number *">
+                      <input
+                        type="tel"
+                        inputMode="tel"
+                        autoComplete="tel"
+                        value={whatsappNumber}
+                        onChange={(e) => setWhatsappNumber(e.target.value)}
+                        placeholder="+1 202 555 0123"
+                        maxLength={30}
+                        aria-describedby="whatsapp-number-help"
+                        className={inputClass}
+                      />
+                    </Field>
+                      <span id="whatsapp-number-help" className="mt-1.5 block text-xs text-muted-foreground">Include your country code.</span>
+                    </div>
+                  )}
+
                   {!platformKnown && (
                     <Field label="Primary platform * (select all that apply)">
                       <ChipRow
@@ -519,7 +586,7 @@ export function BookingModal({ defaultPlatform }: { defaultPlatform?: string }) 
               You're on the list{name ? `, ${name.trim().split(" ")[0]}` : ""}.
             </h2>
             <p className="mt-2 text-sm text-muted-foreground">
-              We'll reach out at <span className="font-semibold text-ink">{email}</span> within 24
+              We'll reach out {preferredContactMethod === "WhatsApp" ? "on WhatsApp at" : "by email at"} <span className="font-semibold text-ink">{preferredContactMethod === "WhatsApp" ? whatsappNumber : email}</span> within 24
               hours with your matched {platforms.join(" + ")} editor.
             </p>
  
