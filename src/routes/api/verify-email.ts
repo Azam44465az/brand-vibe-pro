@@ -1,5 +1,4 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { env } from "cloudflare:workers";
 
 export const Route = createFileRoute("/api/verify-email")({
   server: {
@@ -24,7 +23,7 @@ export const Route = createFileRoute("/api/verify-email")({
             }, { status: 400 });
           }
 
-          const apiKey = (env as { ABSTRACT_API_KEY?: string }).ABSTRACT_API_KEY;
+          const apiKey = process.env.ABSTRACT_API_KEY;
 
           if (!apiKey) {
             return Response.json({
