@@ -5,7 +5,6 @@ import {
   Calendar, Building2, Home, GraduationCap, ShoppingBag, ArrowLeft,
 } from "lucide-react";
 import { Carousel } from "../components/Carousel";
-import { PlatformHero } from "../components/PlatformHero";
 import { HowItWorks } from "../components/HowItWorks";
 import { ScoobieIcon, ScoobieWordmark } from "../components/Logo";
 import { BookingModal, openBookingModal } from "../components/BookingModal";
@@ -89,7 +88,62 @@ function Nav() {
 
 /* ---------- HERO ---------- */
 function Hero() {
-  return <PlatformHero platform="Instagram" onTalk={hire} />;
+  return (
+    <section className="relative overflow-hidden pt-16 pb-20">
+
+      <div className="relative mx-auto max-w-7xl px-6 text-center">
+        <h1 className="font-display mt-6 text-balance text-4xl sm:text-6xl lg:text-8xl font-extrabold text-ink">
+          Hire your personal <br />
+          <span className="relative inline-block">
+            <span className="relative z-10">Instagram video editor</span>
+            <span aria-hidden className="absolute inset-x-0 bottom-2 z-0 h-4 bg-brand-yellow md:h-6" />
+          </span>
+        </h1>
+        <p className="mx-auto mt-7 max-w-2xl text-lg text-muted-foreground">
+          Reels that earn views, shares and saves — delivered on schedule by a top 1% editor
+          who knows your brand. You record; we handle everything else.
+        </p>
+        <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
+          <Button onClick={hire} className="group h-14 rounded-full px-7 text-base font-semibold">
+            Talk to us
+            <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+          </Button>
+          <Button asChild variant="outline" className="h-14 rounded-full border-2 border-ink bg-surface px-7 text-base font-semibold text-ink hover:bg-ink hover:text-primary-foreground"><a href="#how">
+            <Play className="h-4 w-4" />
+            See how it works
+          </a></Button>
+        </div>
+        <div className="mt-6 flex items-center justify-center gap-2 text-sm text-muted-foreground">
+          <div className="flex">
+            {[...Array(5)].map((_, i) => <Star key={i} className="h-4 w-4 fill-brand-yellow text-brand-yellow" />)}
+          </div>
+          <span>4.9/5 from 2,000+ brands</span>
+        </div>
+
+        {/* preview cards */}
+        <div data-instagram-previews className="relative mx-auto mt-16 grid max-w-5xl grid-cols-2 gap-4 md:grid-cols-4">
+          {[
+            { image: creatorCamera, alt: "Creator reviewing a take on his camera against a minimal pink background", t: "Reels", i: <Film className="h-6 w-6" /> },
+            { image: creatorPhone, alt: "Creator recording a story on her phone against a minimal pink background", t: "Stories", i: <Instagram className="h-6 w-6" /> },
+            { image: creatorLaptop, alt: "Creator reviewing short-form content on her laptop against a blue background", t: "Shorts", i: <Zap className="h-6 w-6" /> },
+            { image: creatorTablet, alt: "Creator planning content on her tablet against a minimal blue background", t: "Carousels", i: <Sparkles className="h-6 w-6" /> },
+          ].map((p, i) => (
+            <div key={p.t} className={`relative aspect-[9/12] overflow-hidden rounded-3xl bg-secondary text-primary-foreground shadow-[0_8px_0_0_var(--border)] transition-transform motion-safe:hover:rotate-0 ${i % 2 ? "rotate-3" : "-rotate-3"}`}>
+              <img src={p.image} alt={p.alt} width={768} height={1024} className="absolute inset-0 h-full w-full object-cover" />
+              <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-ink/85 via-transparent to-transparent" />
+              <div className="relative flex h-full flex-col justify-between p-4 sm:p-5">
+                <div className="grid h-10 w-10 place-items-center rounded-xl bg-surface text-ink">{p.i}</div>
+                <div>
+                  <div className="text-xs font-semibold text-primary-foreground/80">Format</div>
+                  <div className="font-display text-xl font-extrabold tracking-normal sm:text-2xl">{p.t}</div>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
 }
 
 /* ---------- LOGO STRIP ---------- */

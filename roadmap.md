@@ -32,3 +32,7 @@
 - [x] Hide prices on Instagram and YouTube cards, comparisons and quiz-to-booking flow; use Talk to us.
 - [x] Align both opening sections with the homepage’s blue background, bold typography and minimal creator photos.
 - [x] Verify desktop/mobile appearance and package booking.
+
+# Restore platform openings
+- [x] Restore the previous Instagram and YouTube opening layouts without undoing hidden prices or Talk to us buttons.
+- [x] Verify both restored openings and booking controls on desktop and mobile.
