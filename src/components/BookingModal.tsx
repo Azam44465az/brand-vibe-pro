@@ -75,9 +75,47 @@ export type LeadPayload = {
  * leave later); "complete" fires when the last step is submitted.
  * Nothing is sent anywhere yet — the email delivery is wired in here next.
  */
-async function sendLead(_stage: "contact" | "complete", _payload: LeadPayload): Promise<void> {
-  return;
+
+const WEB3FORMS_ACCESS_KEY = "21a70676-252c-48f2-b214-b482fa7a4b62";
+
+async function sendLead(
+  stage: "contact" | "complete",
+  payload: LeadPayload
+): Promise<void> {
+  const response = await fetch("https://api.web3forms.com/submit", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Accept: "application/json",
+    },
+    body: JSON.stringify({
+      access_key: WEB3FORMS_ACCESS_KEY,
+      subject: stage === "contact"
+        ? "New Website Lead - Contact Details"
+        : "New Website Lead - Completed Booking",
+      from_name: "Brand Vibe Pro Website",
+      name: payload.name,
+      email: payload.email,
+      submission_stage: stage,
+      platforms: payload.platforms.join(", "),
+      formats: payload.formats.join(", "),
+      goals: payload.goals.join(", "),
+      monthly_video_volume: payload.volume,
+      timezone: payload.timezone,
+      plan_name: payload.planName || "Not selected",
+      plan_price: payload.planPrice || "Not selected",
+      additional_notes: payload.notes || "None",
+      website_page: payload.page,
+    }),
+  });
+
+  const result = await response.json();
+
+  if (!response.ok || !result.success) {
+    throw new Error(result.message || "Failed to send lead.");
+  }
 }
+
  
 /** Browser timezone as a readable label, e.g. "Asia/Karachi (UTC+5)". */
 function detectTimezone(): string {
