@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode, type FormEvent } from "react";
 import { X, CheckCircle2, Sparkles, ArrowRight, ArrowLeft, Calendar, Loader2 } from "lucide-react";
-import { Button } from "./ui/button";
-import { leadContactSchema } from "../lib/lead-contact";
+import { RadioGroup, RadioGroupItem } from "./ui/radio-group";
+import { leadContactSchema, leadIdentitySchema } from "../lib/lead-contact";
  
 export type BookingDetail = {
   platform?: string;
@@ -86,7 +86,8 @@ async function sendLead(
   stage: "contact" | "complete",
   payload: LeadPayload
 ): Promise<void> {
-  const contact = leadContactSchema.parse(payload);
+  const identity = leadIdentitySchema.parse(payload);
+  const contact = stage === "complete" ? leadContactSchema.parse(payload) : null;
   const response = await fetch("https://api.web3forms.com/submit", {
     method: "POST",
     headers: {
@@ -99,11 +100,11 @@ async function sendLead(
         ? "New Website Lead - Contact Details"
         : "New Website Lead - Completed Booking",
       from_name: "Brand Vibe Pro Website",
-      name: contact.name,
-      email: contact.email,
-      creator_profile_link: contact.creatorProfileLink || "Not provided",
-      preferred_contact_method: contact.preferredContactMethod,
-      ...(contact.preferredContactMethod === "WhatsApp" ? { whatsapp_number: contact.whatsappNumber } : {}),
+      name: identity.name,
+      email: identity.email,
+      creator_profile_link: identity.creatorProfileLink || "Not provided",
+      ...(contact ? { preferred_contact_method: contact.preferredContactMethod } : {}),
+      ...(contact?.preferredContactMethod === "WhatsApp" ? { whatsapp_number: contact.whatsappNumber } : {}),
       submission_stage: stage,
       platforms: payload.platforms.join(", "),
       formats: payload.formats.join(", "),
@@ -243,7 +244,7 @@ export function BookingModal({ defaultPlatform }: { defaultPlatform?: string }) 
         setError("Please fill in every required field.");
         return;
       }
-      const validated = leadContactSchema.safeParse(buildPayload());
+      const validated = leadIdentitySchema.safeParse(buildPayload());
       if (!validated.success) {
         setError(validated.error.issues[0]?.message ?? "Please check your contact details.");
         return;
@@ -269,6 +270,11 @@ export function BookingModal({ defaultPlatform }: { defaultPlatform?: string }) 
  
     if (!volume || !tz) {
       setError("Please choose your volume and timezone.");
+      return;
+    }
+    const validated = leadContactSchema.safeParse(buildPayload());
+    if (!validated.success) {
+      setError(validated.error.issues[0]?.message ?? "Please check your contact details.");
       return;
     }
     setError("");
@@ -416,44 +422,6 @@ export function BookingModal({ defaultPlatform }: { defaultPlatform?: string }) 
                     />
                   </Field>
 
-                  <fieldset>
-                    <legend className="mb-2 text-[11px] font-bold uppercase tracking-wider text-ink/60">Preferred contact method</legend>
-                    <div className="grid grid-cols-2 gap-3">
-                      {(["Email", "WhatsApp"] as const).map((method) => (
-                        <Button
-                          key={method}
-                          type="button"
-                          variant="outline"
-                          aria-pressed={preferredContactMethod === method}
-                          onClick={() => { setPreferredContactMethod(method); setError(""); }}
-                          className={`h-auto min-h-16 flex-col gap-1 rounded-lg border-2 px-3 py-3 ${preferredContactMethod === method ? "border-primary bg-muted text-foreground" : "border-border bg-background text-foreground"}`}
-                        >
-                          <span>{method}</span>
-                          {method === "Email" && <span className="text-[10px] font-semibold text-muted-foreground">Recommended</span>}
-                        </Button>
-                      ))}
-                    </div>
-                  </fieldset>
-
-                  {preferredContactMethod === "WhatsApp" && (
-                    <div>
-                    <Field label="WhatsApp number *">
-                      <input
-                        type="tel"
-                        inputMode="tel"
-                        autoComplete="tel"
-                        value={whatsappNumber}
-                        onChange={(e) => setWhatsappNumber(e.target.value)}
-                        placeholder="+1 202 555 0123"
-                        maxLength={30}
-                        aria-describedby="whatsapp-number-help"
-                        className={inputClass}
-                      />
-                    </Field>
-                      <span id="whatsapp-number-help" className="mt-1.5 block text-xs text-muted-foreground">Include your country code.</span>
-                    </div>
-                  )}
-
                   {!platformKnown && (
                     <Field label="Primary platform * (select all that apply)">
                       <ChipRow
@@ -542,6 +510,49 @@ export function BookingModal({ defaultPlatform }: { defaultPlatform?: string }) 
                       className={`${inputClass} resize-none`}
                     />
                   </Field>
+                  <fieldset className="border-t border-border pt-5">
+                    <legend className="sr-only">Preferred contact method</legend>
+                    <p id="contact-method-label" className="text-sm font-semibold text-foreground">Preferred contact method</p>
+                    <RadioGroup
+                      aria-labelledby="contact-method-label"
+                      value={preferredContactMethod}
+                      onValueChange={(method) => {
+                        if (method !== "Email" && method !== "WhatsApp") return;
+                        setPreferredContactMethod(method);
+                        setError("");
+                      }}
+                      className="mt-2 gap-0"
+                    >
+                      <label htmlFor="contact-email" className="flex min-h-11 cursor-pointer items-center gap-3 py-2 text-sm text-foreground">
+                        <RadioGroupItem id="contact-email" value="Email" />
+                        <span>Email</span>
+                        <span className="ml-auto text-xs text-muted-foreground">Recommended</span>
+                      </label>
+                      <label htmlFor="contact-whatsapp" className="flex min-h-11 cursor-pointer items-center gap-3 py-2 text-sm text-foreground">
+                        <RadioGroupItem id="contact-whatsapp" value="WhatsApp" />
+                        <span>WhatsApp</span>
+                      </label>
+                    </RadioGroup>
+                    {preferredContactMethod === "WhatsApp" && (
+                      <div className="mt-3">
+                        <Field label="WhatsApp number *">
+                          <input
+                            type="tel"
+                            inputMode="tel"
+                            autoComplete="tel"
+                            value={whatsappNumber}
+                            onChange={(e) => { setWhatsappNumber(e.target.value); setError(""); }}
+                            placeholder="+1 202 555 0123"
+                            maxLength={30}
+                            aria-describedby="whatsapp-number-help"
+                            className={inputClass}
+                          />
+                        </Field>
+                        <span id="whatsapp-number-help" className="mt-1.5 block text-xs text-muted-foreground">Include your country code.</span>
+                      </div>
+                    )}
+                  </fieldset>
+
                 </div>
               </>
             )}

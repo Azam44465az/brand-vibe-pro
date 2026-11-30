@@ -40,3 +40,7 @@
 # Lead contact options
 - [x] Add an optional creator profile link and Email / WhatsApp preference, with Email recommended and a conditional WhatsApp number.
 - [x] Verify validation, outgoing Web3Forms payloads and desktop/mobile form behavior; inbox delivery is not independently verified.
+
+# Lead form flow refinement
+- [x] Ask contact preference last and replace large contact buttons with compact radio choices.
+- [x] Verify both contact choices and back navigation on desktop and mobile.

@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-export const leadContactSchema = z.object({
+export const leadIdentitySchema = z.object({
   name: z.string().trim().min(1, "Please enter your name.").max(80),
   email: z.string().trim().email("Please enter a valid email address.").max(200),
   creatorProfileLink: z.string().trim().max(500).refine((value) => {
@@ -12,6 +12,9 @@ export const leadContactSchema = z.object({
       return false;
     }
   }, "Please enter a full profile link starting with https://."),
+});
+
+export const leadContactSchema = leadIdentitySchema.extend({
   preferredContactMethod: z.enum(["Email", "WhatsApp"]),
   whatsappNumber: z.string().trim().max(30),
 }).superRefine((value, ctx) => {

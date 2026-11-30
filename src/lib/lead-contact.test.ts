@@ -1,10 +1,11 @@
 import { describe, it } from "node:test";
 import { strictEqual } from "node:assert";
-import { leadContactSchema } from "./lead-contact";
+import { leadContactSchema, leadIdentitySchema } from "./lead-contact";
 
 const contact = { name: "Test Creator", email: "creator@example.com", creatorProfileLink: "https://www.instagram.com/testcreator/", preferredContactMethod: "Email", whatsappNumber: "" };
 
 describe("Lead contact options", () => {
+  it("allows the first step before the final contact preference is filled", () => strictEqual(leadIdentitySchema.safeParse({ ...contact, preferredContactMethod: "WhatsApp", whatsappNumber: "" }).success, true));
   it("accepts a creator profile link", () => strictEqual(leadContactSchema.parse(contact).creatorProfileLink, contact.creatorProfileLink));
   it("rejects unsafe or malformed profile links", () => {
     for (const creatorProfileLink of ["javascript:alert(1)", "not a link", "https://user:pass@example.com"]) {
