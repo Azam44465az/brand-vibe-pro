@@ -44,11 +44,18 @@ export const Route = createFileRoute("/api/verify-email")({
           });
 console.log("Abstract API HTTP status:", apiResponse.status);
           if (!apiResponse.ok) {
-            return Response.json({
-              valid: false,
-              message: "Unable to verify this email. Please try again.",
-            }, { status: 503 });
-          }
+  const errorDetails = await apiResponse.text();
+
+  console.error("ABSTRACT API FAILURE:", {
+    status: apiResponse.status,
+    details: errorDetails,
+  });
+
+  return Response.json({
+    valid: false,
+    message: "Email verification service is temporarily unavailable.",
+  }, { status: 503 });
+}
 
           const result = await apiResponse.json();
 
