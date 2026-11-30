@@ -42,7 +42,7 @@ export const Route = createFileRoute("/api/verify-email")({
           const apiResponse = await fetch(url.toString(), {
             signal: AbortSignal.timeout(10000),
           });
-
+console.log("Abstract API HTTP status:", apiResponse.status);
           if (!apiResponse.ok) {
             return Response.json({
               valid: false,
