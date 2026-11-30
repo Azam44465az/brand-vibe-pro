@@ -174,6 +174,7 @@ export function BookingModal({ defaultPlatform }: { defaultPlatform?: string }) 
   const [planPrice, setPlanPrice] = useState<string | undefined>();
   const [error, setError] = useState("");
   const [submitting, setSubmitting] = useState(false);
+  const [verifyingEmail, setVerifyingEmail] = useState(false);
   const contactSent = useRef(false);
   const panelRef = useRef<HTMLDivElement>(null);
  
@@ -238,30 +239,72 @@ export function BookingModal({ defaultPlatform }: { defaultPlatform?: string }) 
     planPrice,
     page: typeof window === "undefined" ? "" : window.location.pathname,
   });
- 
-  const handleSubmit = async (e: FormEvent) => {
-    e.preventDefault();
-    if (submitting || step === "done") return;
- 
-    if (step === 1) {
-      setEmailTouched(true);
-      if (!name.trim() || !email.trim() || platforms.length === 0) {
-        setError("Please fill in every required field.");
-        return;
-      }
-      const validated = leadIdentitySchema.safeParse(buildPayload());
-      if (!validated.success) {
-        setError(validated.error.issues[0]?.message ?? "Please check your contact details.");
-        return;
-      }
-      setError("");
-      if (!contactSent.current) {
-        contactSent.current = true;
-        sendLead("contact", buildPayload()).catch(() => {});
-      }
-      setStep(2);
+ const handleSubmit = async (e: FormEvent) => {
+  e.preventDefault();
+
+  if (submitting || verifyingEmail || step === "done") return;
+  
+if (step === 1) {
+  setEmailTouched(true);
+
+  if (!name.trim() || !email.trim() || platforms.length === 0) {
+    setError("Please fill in every required field.");
+    return;
+  }
+
+  const validated = leadIdentitySchema.safeParse(buildPayload());
+
+  if (!validated.success) {
+    setError(
+      validated.error.issues[0]?.message ??
+      "Please check your contact details."
+    );
+    return;
+  }
+
+  setError("");
+  setVerifyingEmail(true);
+
+  try {
+    const response = await fetch("/api/verify-email", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        email: email.trim(),
+      }),
+    });
+
+    const result = await response.json();
+
+    if (!response.ok || !result.valid) {
+      setError(
+        result.message || "Please enter a valid email address."
+      );
       return;
     }
+
+    if (!contactSent.current) {
+      contactSent.current = true;
+      sendLead("contact", buildPayload()).catch(() => {});
+    }
+
+    setStep(2);
+    return;
+
+  } catch (error) {
+    console.error("Email verification failed:", error);
+    setError(
+      "Email verification is temporarily unavailable. Please try again."
+    );
+    return;
+
+  } finally {
+    setVerifyingEmail(false);
+  }
+}
+
  
     if (step === 2) {
       if (formats.length === 0) {
@@ -588,14 +631,20 @@ export function BookingModal({ defaultPlatform }: { defaultPlatform?: string }) 
  
             <button
               type="submit"
-              disabled={submitting}
+              disabled={submitting || verifyingEmail}
               className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-brand-blue px-6 py-3.5 text-sm font-semibold text-white shadow-[0_6px_0_0_var(--brand-blue-dark)] transition-all hover:translate-y-0.5 hover:shadow-[0_3px_0_0_var(--brand-blue-dark)] disabled:cursor-not-allowed disabled:opacity-80"
             >
-              {submitting ? (
-                <>
-                  <Loader2 className="h-4 w-4 animate-spin" /> Sending…
-                </>
-              ) : step === TOTAL_STEPS ? (
+              
+{verifyingEmail ? (
+  <>
+    <Loader2 className="h-4 w-4 animate-spin" /> Verifying email…
+  </>
+) : submitting ? (
+  <>
+    <Loader2 className="h-4 w-4 animate-spin" /> Sending…
+  </>
+) : step === TOTAL_STEPS ? (
+
                 <>
                   Request my editor <ArrowRight className="h-4 w-4" />
                 </>
