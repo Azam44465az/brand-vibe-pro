@@ -4,6 +4,7 @@ const DOMAIN_CORRECTIONS: Record<string, string> = {
   "gmial.com": "gmail.com",
   "gamil.com": "gmail.com",
   "gmal.com": "gmail.com",
+  "gmil.com": "gmail.com",
   "gmaill.com": "gmail.com",
   "gmail.con": "gmail.com",
   "gmail.cmo": "gmail.com",

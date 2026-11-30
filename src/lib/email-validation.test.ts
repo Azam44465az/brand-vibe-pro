@@ -9,10 +9,16 @@ describe("Lead email checks without OTP", () => {
     }
   });
   it("detects common Gmail typos", () => {
-    for (const domain of ["gmial.com", "gamil.com", "gmail.con", "gmailcom"]) {
+    for (const domain of ["gmial.com", "gamil.com", "gmil.com", "gmail.con", "gmailcom"]) {
       strictEqual(suggestEmailCorrection(`creator@${domain}`), "creator@gmail.com");
       strictEqual(leadEmailSchema.safeParse(`creator@${domain}`).success, false);
     }
+  });
+  it("blocks the reported gmil.com address until its domain is corrected", () => {
+    const email = "azamtariq711@gmil.com";
+    strictEqual(leadEmailSchema.safeParse(email).success, false);
+    strictEqual(suggestEmailCorrection(email), "azamtariq711@gmail.com");
+    strictEqual(leadEmailSchema.safeParse("azamtariq711@gmail.com").success, true);
   });
   it("detects Outlook, Yahoo and Hotmail typos", () => {
     strictEqual(suggestEmailCorrection("creator@outlok.com"), "creator@outlook.com");
