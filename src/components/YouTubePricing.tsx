@@ -2,6 +2,7 @@ import { Check, CheckCircle2, ArrowRight, ChevronDown } from "lucide-react";
 import { Button } from "./ui/button";
 import { openBookingModal } from "./BookingModal";
 import { youtubeComparison, youtubePlans } from "../lib/youtube-pricing";
+import { EditingSoftware } from "./EditingSoftware";
 
 export function YouTubePricing() {
   return (
@@ -31,6 +32,7 @@ export function YouTubePricing() {
                     ))}
                   </ul>
                 </div>
+                <EditingSoftware />
               </article>
             );
           })}

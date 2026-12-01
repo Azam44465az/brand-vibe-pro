@@ -48,3 +48,7 @@
 # Email checks without OTP
 - [x] Add email syntax/domain checks, common typo suggestions and one-click correction.
 - [x] Verify invalid inputs, corrected emails and the completed form on desktop/mobile; mailbox existence is not verified.
+
+# Package software icons
+- [x] Add CapCut, Adobe Premiere Pro, Adobe After Effects and Claude to both package cards on Instagram and YouTube.
+- [x] Verify logo loading, software labels and package booking on desktop and mobile.

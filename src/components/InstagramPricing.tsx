@@ -2,6 +2,7 @@ import { Check, CheckCircle2, ArrowRight, ChevronDown } from "lucide-react";
 import { Button } from "./ui/button";
 import { openBookingModal } from "./BookingModal";
 import { instagramComparison, instagramPlans } from "../lib/instagram-pricing";
+import { EditingSoftware } from "./EditingSoftware";
 
 export function InstagramPricing() {
   return (
@@ -31,6 +32,7 @@ export function InstagramPricing() {
                     ))}
                   </ul>
                 </div>
+                <EditingSoftware />
               </article>
             );
           })}

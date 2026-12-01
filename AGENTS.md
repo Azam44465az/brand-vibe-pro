@@ -5,3 +5,4 @@
 - Use the shared FinalCTA for closing calls to action on home and platform pages so the full-background photo layout and controls stay consistent.
 - Keep platform opening sections in their respective routes so their original centered headings and format previews remain independent of the homepage.
 - Keep lead contact validation in browser-safe schemas shared by form progression and delivery, with conservative email-domain typo checks; do not treat syntax checks as mailbox verification or reject valid numeric/custom-domain addresses.
+- Use a shared EditingSoftware row for platform package cards so software logos and accessible names stay consistent across plans.
