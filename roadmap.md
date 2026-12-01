@@ -52,3 +52,7 @@
 # Package software icons
 - [x] Add CapCut, Adobe Premiere Pro, Adobe After Effects and Claude to both package cards on Instagram and YouTube.
 - [x] Verify logo loading, software labels and package booking on desktop and mobile.
+
+# Original software logos
+- [x] Replace monochrome symbols with original full-color logos and add Instagram Edits, DaVinci Resolve and Final Cut Pro to all package cards.
+- [x] Verify original logos, labels and layout on desktop and mobile.
