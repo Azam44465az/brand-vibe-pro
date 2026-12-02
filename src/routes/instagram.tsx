@@ -1,8 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import {
-  Sparkles, Film, CheckCircle2, Zap, ArrowRight, Play, Instagram,
+  Sparkles, Film, CheckCircle2, Zap, ArrowRight, Instagram,
   MessageCircle, Star, Clock, Users, TrendingUp, Heart, Rocket,
-  Calendar, Building2, Home, GraduationCap, ShoppingBag, ArrowLeft,
+  Calendar, Building2, Home, GraduationCap, ShoppingBag,
 } from "lucide-react";
 import { Carousel } from "../components/Carousel";
 import { HowItWorks } from "../components/HowItWorks";
@@ -75,9 +75,6 @@ function Nav() {
           <a href="#faq" className="hover:text-brand-blue">FAQ</a>
         </div>
         <div className="flex items-center gap-2">
-          <Link to="/" className="hidden text-sm font-semibold text-muted-foreground hover:text-ink md:inline-flex items-center gap-1">
-            <ArrowLeft className="h-3.5 w-3.5" /> Switch platform
-          </Link>
           <Button onClick={hire} className="h-10 rounded-full px-5 font-semibold">Talk to us</Button>
         </div>
       </nav>
@@ -108,10 +105,6 @@ function Hero() {
             Talk to us
             <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
           </Button>
-          <Button asChild variant="outline" className="h-14 rounded-full border-2 border-ink bg-surface px-7 text-base font-semibold text-ink hover:bg-ink hover:text-primary-foreground"><a href="#how">
-            <Play className="h-4 w-4" />
-            See how it works
-          </a></Button>
         </div>
         <div className="mt-6 flex items-center justify-center gap-2 text-sm text-muted-foreground">
           <div className="flex">
