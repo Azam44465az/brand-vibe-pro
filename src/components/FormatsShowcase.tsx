@@ -61,7 +61,7 @@ const FORMATS = [
 ];
 
 const ARROW =
-  "grid h-11 w-11 place-items-center rounded-full border-2 border-primary-foreground/25 text-primary-foreground transition-colors hover:border-primary-foreground/70 disabled:cursor-not-allowed disabled:opacity-30";
+  "grid h-11 w-11 place-items-center rounded-full border-2 border-ink/15 bg-surface text-ink transition-colors hover:border-ink/50 disabled:cursor-not-allowed disabled:opacity-30";
 
 export function FormatsShowcase() {
   const ref = useRef<HTMLDivElement>(null);
@@ -94,11 +94,11 @@ export function FormatsShowcase() {
   };
 
   return (
-    <section id="formats" className="bg-ink py-20 text-primary-foreground sm:py-24">
+    <section id="formats" className="bg-background py-20 text-ink sm:py-24">
       <div className="mx-auto max-w-7xl">
         <div className="flex items-end justify-between gap-6 px-6">
           <div className="min-w-0">
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-accent-brand">Formats</p>
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-primary">Formats</p>
             <h2 className="font-display mt-3 text-3xl font-extrabold sm:text-5xl">The formats we specialize in</h2>
           </div>
           <div className="hidden shrink-0 gap-2 sm:flex">
@@ -116,13 +116,13 @@ export function FormatsShowcase() {
           role="region"
           aria-label="Formats we specialize in"
           tabIndex={0}
-          className="mt-10 flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-px-6 px-6 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          className="mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-px-6 px-6 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         >
           {FORMATS.map((f) => (
             <article
               key={f.title}
               data-format-card
-              className="group relative aspect-[2/3] w-[62%] shrink-0 snap-start overflow-hidden rounded-xl bg-hero-muted sm:w-[36%] md:w-[27%] lg:w-[19%]"
+              className="group relative aspect-[2/3] w-[78%] shrink-0 snap-start overflow-hidden rounded-2xl bg-hero-muted text-primary-foreground sm:w-[46%] md:w-[36%] lg:w-[27%]"
             >
               <img
                 src={f.image}
@@ -132,11 +132,11 @@ export function FormatsShowcase() {
                 height={1200}
                 className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
               />
-              <div aria-hidden className="absolute inset-0 bg-linear-to-t from-ink via-ink/55 via-35% to-transparent to-65%" />
-              <div className="absolute inset-x-0 bottom-0 p-4">
-                <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-accent-brand">{f.tag}</p>
-                <h3 className="platform-hero-title mt-1.5 text-xl font-bold uppercase leading-[1.1] text-balance">{f.title}</h3>
-                <p className="mt-2 text-xs leading-snug text-primary-foreground/75">{f.blurb}</p>
+              <div aria-hidden className="absolute inset-0 bg-linear-to-t from-ink from-10% via-ink/75 via-40% to-transparent to-70%" />
+              <div className="absolute inset-x-0 bottom-0 p-5 sm:p-6">
+                <p className="text-xs font-bold uppercase tracking-[0.2em] text-accent-brand">{f.tag}</p>
+                <h3 className="platform-hero-title mt-2 text-3xl font-bold uppercase leading-[1.05] text-balance sm:text-4xl">{f.title}</h3>
+                <p className="mt-3 text-sm leading-snug text-primary-foreground/85">{f.blurb}</p>
               </div>
             </article>
           ))}
