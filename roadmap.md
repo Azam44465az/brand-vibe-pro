@@ -56,3 +56,7 @@
 # Original software logos
 - [x] Replace monochrome symbols with original full-color logos and add Instagram Edits, DaVinci Resolve and Final Cut Pro to all package cards.
 - [x] Verify original logos, labels and layout on desktop and mobile.
+
+# Deployed software logos
+- [x] Confirm missing logo responses on hirescoobie.com and add original-logo fallbacks for both platform pages.
+- [x] Verify all 14 logos per platform load when deployed asset addresses return 404, on desktop and mobile; publishing is needed to update hirescoobie.com.
