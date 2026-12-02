@@ -2,7 +2,7 @@ export const instagramPlans = [
   {
     name: "Try Scoobie", price: 999 as number | null, tagline: "Save hours every week — no unreliable freelancers, no inconsistent AI editing.", audience: "Best for getting started",
     intro: "Includes",
-    features: ["Dedicated professional video editor", "Professional video editing", "Brand-specific captions and subtitles", "Custom editing style based on your existing content", "Sound design and visual enhancements", "Hook and pacing improvements", "Consistent brand formatting", "48-hour turnaround for standard short-form edits", "2 revision rounds per video", "Dedicated communication channel", "Organized file delivery and project management"],
+    features: ["Dedicated professional video editor", "Professional video editing", "All Scoobie specialized formats", "Brand-specific captions and subtitles", "Custom editing style based on your existing content", "Sound design and visual enhancements", "Hook and pacing improvements", "Consistent brand formatting", "48-hour turnaround for standard short-form edits", "2 revision rounds per video", "Dedicated communication channel", "Organized file delivery and project management"],
   },
   {
     name: "Scoobie Plus", price: null as number | null, tagline: "A full content team built to perform.", audience: "For creators ready to scale",
@@ -24,6 +24,7 @@ export const instagramComparison = [
     ["Distribution across platforms", N, "Integrated mass distribution"],
   ] },
   { title: "Editing", rows: [
+    ["All Scoobie specialized formats", I, I],
     ["Dedicated professional video editor", I, I],
     ["Professional video editing", I, I],
     ["Captions and subtitles", "Brand-specific", "Advanced + animations"],

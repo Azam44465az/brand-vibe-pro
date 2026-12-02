@@ -5,6 +5,7 @@ import { youtubeComparison, youtubePlans, recommendYouTubePlan } from "./youtube
 const TRY_SCOOBIE_FEATURES = [
   "Dedicated professional video editor",
   "Professional video editing",
+  "All Scoobie specialized formats",
   "Brand-specific captions and subtitles",
   "Custom editing style based on your existing content",
   "Sound design and visual enhancements",
@@ -63,4 +64,7 @@ describe("YouTube packages", () => {
   test("long-form plus Shorts suggests Scoobie Plus", () => strictEqual(recommendYouTubePlan({ formats: ["Long-form videos", "Shorts"], monthlyVolumes: { "Long-form videos": 2, Shorts: 8 }, turnaround: "48h" }).name, "Scoobie Plus"));
   test("24h turnaround suggests Scoobie Plus", () => strictEqual(recommendYouTubePlan({ formats: ["Shorts"], monthlyVolumes: { Shorts: 4 }, turnaround: "24h" }).name, "Scoobie Plus"));
   test("thumbnails suggest Scoobie Plus", () => strictEqual(recommendYouTubePlan({ formats: ["Thumbnails"], monthlyVolumes: { Thumbnails: 4 }, turnaround: "Flexible" }).name, "Scoobie Plus"));
+  test("both packages include all Scoobie specialized formats", () => {
+    deepStrictEqual(rowOf("Editing", "All Scoobie specialized formats"), ["All Scoobie specialized formats", "Included", "Included"]);
+  });
 });

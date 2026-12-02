@@ -5,6 +5,7 @@ import { instagramComparison, instagramPlans, recommendInstagramPlan } from "./i
 const TRY_SCOOBIE_FEATURES = [
   "Dedicated professional video editor",
   "Professional video editing",
+  "All Scoobie specialized formats",
   "Brand-specific captions and subtitles",
   "Custom editing style based on your existing content",
   "Sound design and visual enhancements",
@@ -56,4 +57,7 @@ describe("Instagram packages", () => {
 
   test("light Reels need suggests Try Scoobie", () => strictEqual(recommendInstagramPlan({ formats: ["Reels"], monthlyVolumes: { Reels: 8 }, turnaround: "Flexible" }).name, "Try Scoobie"));
   test("mixed formats suggest Scoobie Plus", () => strictEqual(recommendInstagramPlan({ formats: ["Reels", "Stories"], monthlyVolumes: { Reels: 8, Stories: 4 }, turnaround: "48h" }).name, "Scoobie Plus"));
+  test("both packages include all Scoobie specialized formats", () => {
+    deepStrictEqual(rowOf("Editing", "All Scoobie specialized formats"), ["All Scoobie specialized formats", "Included", "Included"]);
+  });
 });
