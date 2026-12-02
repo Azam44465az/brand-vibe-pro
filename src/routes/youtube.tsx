@@ -5,8 +5,8 @@ import {
   Calendar, Building2, GraduationCap, Image as ImageIcon,
   Scissors, Mic, Eye,
 } from "lucide-react";
-import { Carousel } from "../components/Carousel";
 import { HowItWorks } from "../components/HowItWorks";
+import { FormatsShowcase } from "../components/FormatsShowcase";
 import { ScoobieIcon, ScoobieWordmark } from "../components/Logo";
 import { BookingModal, openBookingModal } from "../components/BookingModal";
 import { FinalCTA } from "../components/FinalCTA";
@@ -260,44 +260,6 @@ function WhoFor() {
 }
 
 /* ---------- FORMATS ---------- */
-function Formats() {
-  const items = [
-    { i: <Film className="h-6 w-6" />, t: "Long-form videos", d: "Retention-optimized cuts with hooks, b-roll, motion graphics and captions.", chip: "bg-primary-brand text-white" },
-    { i: <Scissors className="h-6 w-6" />, t: "Shorts", d: "Vertical shorts repurposed from your long-form or shot native.", chip: "bg-brand-yellow text-ink" },
-    { i: <ImageIcon className="h-6 w-6" />, t: "Thumbnails", d: "High-CTR thumbnails A/B-ready, tuned to your channel style.", chip: "bg-brand-pink text-ink" },
-    { i: <Mic className="h-6 w-6" />, t: "Podcast episodes", d: "Full-episode edits plus viral clip Shorts to grow the show.", chip: "bg-brand-purple text-white" },
-    { i: <Play className="h-6 w-6" />, t: "Intros & outros", d: "Branded intros, endscreens, and lower-thirds that stay consistent.", chip: "bg-brand-green text-ink" },
-    { i: <Eye className="h-6 w-6" />, t: "Documentary & vlogs", d: "Cinematic, story-driven edits for high-production channels.", chip: "bg-ink text-white" },
-  ];
-  return (
-    <section id="formats" className="py-24">
-      <div className="mx-auto max-w-7xl">
-        <div className="mx-auto max-w-3xl px-6 text-center">
-          <span className="inline-flex items-center gap-2 rounded-full bg-soft-pink px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-ink">
-            <Film className="h-3.5 w-3.5" /> Formats
-          </span>
-          <h2 className="font-display mt-5 text-4xl font-extrabold text-ink md:text-6xl">
-            Every YouTube format, <span className="relative inline-block"><span aria-hidden className="absolute inset-x-[-0.15em] top-[0.15em] bottom-[-0.05em] bg-brand-yellow rounded-sm" /><span className="relative">covered</span></span>
-          </h2>
-          <p className="mt-5 text-lg text-muted-foreground">
-            One editor, every video type your channel ships. Long-form to Shorts to thumbnails.
-          </p>
-        </div>
-        <div className="mt-10">
-          <Carousel ariaLabel="YouTube formats">
-            {items.map((it) => (
-              <div key={it.t} className="group flex h-full flex-col rounded-3xl border-2 border-ink/10 bg-white p-7 shadow-[0_8px_0_0_rgba(20,20,60,0.08)] transition-all hover:-translate-y-1 hover:border-ink/25">
-                <div className={`${it.chip} grid h-12 w-12 place-items-center rounded-2xl shadow-sm`}>{it.i}</div>
-                <h3 className="font-display mt-5 text-2xl font-extrabold text-ink">{it.t}</h3>
-                <p className="mt-2 text-sm text-ink/70">{it.d}</p>
-              </div>
-            ))}
-          </Carousel>
-        </div>
-      </div>
-    </section>
-  );
-}
 
 
 /* ---------- HOW IT WORKS ---------- */
@@ -475,7 +437,7 @@ function YouTubePage() {
       <Hero />
       <FeatureBlocks />
       <WhoFor />
-      <Formats />
+      <FormatsShowcase />
       <HowItWorks platform="YouTube" />
       <YouTubePricing />
       <QuizPrompt />

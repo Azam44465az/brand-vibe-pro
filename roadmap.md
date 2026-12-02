@@ -60,3 +60,6 @@
 # Deployed software logos
 - [x] Confirm missing logo responses on hirescoobie.com and add original-logo fallbacks for both platform pages.
 - [x] Verify all 14 logos per platform load when deployed asset addresses return 404, on desktop and mobile; publishing is needed to update hirescoobie.com.
+
+# Netflix-style formats row
+- [x] Replace the Formats section on Home, Instagram and YouTube with a shared sliding poster row of the seven specialist formats, each with its own creator photo.
