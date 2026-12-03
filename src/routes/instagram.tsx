@@ -6,6 +6,7 @@ import {
 } from "lucide-react";
 import { HowItWorks } from "../components/HowItWorks";
 import { FormatsShowcase } from "../components/FormatsShowcase";
+import { ContentRepurposing } from "../components/ContentRepurposing";
 import { ScoobieIcon, ScoobieWordmark } from "../components/Logo";
 import { BookingModal, openBookingModal } from "../components/BookingModal";
 import { FinalCTA } from "../components/FinalCTA";
@@ -439,6 +440,7 @@ function Index() {
       <FeatureBlocks />
       <WhoFor />
       <FormatsShowcase />
+      <ContentRepurposing onTalk={hire} />
       <HowItWorks platform="Instagram" />
       <InstagramPricing />
       <QuizPrompt />

@@ -9,6 +9,7 @@ import {
 import { Carousel } from "../components/Carousel";
 import { HowItWorks } from "../components/HowItWorks";
 import { FormatsShowcase } from "../components/FormatsShowcase";
+import { ContentRepurposing } from "../components/ContentRepurposing";
 import { ScoobieIcon, ScoobieWordmark } from "../components/Logo";
 
 import { BookingModal, openBookingModal } from "../components/BookingModal";
@@ -629,6 +630,7 @@ function HomePage() {
       <Platforms onOpenChooser={open} />
       <ThePlatform />
       <FormatsShowcase />
+      <ContentRepurposing onTalk={open} />
       <HowItWorks />
       <ServiceBanner onOpenChooser={open} />
       <QuizPrompt />

@@ -63,3 +63,7 @@
 
 # Netflix-style formats row
 - [x] Replace the Formats section on Home, Instagram and YouTube with a shared sliding poster row of the seven specialist formats, each with its own creator photo.
+
+# Content repurposing and distribution
+- [x] Add a shared creator-focused section immediately after Formats on all three pages, including the supplied output types and six benefits.
+- [x] Verify imagery, layout, and the Talk to us action on desktop and mobile.

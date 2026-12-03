@@ -8,3 +8,4 @@
 - Use a shared EditingSoftware row for platform package cards so software logos and accessible names stay consistent across plans.
 - Keep compact embedded original-logo fallbacks alongside CDN pointers so software logos survive deployments whose hosts do not serve Lovable asset paths.
 - Use the shared FormatsShowcase for the Formats section on home and platform pages so the specialist format list, poster imagery and sliding row stay identical everywhere.
+- Use a shared ContentRepurposing section immediately after Formats on home and platform pages so imagery, benefits and copy remain consistent while booking retains the page's platform.
