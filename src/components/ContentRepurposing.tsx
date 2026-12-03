@@ -1,14 +1,14 @@
-import { ArrowRight, Network, Users, Wallet, TrendingUp, ShieldCheck, Zap } from "lucide-react";
+import { ArrowRight, Layers, UserPlus, CircleDollarSign, Rocket, Split, Gauge } from "lucide-react";
 import creatorImage from "../assets/repurposing-creators.jpg";
 import { Button } from "./ui/button";
 
 const benefits = [
-  { icon: Network, title: "Diversification", description: "Expand your presence beyond your primary platform and reach new audiences." },
-  { icon: Users, title: "Audience expansion", description: "Connect with new fans and grow communities across multiple platforms." },
-  { icon: Wallet, title: "Additional revenue opportunities", description: "Create new opportunities to generate value from content you already own." },
-  { icon: TrendingUp, title: "Cross-platform growth", description: "Grow your brand and establish a presence in new digital ecosystems." },
-  { icon: ShieldCheck, title: "Platform diversification", description: "Reduce dependence on a single distribution channel or algorithm." },
-  { icon: Zap, title: "Operational efficiency", description: "Make your existing content work harder without creating everything from scratch." },
+  { icon: Layers, title: "Diversification", description: "Expand your presence beyond your primary platform and reach new audiences." },
+  { icon: UserPlus, title: "Audience expansion", description: "Connect with new fans and grow communities across multiple platforms." },
+  { icon: CircleDollarSign, title: "Additional revenue opportunities", description: "Create new opportunities to generate value from content you already own." },
+  { icon: Rocket, title: "Cross-platform growth", description: "Grow your brand and establish a presence in new digital ecosystems." },
+  { icon: Split, title: "Platform diversification", description: "Reduce dependence on a single distribution channel or algorithm." },
+  { icon: Gauge, title: "Operational efficiency", description: "Make your existing content work harder without creating everything from scratch." },
 ];
 
 export function ContentRepurposing({ onTalk }: { onTalk: () => void }) {
