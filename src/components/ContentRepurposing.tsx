@@ -1,12 +1,6 @@
-import { ArrowRight, Scissors, Sparkles, Send, Network, Users, Wallet, TrendingUp, ShieldCheck, Zap } from "lucide-react";
+import { ArrowRight, Network, Users, Wallet, TrendingUp, ShieldCheck, Zap } from "lucide-react";
 import creatorImage from "../assets/repurposing-creators.jpg";
 import { Button } from "./ui/button";
-
-const process = [
-  { icon: Scissors, title: "Create once.", description: "Start with a new video, a podcast episode or the content library you already own." },
-  { icon: Sparkles, title: "Repurpose intelligently.", description: "AI-powered technology meets creative expertise to turn your best moments into short-form videos, carousels, graphics, quotes and articles." },
-  { icon: Send, title: "Distribute everywhere.", description: "Platform-specific edits and distribution strategies help your content connect with the right audiences, wherever they watch, read and scroll." },
-];
 
 const benefits = [
   { icon: Network, title: "Diversification", description: "Expand your presence beyond your primary platform and reach new audiences." },
@@ -38,17 +32,7 @@ export function ContentRepurposing({ onTalk }: { onTalk: () => void }) {
       </div>
 
       <div className="mx-auto max-w-7xl px-6 py-14 sm:py-20">
-        <div className="grid gap-9 border-b border-border pb-12 md:grid-cols-3 md:gap-10 sm:pb-16">
-          {process.map(({ icon: Icon, title, description }, index) => (
-            <div key={title}>
-              <div className="flex items-center gap-3 text-primary"><Icon aria-hidden="true" className="h-6 w-6" /><span className="text-sm font-bold">0{index + 1}</span></div>
-              <h3 className="mt-4 text-2xl font-extrabold leading-tight">{title}</h3>
-              <p className="mt-3 text-base leading-relaxed text-muted-foreground">{description}</p>
-            </div>
-          ))}
-        </div>
-
-        <div className="pt-12 sm:pt-16">
+        <div>
           <h3 className="platform-hero-title text-3xl font-bold uppercase sm:text-4xl">More reasons to say yes</h3>
           <div className="mt-9 grid gap-x-12 gap-y-9 sm:grid-cols-2 lg:grid-cols-3">
             {benefits.map(({ icon: Icon, title, description }) => (
