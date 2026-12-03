@@ -34,11 +34,14 @@ export function ContentRepurposing({ onTalk }: { onTalk: () => void }) {
       <div className="mx-auto max-w-7xl px-6 py-14 sm:py-20">
         <div>
           <h3 className="platform-hero-title text-3xl font-bold uppercase sm:text-4xl">Why repurpose with Scoobie?</h3>
-          <div className="mt-9 grid gap-x-12 gap-y-9 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-9 grid gap-px overflow-hidden rounded-3xl border border-border bg-border sm:grid-cols-2 lg:grid-cols-3">
             {benefits.map(({ icon: Icon, title, description }) => (
-              <div key={title} className="flex items-start gap-4">
-                <div className="grid h-11 w-11 shrink-0 place-items-center rounded-lg bg-secondary text-primary"><Icon aria-hidden="true" className="h-5 w-5" /></div>
-                <div><h4 className="text-lg font-bold leading-snug">{title}</h4><p className="mt-2 text-sm leading-relaxed text-muted-foreground">{description}</p></div>
+              <div key={title} data-benefit-cell className="bg-surface p-7 sm:p-10 lg:min-h-[210px]">
+                <div className="flex items-center gap-3">
+                  <Icon aria-hidden="true" strokeWidth={1.75} className="h-5 w-5 shrink-0 text-primary" />
+                  <h4 className="min-w-0 text-xl font-bold leading-snug">{title}</h4>
+                </div>
+                <p className="mt-4 text-base leading-relaxed text-muted-foreground">{description}</p>
               </div>
             ))}
           </div>
