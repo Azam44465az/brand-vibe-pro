@@ -26,10 +26,10 @@ export function ContentRepurposing({ onTalk }: { onTalk: () => void }) {
           <div className="max-w-lg lg:w-[44%]">
             <p className="text-sm font-bold text-primary">Content Repurposing &amp; Distribution</p>
             <h2 id="repurposing-title" className="platform-hero-title mt-5 text-5xl font-bold uppercase leading-[1.05] sm:text-6xl">
-              One creator.<br />Multiple platforms.<br /><span className="text-primary">Greater reach.</span>
+              Get more from<br /><span className="text-primary">every video.</span>
             </h2>
             <p className="mt-6 max-w-md text-base leading-relaxed text-foreground/80 sm:text-lg">
-              Your next audience could be on another platform. We turn your original videos and existing content library into fresh, platform-ready content — so every idea goes further.
+              Scoobie repurposes and distributes your videos across platforms to help you save time, reach new audiences, unlock more revenue opportunities and build lasting growth.
             </p>
             <Button onClick={onTalk} className="mt-8 h-12 rounded-md px-7 text-base font-bold">Talk to us <ArrowRight aria-hidden="true" /></Button>
           </div>
