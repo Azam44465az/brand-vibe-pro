@@ -9,12 +9,12 @@ const process = [
 ];
 
 const benefits = [
-  { icon: Network, title: "Go beyond your main platform", description: "Give your content a life beyond its original upload and reach people in more places." },
-  { icon: Users, title: "Connect with new audiences", description: "Turn new viewers into fans and build communities across multiple platforms." },
-  { icon: Wallet, title: "Unlock more content value", description: "Open up new revenue opportunities with content you’ve already created." },
-  { icon: TrendingUp, title: "Grow across platforms", description: "Build a recognizable presence in new digital spaces without losing your voice." },
-  { icon: ShieldCheck, title: "Depend less on one algorithm", description: "Diversify where you show up, so your reach doesn’t rely on a single channel." },
-  { icon: Zap, title: "More reach. Less starting over.", description: "Make your existing content work harder while you focus on your next great idea." },
+  { icon: Network, title: "Diversification", description: "Expand your presence beyond your primary platform and reach new audiences." },
+  { icon: Users, title: "Audience expansion", description: "Connect with new fans and grow communities across multiple platforms." },
+  { icon: Wallet, title: "Additional revenue opportunities", description: "Create new opportunities to generate value from content you already own." },
+  { icon: TrendingUp, title: "Cross-platform growth", description: "Grow your brand and establish a presence in new digital ecosystems." },
+  { icon: ShieldCheck, title: "Platform diversification", description: "Reduce dependence on a single distribution channel or algorithm." },
+  { icon: Zap, title: "Operational efficiency", description: "Make your existing content work harder without creating everything from scratch." },
 ];
 
 export function ContentRepurposing({ onTalk }: { onTalk: () => void }) {
@@ -49,7 +49,7 @@ export function ContentRepurposing({ onTalk }: { onTalk: () => void }) {
         </div>
 
         <div className="pt-12 sm:pt-16">
-          <h3 className="platform-hero-title text-3xl font-bold uppercase sm:text-4xl">More from every piece of content.</h3>
+          <h3 className="platform-hero-title text-3xl font-bold uppercase sm:text-4xl">More reasons to say yes</h3>
           <div className="mt-9 grid gap-x-12 gap-y-9 sm:grid-cols-2 lg:grid-cols-3">
             {benefits.map(({ icon: Icon, title, description }) => (
               <div key={title} className="flex items-start gap-4">
