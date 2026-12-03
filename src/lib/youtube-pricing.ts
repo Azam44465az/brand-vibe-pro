@@ -7,7 +7,7 @@ export const youtubePlans = [
   {
     name: "Scoobie Plus", price: null as number | null, tagline: "A full content team built to perform.", audience: "For creators ready to scale",
     intro: "Everything in Try Scoobie, plus",
-    features: ["Advanced captions and animations", "VFX, SFX and motion graphics", "Long-form to short-form repurposing", "AI-powered editing & AI content creation", "Thumbnail and cover design", "Integrated mass distribution tool", "Priority editing support", "Multiple hook variations", "Custom editing templates", "Priority production queue", "Dedicated quality control", "Cloud storage and project backup"],
+    features: ["Content Repurposing & Distribution intelligence", "Advanced captions and animations", "VFX, SFX and motion graphics", "Long-form to short-form repurposing", "AI-powered editing & AI content creation", "Thumbnail and cover design", "Integrated mass distribution tool", "Priority editing support", "Multiple hook variations", "Custom editing templates", "Priority production queue", "Dedicated quality control", "Cloud storage and project backup"],
   },
 ] as const;
 
@@ -36,6 +36,7 @@ export const youtubeComparison = [
     ["Thumbnail and cover design", N, I],
   ] },
   { title: "Growth", rows: [
+    ["Content Repurposing & Distribution intelligence", N, I],
     ["Long-form to short-form repurposing", N, I],
     ["AI-powered editing & AI content creation", N, I],
     ["Integrated mass distribution tool", N, I],

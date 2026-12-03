@@ -22,6 +22,10 @@ const rowOf = (sectionTitle: string, label: string) =>
 
 describe("Instagram packages", () => {
   test("two packages: Try Scoobie and Scoobie Plus", () => deepStrictEqual(instagramPlans.map((p) => p.name), ["Try Scoobie", "Scoobie Plus"]));
+  test("only Scoobie Plus includes Content Repurposing & Distribution intelligence", () => {
+    strictEqual((instagramPlans[1].features as readonly string[]).includes("Content Repurposing & Distribution intelligence"), true);
+    strictEqual((instagramPlans[0].features as readonly string[]).includes("Content Repurposing & Distribution intelligence"), false);
+  });
   test("Try Scoobie is $999 and Scoobie Plus has no price", () => deepStrictEqual(instagramPlans.map((p) => p.price), [999, null]));
 
   test("Try Scoobie lists exactly the agreed features", () => deepStrictEqual([...instagramPlans[0].features], TRY_SCOOBIE_FEATURES));

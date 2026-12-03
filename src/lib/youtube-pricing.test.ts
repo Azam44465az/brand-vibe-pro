@@ -22,6 +22,10 @@ const rowOf = (sectionTitle: string, label: string) =>
 
 describe("YouTube packages", () => {
   test("two packages: Try Scoobie and Scoobie Plus", () => deepStrictEqual(youtubePlans.map((p) => p.name), ["Try Scoobie", "Scoobie Plus"]));
+  test("only Scoobie Plus includes Content Repurposing & Distribution intelligence", () => {
+    strictEqual((youtubePlans[1].features as readonly string[]).includes("Content Repurposing & Distribution intelligence"), true);
+    strictEqual((youtubePlans[0].features as readonly string[]).includes("Content Repurposing & Distribution intelligence"), false);
+  });
   test("Try Scoobie is $999 and Scoobie Plus has no price", () => deepStrictEqual(youtubePlans.map((p) => p.price), [999, null]));
 
   test("Try Scoobie lists exactly the agreed features", () => deepStrictEqual([...youtubePlans[0].features], TRY_SCOOBIE_FEATURES));
