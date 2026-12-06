@@ -19,7 +19,7 @@ export function ContentRepurposing({ onTalk }: { onTalk: () => void }) {
         <div className="relative mx-auto flex max-w-7xl items-center px-6 py-14 sm:py-20 lg:min-h-[680px] lg:py-16">
           <div className="max-w-lg lg:w-[44%]">
             <p className="text-sm font-bold text-primary">Content Repurposing &amp; Distribution</p>
-            <h2 id="repurposing-title" className="platform-hero-title mt-5 text-5xl font-bold uppercase leading-[1.05] sm:text-6xl">
+            <h2 id="repurposing-title" className="font-display mt-5 text-5xl font-bold leading-[1.05] sm:text-6xl">
               Get more from<br /><span className="text-primary">every video.</span>
             </h2>
             <p className="mt-6 max-w-md text-base leading-relaxed text-foreground/80 sm:text-lg">
@@ -33,8 +33,8 @@ export function ContentRepurposing({ onTalk }: { onTalk: () => void }) {
 
       <div className="mx-auto max-w-7xl px-6 py-14 sm:py-20">
         <div>
-          <h3 className="platform-hero-title text-3xl font-bold uppercase sm:text-4xl">Why repurpose with Scoobie?</h3>
-          <div className="mt-9 grid gap-px overflow-hidden rounded-3xl border border-border bg-border sm:grid-cols-2 lg:grid-cols-3">
+          <h3 className="font-display text-3xl font-bold sm:text-4xl">Why repurpose with Scoobie?</h3>
+          <div className="mt-9 grid gap-px overflow-hidden rounded-lg border border-border bg-border sm:grid-cols-2 lg:grid-cols-3">
             {benefits.map(({ icon: Icon, title, description }) => (
               <div key={title} data-benefit-cell className="bg-surface p-7 sm:p-10 lg:min-h-[210px]">
                 <div className="flex items-center gap-3">

@@ -14,10 +14,10 @@ export function YouTubePricing() {
           {youtubePlans.map((plan, index) => {
             const featured = index === 1;
             return (
-              <article key={plan.name} aria-label={`${plan.name} package`} className={`relative flex min-w-0 flex-col rounded-2xl border p-7 text-accent-foreground sm:p-9 ${featured ? "border-primary/30 bg-accent shadow-[0_24px_60px_-28px_var(--primary)]" : "border-accent bg-hero-card"}`}>
+              <article key={plan.name} aria-label={`${plan.name} package`} className={`relative flex min-w-0 flex-col rounded-lg border p-7 text-accent-foreground sm:p-9 ${featured ? "border-primary/25 bg-secondary/40 shadow-featured" : "border-border bg-card shadow-soft"}`}>
                 {featured && <span className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-primary px-4 py-1 text-xs font-bold text-primary-foreground">Most Popular</span>}
                 <div className="text-center">
-                  <h3 className="font-display text-3xl font-extrabold tracking-normal sm:text-4xl">{plan.name}</h3>
+                  <h3 className="font-display text-3xl font-bold tracking-normal sm:text-4xl">{plan.name}</h3>
                   <p className="mt-3 min-h-[3rem] text-base">{plan.tagline}</p>
                   <p className="mt-2 text-xs font-semibold text-hero-muted">{plan.audience}</p>
                   <Button variant={featured ? "default" : "outline"} onClick={() => openBookingModal({ platform: "YouTube", planName: plan.name })} className={`mt-7 h-12 w-full max-w-xs rounded-md font-bold ${featured ? "" : "border-foreground/25 bg-background/60 text-foreground hover:bg-background"}`}>

@@ -41,9 +41,9 @@ export const Route = createFileRoute("/youtube")({
   head: () => ({
     meta: [
       { title: "Scoobie — Hire your personal video editor for YouTube content" },
-      { name: "description", content: "Top 1% talent who understands your brand, works in your timezone, and delivers scroll-stopping content every time." },
+      { name: "description", content: "Your dedicated YouTube editor from the top 1% of talent, crafting thoughtful long-form videos for watch time, consistent uploads, and easy collaboration." },
       { property: "og:title", content: "Scoobie — Hire your personal video editor for YouTube content" },
-      { property: "og:description", content: "Top 1% talent who understands your brand, works in your timezone, and delivers scroll-stopping content every time." },
+      { property: "og:description", content: "Your dedicated YouTube editor from the top 1% of talent, crafting thoughtful long-form videos for watch time, consistent uploads, and easy collaboration." },
       { property: "og:url", content: "https://hirescoobie.com/youtube" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -57,9 +57,9 @@ export const Route = createFileRoute("/youtube")({
 function Nav() {
   return (
     <div className="sticky top-4 z-50 flex justify-center px-4">
-      <nav className="flex w-full max-w-6xl items-center justify-between rounded-full border border-border bg-white/90 px-6 py-3 text-ink shadow-[0_4px_24px_rgba(20,20,60,0.08)] backdrop-blur">
-        <Link to="/" className="flex items-center gap-2 font-brand text-2xl font-extrabold tracking-tight text-primary-brand">
-          <span className="grid h-8 w-8 place-items-center rounded-lg bg-primary-brand text-white">
+      <nav className="shadow-navigation flex w-full max-w-6xl items-center justify-between rounded-full border border-border bg-surface/90 px-6 py-3 text-ink shadow-soft backdrop-blur">
+        <Link to="/" className="flex items-center gap-2 font-brand text-2xl font-bold tracking-normal text-primary-brand">
+          <span className="grid h-8 w-8 place-items-center rounded-lg bg-primary-brand text-primary-foreground">
             <ScoobieIcon className="h-5 w-5" />
           </span>
           <ScoobieWordmark dotColor="var(--ink)" />
@@ -85,7 +85,7 @@ function Hero() {
     <section className="relative overflow-hidden pt-16 pb-20">
 
       <div className="relative mx-auto max-w-7xl px-6 text-center">
-        <h1 className="font-display mt-6 text-balance text-4xl sm:text-6xl lg:text-8xl font-extrabold text-ink">
+        <h1 className="font-display mt-6 leading-[1.12] text-balance text-4xl sm:text-6xl lg:text-7xl font-bold text-ink">
           Hire your personal <br />
           <span className="relative inline-block">
             <span className="relative z-10">YouTube editor</span>
@@ -93,8 +93,7 @@ function Hero() {
           </span>
         </h1>
         <p className="mx-auto mt-7 max-w-2xl text-lg text-muted-foreground">
-          Videos built for watch time and clicks, uploaded on schedule every week by a top 1% editor
-          who knows your channel. You film; we handle the rest.
+          Videos thoughtfully crafted for watch time and clicks by a top 1% editor who understands your channel. Consistent weekly uploads, with care in every detail. You film; we take care of the rest.
         </p>
         <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
           <Button onClick={hire} className="group h-14 rounded-full px-7 text-base font-semibold">
@@ -104,7 +103,7 @@ function Hero() {
         </div>
         <div className="mt-6 flex items-center justify-center gap-2 text-sm text-muted-foreground">
           <div className="flex">
-            {[...Array(5)].map((_, i) => <Star key={i} className="h-4 w-4 fill-brand-yellow text-brand-yellow" />)}
+            {[...Array(5)].map((_, i) => <Star key={i} className="h-4 w-4 fill-primary text-primary" />)}
           </div>
           <span>4.9/5 from 800+ YouTube creators</span>
         </div>
@@ -117,12 +116,12 @@ function Hero() {
             { c: "bg-ink text-primary-foreground", t: "Thumbnails", i: <ImageIcon className="h-6 w-6" /> },
             { c: "bg-brand-green text-ink", t: "Intros", i: <Sparkles className="h-6 w-6" /> },
           ].map((p, i) => (
-            <div key={i} className={`${p.c} aspect-[16/12] rounded-3xl p-5 shadow-[0_8px_0_0_var(--border)] ${i % 2 ? "rotate-3" : "-rotate-3"}`}>
+            <div key={i} className={`${p.c} aspect-[16/12] rounded-lg p-5 shadow-soft ${i % 2 ? "rotate-3" : "-rotate-3"}`}>
               <div className="flex h-full flex-col justify-between">
                 <div className="grid h-10 w-10 place-items-center rounded-xl bg-surface text-ink">{p.i}</div>
                 <div>
                   <div className="text-xs font-semibold opacity-70">Format</div>
-                  <div className="font-display text-xl font-extrabold sm:text-2xl">{p.t}</div>
+                  <div className="font-display text-xl font-bold sm:text-2xl">{p.t}</div>
                 </div>
               </div>
             </div>
@@ -139,7 +138,7 @@ function Logos() {
   return (
     <section className="border-y border-ink/10 bg-hero-dark py-10">
       <div className="mx-auto max-w-6xl px-6">
-        <p className="text-center text-xs font-semibold uppercase tracking-[0.2em] text-hero-muted">
+        <p className="text-center text-xs font-semibold uppercase tracking-normal text-hero-muted">
           Editors trained on the world's biggest channels
         </p>
         <div className="mt-6 flex flex-wrap items-center justify-center gap-x-12 gap-y-4">
@@ -158,62 +157,62 @@ function FeatureBlocks() {
     <section id="platform" className="py-24">
       <div className="mx-auto max-w-7xl px-6">
         <div className="mx-auto max-w-3xl text-center">
-          <h2 className="font-display mt-5 text-balance text-4xl font-extrabold text-ink md:text-6xl">
-            Everything you need to <span className="relative inline-block"><span aria-hidden className="absolute inset-x-[-0.15em] top-[0.15em] bottom-[-0.05em] bg-brand-yellow rounded-sm" /><span className="relative">ship videos</span></span> weekly
+          <h2 className="font-display mt-5 text-balance text-4xl font-bold text-ink md:text-6xl">
+            A thoughtful way to <span className="relative inline-block"><span aria-hidden className="absolute inset-x-[-0.15em] top-[0.15em] bottom-[-0.05em] bg-brand-yellow rounded-sm" /><span className="relative">create videos</span></span> every week
           </h2>
           <p className="mt-5 text-lg text-muted-foreground">
-            Videos that perform, uploads that never slip, and a workflow that takes zero effort.
+            Carefully crafted videos, a dependable upload schedule, and an effortless collaboration with your editor.
           </p>
         </div>
 
         <div className="mt-16 grid gap-6 md:grid-cols-6">
-          <div className="md:col-span-4 rounded-[2rem] bg-primary-brand p-10 text-white relative overflow-hidden">
+          <div className="md:col-span-4 rounded-lg bg-primary-brand p-10 text-primary-foreground relative overflow-hidden">
             
             <div className="relative">
-              <div className="grid h-12 w-12 place-items-center rounded-2xl bg-white/20">
+              <div className="grid h-12 w-12 place-items-center rounded-lg bg-surface/20">
                 <MessageCircle className="h-6 w-6" />
               </div>
-              <h3 className="font-display mt-6 text-3xl font-extrabold md:text-4xl">One dashboard. Zero chaos.</h3>
-              <p className="mt-3 max-w-xl text-white/80">
-                Drop raw footage, share Notion briefs, drop time-stamped comments, approve cuts and thumbnails — all in one place. No more Google Drive mess.
+              <h3 className="font-display mt-6 text-3xl font-bold md:text-4xl">Every detail, in one place.</h3>
+              <p className="mt-3 max-w-xl text-primary-foreground/80">
+                Share raw footage and Notion briefs, leave time-stamped feedback, and approve edits and thumbnails in one place. Every file and conversation stays organized.
               </p>
               <div className="mt-8 flex flex-wrap gap-2">
                 {["Briefs", "Frame.io-style comments", "Versions", "Thumbnails", "Approvals"].map(t => (
-                  <span key={t} className="rounded-full bg-white/15 px-4 py-1.5 text-sm font-semibold">{t}</span>
+                  <span key={t} className="rounded-full bg-surface/15 px-4 py-1.5 text-sm font-semibold">{t}</span>
                 ))}
               </div>
             </div>
           </div>
 
-          <div className="md:col-span-2 rounded-[2rem] bg-brand-yellow p-8 text-ink">
-            <div className="grid h-12 w-12 place-items-center rounded-2xl bg-white">
+          <div className="md:col-span-2 rounded-lg bg-brand-yellow p-8 text-ink">
+            <div className="grid h-12 w-12 place-items-center rounded-lg bg-surface">
               <Clock className="h-6 w-6" />
             </div>
-            <h3 className="font-display mt-6 text-2xl font-extrabold">48h turnaround</h3>
+            <h3 className="font-display mt-6 text-2xl font-bold">48h turnaround</h3>
             <p className="mt-2 text-ink/70">Weekly uploads that never slip. Standard long-form edits land in 48 hours.</p>
           </div>
 
-          <div className="md:col-span-2 rounded-[2rem] bg-brand-pink p-8 text-ink">
-            <div className="grid h-12 w-12 place-items-center rounded-2xl bg-white">
+          <div className="md:col-span-2 rounded-lg bg-brand-pink p-8 text-ink">
+            <div className="grid h-12 w-12 place-items-center rounded-lg bg-surface">
               <Heart className="h-6 w-6" />
             </div>
-            <h3 className="font-display mt-6 text-2xl font-extrabold">Your dedicated editor</h3>
+            <h3 className="font-display mt-6 text-2xl font-bold">Your dedicated editor</h3>
             <p className="mt-2 text-ink/70">One editor who learns your channel voice, so every upload feels consistent.</p>
           </div>
 
-          <div className="md:col-span-2 rounded-[2rem] bg-brand-purple p-8 text-white">
-            <div className="grid h-12 w-12 place-items-center rounded-2xl bg-white/20">
+          <div className="md:col-span-2 rounded-lg bg-brand-purple p-8 text-primary-foreground">
+            <div className="grid h-12 w-12 place-items-center rounded-lg bg-surface/20">
               <Eye className="h-6 w-6" />
             </div>
-            <h3 className="font-display mt-6 text-2xl font-extrabold">Retention-first cuts</h3>
-            <p className="mt-2 text-white/80">Editors who study your retention graphs so each video performs better than the last.</p>
+            <h3 className="font-display mt-6 text-2xl font-bold">Retention-first cuts</h3>
+            <p className="mt-2 text-primary-foreground/80">Editors who study your retention graphs so each video performs better than the last.</p>
           </div>
 
-          <div className="md:col-span-2 rounded-[2rem] bg-brand-green p-8 text-ink">
-            <div className="grid h-12 w-12 place-items-center rounded-2xl bg-white">
+          <div className="md:col-span-2 rounded-lg bg-brand-green p-8 text-ink">
+            <div className="grid h-12 w-12 place-items-center rounded-lg bg-surface">
               <TrendingUp className="h-6 w-6" />
             </div>
-            <h3 className="font-display mt-6 text-2xl font-extrabold">Built for CTR</h3>
+            <h3 className="font-display mt-6 text-2xl font-bold">Built for CTR</h3>
             <p className="mt-2 text-ink/70">Thumbnails and titles tested for more clicks and views.</p>
           </div>
         </div>
@@ -226,7 +225,7 @@ function FeatureBlocks() {
 function WhoFor() {
   const items = [
     { i: <Rocket className="h-6 w-6" />, t: "Founders & CEOs", d: "Turn keynotes and interviews into weekly uploads.", c: "bg-soft-blue" },
-    { i: <Sparkles className="h-6 w-6" />, t: "Creators", d: "Ship long-form + Shorts without burning out.", c: "bg-soft-pink" },
+    { i: <Sparkles className="h-6 w-6" />, t: "Creators", d: "Create long-form videos and Shorts with room to breathe.", c: "bg-soft-pink" },
     { i: <GraduationCap className="h-6 w-6" />, t: "Educators", d: "Course clips, explainers, and tutorials.", c: "bg-soft-yellow" },
     { i: <Mic className="h-6 w-6" />, t: "Podcasters", d: "Full-episode edits + viral clip Shorts.", c: "bg-soft-green" },
     { i: <Scissors className="h-6 w-6" />, t: "Faceless channels", d: "Voiceover + b-roll edits at scale.", c: "bg-soft-purple" },
@@ -236,18 +235,18 @@ function WhoFor() {
     <section id="editors" className="bg-cream py-24">
       <div className="mx-auto max-w-7xl px-6">
         <div className="mx-auto max-w-3xl text-center">
-          <span className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-ink">
+          <span className="inline-flex items-center gap-2 rounded-full bg-surface px-4 py-1.5 text-xs font-bold uppercase tracking-normal text-ink">
             Who it's for
           </span>
-          <h2 className="font-display mt-5 text-4xl font-extrabold text-ink md:text-6xl">
+          <h2 className="font-display mt-5 text-4xl font-bold text-ink md:text-6xl">
             Built for everyone <br className="hidden md:block" /> growing a YouTube channel
           </h2>
         </div>
         <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {items.map((it) => (
-            <div key={it.t} className={`${it.c} group rounded-3xl border border-border p-7 transition-all hover:-translate-y-1`}>
-              <div className="grid h-12 w-12 place-items-center rounded-2xl bg-white text-ink shadow-sm">{it.i}</div>
-              <h3 className="font-display mt-6 text-2xl font-extrabold text-ink">{it.t}</h3>
+            <div key={it.t} className={`${it.c} group rounded-lg border border-border p-7 transition-all hover:-translate-y-1`}>
+              <div className="grid h-12 w-12 place-items-center rounded-lg bg-surface text-ink shadow-sm">{it.i}</div>
+              <h3 className="font-display mt-6 text-2xl font-bold text-ink">{it.t}</h3>
               <p className="mt-2 text-ink/70">{it.d}</p>
               <div className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-ink">
                 Learn more <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
@@ -267,18 +266,18 @@ function WhoFor() {
 /* ---------- STATS ---------- */
 function Stats() {
   const items = [
-    { v: "1%", l: "Top editors only", c: "bg-primary-brand text-white" },
+    { v: "1%", l: "Top editors only", c: "bg-primary-brand text-primary-foreground" },
     { v: "48h", l: "Long-form turnaround", c: "bg-brand-yellow text-ink" },
     { v: "5k+", l: "Videos shipped", c: "bg-brand-pink text-ink" },
-    { v: "98%", l: "Creator satisfaction", c: "bg-brand-purple text-white" },
+    { v: "98%", l: "Creator satisfaction", c: "bg-brand-purple text-primary-foreground" },
   ];
   return (
     <section className="py-16">
       <div className="mx-auto max-w-7xl px-6">
         <div className="grid gap-4 md:grid-cols-4">
           {items.map((s) => (
-            <div key={s.l} className={`${s.c} rounded-3xl p-8 text-center`}>
-              <div className="font-display text-5xl font-extrabold md:text-6xl">{s.v}</div>
+            <div key={s.l} className={`${s.c} rounded-lg p-8 text-center`}>
+              <div className="font-display text-5xl font-bold md:text-6xl">{s.v}</div>
               <div className="mt-2 text-sm font-semibold opacity-80">{s.l}</div>
             </div>
           ))}
@@ -299,19 +298,19 @@ function Testimonials() {
     <section className="bg-cream py-24">
       <div className="mx-auto max-w-7xl px-6">
         <div className="mx-auto max-w-3xl text-center">
-          <h2 className="font-display text-4xl font-extrabold text-ink md:text-6xl">
+          <h2 className="font-display text-4xl font-bold text-ink md:text-6xl">
             Loved by 800+ YouTube creators
           </h2>
         </div>
         <div className="mt-14 grid gap-6 md:grid-cols-3">
           {list.map((t, i) => (
-            <div key={i} className={`${t.c} rounded-3xl border border-border p-8`}>
+            <div key={i} className={`${t.c} rounded-lg border border-border p-8`}>
               <div className="flex">
                 {[...Array(5)].map((_, j) => <Star key={j} className="h-4 w-4 fill-ink text-ink" />)}
               </div>
               <p className="font-display mt-5 text-xl font-bold leading-snug text-ink">"{t.q}"</p>
               <div className="mt-6 flex items-center gap-3">
-                <div className="grid h-10 w-10 place-items-center rounded-full bg-white font-display font-extrabold text-ink">
+                <div className="grid h-10 w-10 place-items-center rounded-full bg-surface font-display font-bold text-ink">
                   {t.a[0]}
                 </div>
                 <div>
@@ -332,10 +331,10 @@ function QuizPrompt() {
   return (
     <section className="pt-16 pb-4 sm:pt-20 sm:pb-6">
       <div className="mx-auto max-w-5xl px-4 sm:px-6">
-        <div className="flex flex-col gap-6 overflow-hidden rounded-[1.75rem] bg-hero-card p-5 sm:p-7 md:flex-row md:items-center md:gap-8 md:p-8">
+        <div className="flex flex-col gap-6 overflow-hidden rounded-lg bg-hero-card p-5 sm:p-7 md:flex-row md:items-center md:gap-8 md:p-8">
           <img src={quizConsultationImage} alt="Creator reviewing video content on her phone and laptop" width={1280} height={1024} loading="lazy" className="h-44 w-full rounded-xl object-cover sm:h-56 md:h-48 md:w-[260px] md:shrink-0" />
           <div className="min-w-0 flex-1">
-            <h2 className="font-display text-balance text-2xl font-extrabold text-ink sm:text-3xl md:text-4xl">Not sure which YouTube plan?</h2>
+            <h2 className="font-display text-balance text-2xl font-bold text-ink sm:text-3xl md:text-4xl">Find your YouTube fit.</h2>
             <p className="mt-3 max-w-xl text-sm leading-relaxed text-ink/70 sm:text-base">
               Answer a few quick questions about your role, formats and volume. We’ll suggest the right YouTube plan for your content.
             </p>
@@ -371,12 +370,12 @@ function FAQ() {
     <section id="faq" className="bg-cream py-24">
       <div className="mx-auto max-w-3xl px-6">
         <div className="text-center">
-          <h2 className="font-display text-4xl font-extrabold text-ink md:text-6xl">Questions?</h2>
-          <p className="mt-3 text-muted-foreground">We've got answers.</p>
+          <h2 className="font-display text-4xl font-bold text-ink md:text-6xl">A little clarity before you begin.</h2>
+          <p className="mt-3 text-muted-foreground">We’re here to help you find the right fit.</p>
         </div>
         <div className="mt-10 space-y-3">
           {qs.map((it) => (
-            <details key={it.q} className="group rounded-2xl border border-border bg-white p-5 transition-all open:bg-white">
+            <details key={it.q} className="group rounded-lg border border-border bg-surface p-5 transition-all open:bg-surface">
               <summary className="flex cursor-pointer items-center justify-between font-display text-lg font-bold text-ink">
                 {it.q}
                 <span className="grid h-8 w-8 place-items-center rounded-full bg-soft-pink text-primary-brand-dark transition-transform group-open:rotate-45">
@@ -396,20 +395,20 @@ function FAQ() {
 /* ---------- FOOTER ---------- */
 function Footer() {
   return (
-    <footer className="border-t border-border bg-white py-14">
+    <footer className="border-t border-border bg-surface py-14">
       <div className="mx-auto max-w-7xl px-6">
         <div className="grid gap-10 md:grid-cols-4">
           <div>
-            <Link to="/" className="flex items-center gap-2 font-brand text-2xl font-extrabold text-primary-brand">
-              <span className="grid h-8 w-8 place-items-center rounded-lg bg-primary-brand text-white">
+            <Link to="/" className="flex items-center gap-2 font-brand text-2xl font-bold text-primary-brand">
+              <span className="grid h-8 w-8 place-items-center rounded-lg bg-primary-brand text-primary-foreground">
                 <ScoobieIcon className="h-5 w-5" />
               </span>
               <ScoobieWordmark dotColor="var(--ink)" />
             </Link>
-            <p className="mt-3 text-sm text-muted-foreground">Your personal YouTube video editor, on demand.</p>
+            <p className="mt-3 text-sm text-muted-foreground">Your personal YouTube video editor, dedicated to your channel.</p>
           </div>
           <div>
-            <div className="font-display text-sm font-bold uppercase tracking-wider text-ink">Platforms</div>
+            <div className="font-display text-sm font-bold uppercase tracking-normal text-ink">Platforms</div>
             <ul className="mt-4 space-y-2 text-sm text-muted-foreground">
               <li><Link to="/instagram" className="hover:text-ink">Instagram</Link></li>
               <li><Link to="/youtube" className="hover:text-ink">YouTube</Link></li>
@@ -421,7 +420,7 @@ function Footer() {
             { h: "Legal", l: ["Terms", "Privacy", "Security", "Cookies"] },
           ].map(col => (
             <div key={col.h}>
-              <div className="font-display text-sm font-bold uppercase tracking-wider text-ink">{col.h}</div>
+              <div className="font-display text-sm font-bold uppercase tracking-normal text-ink">{col.h}</div>
               <ul className="mt-4 space-y-2 text-sm text-muted-foreground">
                 {col.l.map(x => <li key={x}><a href="#" className="hover:text-ink">{x}</a></li>)}
               </ul>

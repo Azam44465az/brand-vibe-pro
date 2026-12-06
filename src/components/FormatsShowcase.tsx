@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
+import { Button } from "./ui/button";
 import episodicSeries from "../assets/format-episodic-series.jpg";
 import socialSeries from "../assets/format-social-series.jpg";
 import dayInTheLife from "../assets/format-day-in-the-life.jpg";
@@ -98,16 +99,16 @@ export function FormatsShowcase() {
       <div className="mx-auto max-w-7xl">
         <div className="flex items-end justify-between gap-6 px-6">
           <div className="min-w-0">
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-primary">Formats</p>
-            <h2 className="font-display mt-3 text-3xl font-extrabold sm:text-5xl">The formats we specialize in</h2>
+            <p className="text-xs font-bold uppercase tracking-normal text-primary">Formats</p>
+            <h2 className="font-display mt-3 text-3xl font-bold sm:text-5xl">The formats we specialize in</h2>
           </div>
           <div className="hidden shrink-0 gap-2 sm:flex">
-            <button type="button" onClick={() => slide(-1)} disabled={!canPrev} aria-label="Previous formats" className={ARROW}>
+            <Button variant="outline" size="icon" type="button" onClick={() => slide(-1)} disabled={!canPrev} aria-label="Previous formats" className={ARROW}>
               <ChevronLeft className="h-5 w-5" />
-            </button>
-            <button type="button" onClick={() => slide(1)} disabled={!canNext} aria-label="Next formats" className={ARROW}>
+            </Button>
+            <Button variant="outline" size="icon" type="button" onClick={() => slide(1)} disabled={!canNext} aria-label="Next formats" className={ARROW}>
               <ChevronRight className="h-5 w-5" />
-            </button>
+            </Button>
           </div>
         </div>
 
@@ -122,7 +123,7 @@ export function FormatsShowcase() {
             <article
               key={f.title}
               data-format-card
-              className="group relative aspect-[2/3] w-[78%] shrink-0 snap-start overflow-hidden rounded-2xl bg-hero-muted text-primary-foreground sm:w-[46%] md:w-[36%] lg:w-[27%]"
+              className="group relative aspect-[2/3] w-[78%] shrink-0 snap-start overflow-hidden rounded-lg bg-hero-muted text-primary-foreground sm:w-[46%] md:w-[36%] lg:w-[27%]"
             >
               <img
                 src={f.image}
@@ -134,8 +135,8 @@ export function FormatsShowcase() {
               />
               <div aria-hidden className="absolute inset-0 bg-linear-to-t from-ink from-10% via-ink/75 via-40% to-transparent to-70%" />
               <div className="absolute inset-x-0 bottom-0 p-5 sm:p-6">
-                <p className="text-xs font-bold uppercase tracking-[0.2em] text-accent-brand">{f.tag}</p>
-                <h3 className="platform-hero-title mt-2 text-3xl font-bold uppercase leading-[1.05] text-balance sm:text-4xl">{f.title}</h3>
+                <p className="text-xs font-bold uppercase tracking-normal text-accent-brand">{f.tag}</p>
+                <h3 className="font-display mt-2 text-2xl font-bold leading-tight text-balance sm:text-3xl">{f.title}</h3>
                 <p className="mt-3 text-sm leading-snug text-primary-foreground/85">{f.blurb}</p>
               </div>
             </article>
@@ -143,12 +144,12 @@ export function FormatsShowcase() {
         </div>
 
         <div className="mt-6 flex gap-2 px-6 sm:hidden">
-          <button type="button" onClick={() => slide(-1)} disabled={!canPrev} aria-label="Previous formats" className={ARROW}>
+          <Button variant="outline" size="icon" type="button" onClick={() => slide(-1)} disabled={!canPrev} aria-label="Previous formats" className={ARROW}>
             <ChevronLeft className="h-5 w-5" />
-          </button>
-          <button type="button" onClick={() => slide(1)} disabled={!canNext} aria-label="Next formats" className={ARROW}>
+          </Button>
+          <Button variant="outline" size="icon" type="button" onClick={() => slide(1)} disabled={!canNext} aria-label="Next formats" className={ARROW}>
             <ChevronRight className="h-5 w-5" />
-          </button>
+          </Button>
         </div>
       </div>
     </section>

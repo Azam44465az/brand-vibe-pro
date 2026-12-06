@@ -342,7 +342,7 @@ if (step === 1) {
   const tzOptionsWithCurrent = tz && !tzOptions.includes(tz) ? [tz, ...tzOptions] : tzOptions;
  
   const inputClass =
-    "w-full rounded-xl border-2 border-ink/10 bg-white px-4 py-3 text-base text-ink outline-none focus:border-ink/40 sm:text-sm";
+    "w-full rounded-lg border border-input bg-surface px-4 py-3 text-base text-ink outline-none focus:border-ink/40 sm:text-sm";
   const emailResult = leadEmailSchema.safeParse(email);
   const emailIssue = emailTouched && !emailResult.success ? emailResult.error.issues[0]?.message : null;
   const emailSuggestion = emailTouched ? suggestEmailCorrection(email) : null;
@@ -352,11 +352,11 @@ if (step === 1) {
       <div className="absolute inset-0 bg-ink/70 backdrop-blur-sm" onClick={() => setOpen(false)} />
       <div
         ref={panelRef}
-        className="relative w-full max-w-xl max-h-[95vh] sm:max-h-[92vh] overflow-y-auto rounded-t-[1.75rem] sm:rounded-[2rem] border border-ink/10 bg-white shadow-2xl"
+        className="relative w-full max-w-xl max-h-[95vh] sm:max-h-[92vh] overflow-y-auto rounded-t-[1.75rem] sm:rounded-lg border border-ink/10 bg-surface shadow-2xl"
       >
-        <div className="sticky top-0 z-10 flex items-center justify-between bg-white/95 px-4 pt-4 backdrop-blur sm:px-6">
+        <div className="sticky top-0 z-10 flex items-center justify-between bg-surface/95 px-4 pt-4 backdrop-blur sm:px-6">
           {typeof step === "number" && step > 1 ? (
-            <button
+            <Button variant="ghost"
               type="button"
               onClick={() => {
                 setError("");
@@ -366,24 +366,24 @@ if (step === 1) {
               className="grid h-9 w-9 place-items-center rounded-full bg-ink/5 text-ink hover:bg-ink/10"
             >
               <ArrowLeft className="h-4 w-4" />
-            </button>
+            </Button>
           ) : (
             <span aria-hidden className="h-9 w-9" />
           )}
-          <button
+          <Button variant="ghost"
             type="button"
             onClick={() => setOpen(false)}
             aria-label="Close"
             className="grid h-9 w-9 place-items-center rounded-full bg-ink/5 text-ink hover:bg-ink/10"
           >
             <X className="h-4 w-4" />
-          </button>
+          </Button>
         </div>
  
         {step !== "done" ? (
           <form onSubmit={handleSubmit} className="px-5 pb-8 pt-2 sm:px-8" noValidate>
             <div className="flex items-center justify-between gap-3">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-pink px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-ink">
+              <span className="h-auto inline-flex items-center gap-1.5 rounded-full bg-brand-pink px-3 py-1 text-[11px] font-bold uppercase tracking-normal text-ink">
                 <Sparkles className="h-3 w-3" /> Hire your editor
               </span>
               <span className="text-xs font-semibold text-ink/60">
@@ -409,24 +409,24 @@ if (step === 1) {
  
             {step === 1 && (
               <>
-                <h2 className="font-display mt-5 text-2xl font-extrabold leading-tight text-ink sm:text-3xl">
+                <h2 className="font-display mt-5 text-2xl font-bold leading-tight text-ink sm:text-3xl">
                   Let's get you <Highlight>matched</Highlight>.
                 </h2>
                 <p className="mt-2 text-sm text-muted-foreground">
-                  60 seconds. We reply within 24 hours with your editor.
+                  Tell us a little about yourself. We’ll reply within 24 hours with your editor.
                 </p>
  
                 {planName && (
-                  <div className="mt-5 rounded-2xl border-2 border-ink/10 bg-cream p-4 text-sm">
-                    <div className="text-[11px] font-bold uppercase tracking-wider text-ink/60">
+                  <div className="mt-5 rounded-lg border border-input bg-cream p-4 text-sm">
+                    <div className="text-[11px] font-bold uppercase tracking-normal text-ink/60">
                       Selected plan
                     </div>
                     <div className="mt-1 flex items-baseline justify-between gap-2">
-                      <span className="font-display text-lg font-extrabold text-ink">
+                      <span className="font-display text-lg font-bold text-ink">
                         {planName}
                       </span>
                       {planPrice && (
-                        <span className="font-display text-lg font-extrabold text-ink">
+                        <span className="font-display text-lg font-bold text-ink">
                           {planPrice}
                         </span>
                       )}
@@ -494,7 +494,7 @@ if (step === 1) {
                         options={PLATFORMS}
                         selected={platforms}
                         onToggle={(p) => toggle(p, platforms, setPlatforms)}
-                        activeClass="bg-ink text-white"
+                        activeClass="bg-ink text-primary-foreground"
                       />
                     </Field>
                   )}
@@ -504,11 +504,11 @@ if (step === 1) {
  
             {step === 2 && (
               <>
-                <h2 className="font-display mt-5 text-2xl font-extrabold leading-tight text-ink sm:text-3xl">
+                <h2 className="font-display mt-5 text-2xl font-bold leading-tight text-ink sm:text-3xl">
                   What do you <Highlight>make</Highlight>?
                 </h2>
                 <p className="mt-2 text-sm text-muted-foreground">
-                  Tap everything that fits. This is how we pick your editor.
+                  Share the formats you love creating. We’ll find an editor who understands them.
                 </p>
  
                 <div className="mt-6 space-y-5">
@@ -517,7 +517,7 @@ if (step === 1) {
                       options={ALL_FORMATS}
                       selected={formats}
                       onToggle={(f) => toggle(f, formats, setFormats)}
-                      activeClass="bg-brand-blue text-white"
+                      activeClass="bg-brand-blue text-primary-foreground"
                     />
                   </Field>
                   <Field label="Your goals (select all that apply)">
@@ -534,11 +534,11 @@ if (step === 1) {
  
             {step === 3 && (
               <>
-                <h2 className="font-display mt-5 text-2xl font-extrabold leading-tight text-ink sm:text-3xl">
+                <h2 className="font-display mt-5 text-2xl font-bold leading-tight text-ink sm:text-3xl">
                   Last <Highlight>details</Highlight>.
                 </h2>
                 <p className="mt-2 text-sm text-muted-foreground">
-                  So your editor starts with the right volume, in your timezone.
+                  A few finishing details to help your editor work at your pace, in your timezone.
                 </p>
  
                 <div className="mt-6 space-y-5">
@@ -547,7 +547,7 @@ if (step === 1) {
                       options={VOLUMES}
                       selected={volume ? [volume] : []}
                       onToggle={(v) => setVolume(v)}
-                      activeClass="bg-ink text-white"
+                      activeClass="bg-ink text-primary-foreground"
                     />
                   </Field>
  
@@ -629,10 +629,10 @@ if (step === 1) {
               </p>
             )}
  
-            <button
+            <Button variant="ghost"
               type="submit"
               disabled={submitting || verifyingEmail}
-              className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-brand-blue px-6 py-3.5 text-sm font-semibold text-white shadow-[0_6px_0_0_var(--brand-blue-dark)] transition-all hover:translate-y-0.5 hover:shadow-[0_3px_0_0_var(--brand-blue-dark)] disabled:cursor-not-allowed disabled:opacity-80"
+              className="mt-6 h-12 inline-flex w-full items-center justify-center gap-2 rounded-full bg-brand-blue px-6 py-3.5 text-sm font-semibold text-primary-foreground shadow-button transition-all hover:bg-primary-brand-dark disabled:cursor-not-allowed disabled:opacity-80"
             >
               
 {verifyingEmail ? (
@@ -653,7 +653,7 @@ if (step === 1) {
                   Continue <ArrowRight className="h-4 w-4" />
                 </>
               )}
-            </button>
+            </Button>
             {step === 1 && (
               <p className="mt-3 text-center text-xs text-muted-foreground">
                 No credit card · No spam · Reply in 24h
@@ -665,7 +665,7 @@ if (step === 1) {
             <div className="mx-auto grid h-16 w-16 place-items-center rounded-full bg-brand-pink text-ink">
               <CheckCircle2 className="h-8 w-8" />
             </div>
-            <h2 className="font-display mt-6 text-2xl font-extrabold text-ink sm:text-3xl">
+            <h2 className="font-display mt-6 text-2xl font-bold text-ink sm:text-3xl">
               You're on the list{name ? `, ${name.trim().split(" ")[0]}` : ""}.
             </h2>
             <p className="mt-2 text-sm text-muted-foreground">
@@ -673,7 +673,7 @@ if (step === 1) {
               hours with your matched {platforms.join(" + ")} editor.
             </p>
  
-            <ul className="mt-6 space-y-3 rounded-2xl bg-cream p-5 text-left text-sm">
+            <ul className="mt-6 space-y-3 rounded-lg bg-cream p-5 text-left text-sm">
               <NextStep
                 n={1}
                 title="Match call"
@@ -691,13 +691,13 @@ if (step === 1) {
               />
             </ul>
  
-            <button
+            <Button variant="ghost"
               type="button"
               onClick={() => setOpen(false)}
-              className="mt-6 inline-flex items-center gap-2 rounded-full bg-ink px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-brand-blue-dark"
+              className="mt-6 inline-flex items-center gap-2 rounded-full bg-ink px-6 py-3 text-sm font-semibold text-primary-foreground transition-colors hover:bg-brand-blue-dark"
             >
               <Calendar className="h-4 w-4" /> Got it
-            </button>
+            </Button>
           </div>
         )}
       </div>
@@ -733,17 +733,17 @@ function ChipRow({
       {options.map((o) => {
         const active = selected.includes(o);
         return (
-          <button
+          <Button variant="ghost"
             type="button"
             key={o}
             onClick={() => onToggle(o)}
             aria-pressed={active}
-            className={`rounded-full px-4 py-2 text-xs font-semibold transition-colors ${
+            className={`h-auto rounded-full px-4 py-2 text-xs font-semibold transition-colors ${
               active ? activeClass : "bg-ink/5 text-ink hover:bg-ink/10"
             }`}
           >
             {o}
-          </button>
+          </Button>
         );
       })}
     </div>
@@ -753,7 +753,7 @@ function ChipRow({
 function Field({ label, children }: { label: string; children: ReactNode }) {
   return (
     <label className="block">
-      <span className="mb-1.5 block text-[11px] font-bold uppercase tracking-wider text-ink/60">
+      <span className="mb-1.5 block text-[11px] font-bold uppercase tracking-normal text-ink/60">
         {label}
       </span>
       {children}
@@ -764,7 +764,7 @@ function Field({ label, children }: { label: string; children: ReactNode }) {
 function NextStep({ n, title, body }: { n: number; title: string; body: string }) {
   return (
     <li className="flex items-start gap-3">
-      <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-white font-display text-xs font-extrabold text-ink">
+      <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-surface font-display text-xs font-bold text-ink">
         {n}
       </span>
       <span>
