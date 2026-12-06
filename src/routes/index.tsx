@@ -16,14 +16,14 @@ import { BookingModal, openBookingModal } from "../components/BookingModal";
 import { QuizModal, openQuiz } from "../components/QuizModal";
 import { FinalCTA } from "../components/FinalCTA";
 import { Button } from "../components/ui/button";
-import masonryFilming from "../assets/minimal-creator-phone.jpg";
-import masonryVlogging from "../assets/minimal-creator-sky.jpg";
-import masonryRecording from "../assets/minimal-creator-laptop.jpg";
-import masonryReview from "../assets/minimal-creators-together.jpg";
-import masonryCamera from "../assets/minimal-creator-camera.jpg";
-import masonryTablet from "../assets/minimal-creator-tablet.jpg";
-import creatorBanner from "../assets/creator-banner-sky.jpg";
-import quizConsultationImage from "../assets/quiz-consultation.jpg";
+import masonryFilming from "../assets/creator-recording-phone.jpg";
+import masonryVlogging from "../assets/creator-recording-vlog.jpg";
+import masonryRecording from "../assets/creator-reviewing-edit.jpg";
+import masonryReview from "../assets/creators-reviewing-together.jpg";
+import masonryCamera from "../assets/creator-reviewing-camera.jpg";
+import masonryTablet from "../assets/creator-planning-tablet.jpg";
+import creatorBanner from "../assets/creator-filming-studio-wide.jpg";
+import quizConsultationImage from "../assets/creator-reviewing-edit.jpg";
 
 
 export const Route = createFileRoute("/")({
@@ -219,7 +219,7 @@ function Hero({ onOpenChooser }: { onOpenChooser: () => void }) {
               { img: masonryReview, h: "h-[360px]", label: "Reviewed together" },
             ]} />
             <MasonryColumn items={[
-              { img: masonryVlogging, h: "h-[320px]", label: "On location" },
+              { img: masonryVlogging, h: "h-[320px]", label: "Recording your next vlog" },
               { img: masonryCamera, h: "h-[260px]", label: "Reviewing your latest take" },
             ]} offset />
             <MasonryColumn items={[
@@ -426,7 +426,7 @@ function ServiceBanner({ onOpenChooser }: { onOpenChooser: () => void }) {
   return (
     <section id="pricing" className="bg-background px-4 py-20 sm:px-6 sm:py-24">
       <div className="relative mx-auto max-w-7xl overflow-hidden rounded-lg">
-        <img src={creatorBanner} alt="Creators jumping joyfully into a bright blue sky" loading="lazy" width={1920} height={1024} className="absolute inset-0 h-full w-full object-cover object-left" />
+        <img src={creatorBanner} alt="Two content creators recording with a camera and phone in a softly sunlit studio" loading="lazy" width={1920} height={1024} className="absolute inset-0 h-full w-full object-cover object-left" />
         <div aria-hidden className="absolute inset-0 bg-gradient-to-r from-ink/10 via-ink/60 to-ink/90" />
         <div className="relative ml-auto flex min-h-[560px] max-w-xl flex-col justify-center p-8 text-primary-foreground sm:p-12">
           <h2 className="font-display text-4xl font-bold tracking-normal sm:text-5xl md:text-6xl">Create once. Show up everywhere.</h2>
@@ -445,7 +445,7 @@ function QuizPrompt() {
     <section id="quiz" className="pt-16 pb-4 sm:pt-20 sm:pb-6">
       <div className="mx-auto max-w-5xl px-4 sm:px-6">
         <div className="flex flex-col gap-6 overflow-hidden rounded-lg bg-hero-card p-5 sm:p-7 md:flex-row md:items-center md:gap-8 md:p-8">
-          <img src={quizConsultationImage} alt="Creator reviewing video content on her phone and laptop" width={1280} height={1024} loading="lazy" className="h-44 w-full rounded-xl object-cover sm:h-56 md:h-48 md:w-[260px] md:shrink-0" />
+          <img src={quizConsultationImage} alt="Creator reviewing a video edit on her laptop in a bright studio" width={1280} height={1024} loading="lazy" className="h-44 w-full rounded-xl object-cover sm:h-56 md:h-48 md:w-[260px] md:shrink-0" />
           <div className="min-w-0 flex-1">
             <h2 className="font-display text-balance text-2xl font-bold text-ink sm:text-3xl md:text-4xl">Let’s find your fit.</h2>
             <p className="mt-3 max-w-xl text-sm leading-relaxed text-ink/70 sm:text-base">

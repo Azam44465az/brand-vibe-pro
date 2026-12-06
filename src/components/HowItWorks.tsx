@@ -1,6 +1,6 @@
-import editorImage from "../assets/process-editor.jpg";
-import collaborationImage from "../assets/process-collaboration.jpg";
-import creatorImage from "../assets/process-creator.jpg";
+import editorImage from "../assets/creator-process-editor.jpg";
+import collaborationImage from "../assets/creator-process-review.jpg";
+import creatorImage from "../assets/creator-process-filming.jpg";
 
 export function HowItWorks({ platform }: { platform?: "Instagram" | "YouTube" }) {
   const steps = [
@@ -15,14 +15,14 @@ export function HowItWorks({ platform }: { platform?: "Instagram" | "YouTube" })
       title: "Create together.",
       description: "You bring the footage. Your editor brings the hooks, pacing and polish. Review every cut in one shared workspace.",
       image: collaborationImage,
-      alt: "Content creator reviewing footage with her remote editor on a laptop",
+      alt: "Two creators reviewing a video edit together on a laptop",
       color: "bg-accent text-accent-foreground",
     },
     {
       title: "Keep showing up.",
       description: "Stay focused on creating. Get on-brand content on schedule, built to earn attention and keep your audience coming back.",
       image: creatorImage,
-      alt: "Content creator recording a talking-head video with a camera and microphone",
+      alt: "Creator recording a talking-head video on a phone with a microphone",
       color: "bg-primary text-primary-foreground",
     },
   ];

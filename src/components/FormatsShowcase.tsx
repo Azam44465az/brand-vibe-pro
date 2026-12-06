@@ -1,13 +1,13 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Button } from "./ui/button";
-import episodicSeries from "../assets/format-episodic-series.jpg";
-import socialSeries from "../assets/format-social-series.jpg";
-import dayInTheLife from "../assets/format-day-in-the-life.jpg";
-import miniDocumentary from "../assets/format-mini-documentary.jpg";
-import talkShows from "../assets/format-talk-shows.jpg";
-import aiGenerated from "../assets/format-ai-generated.jpg";
-import podcasting from "../assets/format-podcasting.jpg";
+import episodicSeries from "../assets/creator-episodic-show.jpg";
+import socialSeries from "../assets/creator-social-show.jpg";
+import dayInTheLife from "../assets/creator-lifestyle-story.jpg";
+import miniDocumentary from "../assets/creator-documentary-story.jpg";
+import talkShows from "../assets/creators-interview-show.jpg";
+import aiGenerated from "../assets/creator-ai-visuals.jpg";
+import podcasting from "../assets/creator-podcast-show.jpg";
 
 const FORMATS = [
   {
@@ -22,35 +22,35 @@ const FORMATS = [
     tag: "Social-first series",
     blurb: "Part-by-part stories built to earn the follow.",
     image: socialSeries,
-    alt: "Creator filming a social series on a phone and ring light",
+    alt: "Creator recording a social series with a phone and microphone",
   },
   {
     title: "Day-in-the-Life & Behind-the-Scenes",
     tag: "Lifestyle",
     blurb: "Everyday footage cut into stories people watch to the end.",
     image: dayInTheLife,
-    alt: "Creator vlogging with a handheld camera and an iced coffee",
+    alt: "Lifestyle creator filming with a handheld camera in a sunlit studio",
   },
   {
     title: "Social Mini Documentaries & Storytelling",
     tag: "Documentary",
     blurb: "Short, cinematic stories with real narrative pull.",
     image: miniDocumentary,
-    alt: "Filmmaker with a cinema camera on their shoulder",
+    alt: "Documentary creator filming with a camera on a tripod",
   },
   {
     title: "Talk Shows, Game Shows & Interview Shows",
     tag: "Shows",
     blurb: "Multi-camera conversations cut tight and made clippable.",
     image: talkShows,
-    alt: "Two hosts laughing with microphones on pastel armchairs",
+    alt: "Two interview hosts sharing a conversation with studio microphones",
   },
   {
     title: "AI-Generated Content",
     tag: "AI",
     blurb: "AI visuals and scenes, finished by a human editor.",
     image: aiGenerated,
-    alt: "Creator with a tablet looking at floating glowing shapes",
+    alt: "Creator developing AI-assisted visuals on a tablet in her studio",
   },
   {
     title: "Podcasting",

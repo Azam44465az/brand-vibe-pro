@@ -13,7 +13,7 @@ import { BookingModal, openBookingModal } from "../components/BookingModal";
 import { FinalCTA } from "../components/FinalCTA";
 import { Button } from "../components/ui/button";
 import { PlatformQuizModal, openPlatformQuiz, type PlatformQuizConfig } from "../components/PlatformQuizModal";
-import quizConsultationImage from "../assets/quiz-consultation.jpg";
+import quizConsultationImage from "../assets/creator-reviewing-edit.jpg";
 import { YouTubePricing } from "../components/YouTubePricing";
 
 const hire = () => openBookingModal({ platform: "YouTube" });
@@ -332,7 +332,7 @@ function QuizPrompt() {
     <section className="pt-16 pb-4 sm:pt-20 sm:pb-6">
       <div className="mx-auto max-w-5xl px-4 sm:px-6">
         <div className="flex flex-col gap-6 overflow-hidden rounded-lg bg-hero-card p-5 sm:p-7 md:flex-row md:items-center md:gap-8 md:p-8">
-          <img src={quizConsultationImage} alt="Creator reviewing video content on her phone and laptop" width={1280} height={1024} loading="lazy" className="h-44 w-full rounded-xl object-cover sm:h-56 md:h-48 md:w-[260px] md:shrink-0" />
+          <img src={quizConsultationImage} alt="Creator reviewing a video edit on her laptop in a bright studio" width={1280} height={1024} loading="lazy" className="h-44 w-full rounded-xl object-cover sm:h-56 md:h-48 md:w-[260px] md:shrink-0" />
           <div className="min-w-0 flex-1">
             <h2 className="font-display text-balance text-2xl font-bold text-ink sm:text-3xl md:text-4xl">Find your YouTube fit.</h2>
             <p className="mt-3 max-w-xl text-sm leading-relaxed text-ink/70 sm:text-base">
