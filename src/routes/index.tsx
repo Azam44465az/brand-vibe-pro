@@ -476,6 +476,10 @@ function FAQ() {
       a: "Your content manager takes responsibility for keeping your content production moving, from coordinating edits and your production flow to staying on top of relevant trends, formats and posting schedules. They help keep your content consistent across platforms, so you can focus on creating instead of managing every moving part. With Scoobie Plus, that also includes AI-powered editing and content creation, keeping up with AI content trends, and coordinating repurposing and distribution.",
     },
     {
+      q: "What's in the Editor’s toolkit?",
+      a: "Our editors work with tools including CapCut, Adobe Premiere Pro, Adobe After Effects, DaVinci Resolve, Final Cut Pro, Instagram Edits and Claude. They choose the right tools for your content, from editing, captions and sound to motion graphics and AI-assisted creative work, while keeping your style consistent. Advanced creative work and AI-powered content creation are part of Scoobie Plus.",
+    },
+    {
       q: "What does my dedicated editor handle?",
       a: "Your editor handles professional editing, brand-specific captions, sound design, visual enhancements, hook and pacing improvements, and consistent formatting. You collaborate through a dedicated communication channel, with organized file delivery and project management.",
     },
@@ -490,6 +494,10 @@ function FAQ() {
     {
       q: "Can you repurpose content I've already created?",
       a: "Yes. With Scoobie Plus, we combine AI-powered technology and creative expertise to turn your videos and existing content library into short-form clips, carousels, graphics, quotes and articles. Each piece is tailored to its platform and strategically distributed to help you reach new audiences without creating everything from scratch.",
+    },
+    {
+      q: "What are the benefits of Content Repurposing & Distribution?",
+      a: "Included in Scoobie Plus, Content Repurposing & Distribution helps you get more value from content you already own. Expand beyond your primary platform, connect with new audiences and communities, create additional revenue opportunities, and grow your brand across platforms. It also reduces your reliance on a single channel or algorithm and saves time by making existing content work harder instead of starting from scratch.",
     },
     {
       q: "How quickly will I receive my edits?",
