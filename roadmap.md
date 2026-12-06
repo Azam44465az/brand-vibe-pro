@@ -67,3 +67,7 @@
 # Content repurposing and distribution
 - [x] Add a shared creator-focused section immediately after Formats on all three pages, including the supplied output types and six benefits.
 - [x] Verify imagery, layout, and the Talk to us action on desktop and mobile.
+
+# FAQ refresh
+- [x] Refresh Home, Instagram and YouTube questions and answers around creators, dedicated editing, specialized formats, current packages and repurposing.
+- [x] Verify FAQ expansion and readable answers on desktop and mobile across all three pages.

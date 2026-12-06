@@ -469,27 +469,35 @@ function FAQ() {
   const items = [
     {
       q: "Who is Scoobie for?",
-      a: "Creators, founders, personal brands, real estate agents, e-commerce brands, and any business creating video content regularly. If you need consistent edits without hiring a full-time editor, we match you with a dedicated pro.",
+      a: "Scoobie is built for creators who want to publish consistently without spending hours editing or managing freelancers. Whether you're building a personal brand, a channel or a recurring show, you get a dedicated professional editor who learns your content and style.",
     },
     {
-      q: "How fast is the turnaround?",
-      a: "Standard short-form edits are delivered within 48 hours. Long-form YouTube videos and more complex projects typically take 3–5 business days depending on length and revisions.",
+      q: "What does my dedicated editor handle?",
+      a: "Your editor handles professional editing, brand-specific captions, sound design, visual enhancements, hook and pacing improvements, and consistent formatting. You collaborate through a dedicated communication channel, with organized file delivery and project management.",
     },
     {
-      q: "What formats do you edit?",
-      a: "Instagram Reels, Stories, Carousels, TikToks, YouTube Shorts, long-form YouTube videos, LinkedIn videos, UGC ads, podcast clips, and more. You pick the platform and formats, your editor handles the rest.",
+      q: "Which content formats do you specialize in?",
+      a: "We specialize in episodic and social-first series, day-in-the-life and behind-the-scenes content, social mini documentaries and storytelling, talk shows, game shows, interviews, AI-generated content and podcasts. Both packages cover all Scoobie specialized formats; AI-powered content creation is an additional Scoobie Plus feature.",
     },
     {
-      q: "How does the editor matching work?",
-      a: "We look at your platform, content style, volume, and timezone, then assign you an editor who already has experience in your niche. You can request a swap if the fit isn't right.",
+      q: "What's the difference between Try Scoobie and Scoobie Plus?",
+      a: "Try Scoobie gives you a dedicated professional editor and the essentials for consistent, on-brand videos. Scoobie Plus includes everything in Try Scoobie, plus Content Repurposing & Distribution intelligence, advanced creative work, AI-powered editing and content creation, thumbnail and cover design, and priority production support. Talk to us to find the right fit for your content.",
+    },
+    {
+      q: "Can you repurpose content I've already created?",
+      a: "Yes. With Scoobie Plus, we combine AI-powered technology and creative expertise to turn your videos and existing content library into short-form clips, carousels, graphics, quotes and articles. Each piece is tailored to its platform and strategically distributed to help you reach new audiences without creating everything from scratch.",
+    },
+    {
+      q: "How quickly will I receive my edits?",
+      a: "Try Scoobie includes a 48-hour turnaround for standard Instagram short-form edits and standard YouTube long-form edits. Scoobie Plus adds a priority production queue. For complex projects, we'll confirm the scope and delivery schedule with you before work begins.",
     },
     {
       q: "Are revisions included?",
-      a: "Yes. Every plan includes 2 revision rounds per video, so the final cut lands exactly right. Scoobie Plus adds priority editing support when a video needs another pass fast.",
+      a: "Try Scoobie includes 2 revision rounds per video to refine the edit around your feedback. Scoobie Plus includes everything in Try Scoobie and adds priority editing support. Share your feedback through your dedicated communication channel so your editor can keep the next version aligned with your style.",
     },
     {
-      q: "Can I pause or cancel my plan?",
-      a: "Absolutely. Plans are monthly and you can pause, upgrade, downgrade, or cancel anytime. No long-term contracts or hidden fees.",
+      q: "How do I get started?",
+      a: "Select your platform and choose Talk to us. Tell us about your content, share your creator profile if you'd like, and choose email or WhatsApp as your preferred contact method. We'll discuss your goals, content needs and package options with you before you get started.",
     },
   ];
   return (

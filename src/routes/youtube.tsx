@@ -355,11 +355,14 @@ function QuizPrompt() {
 /* ---------- FAQ ---------- */
 function FAQ() {
   const qs = [
-    { q: "How fast will I get my first video?", a: "Editing turnaround is 48 hours. Scoobie Plus adds a priority production queue." },
-    { q: "Do you edit both long-form and Shorts?", a: "Yes — one dedicated editor handles both. Turning long-form into Shorts is part of Scoobie Plus." },
-    { q: "Do you make thumbnails?", a: "Yes — thumbnail and cover design is part of Scoobie Plus, built for clicks." },
-    { q: "Can I swap my editor?", a: "Swap editors any time with one click. We'll re-match you instantly with no questions asked." },
-    { q: "Can I pause my plan?", a: "Yes — talk to us and we’ll adjust your plan around your content calendar." },
+    { q: "Who is Scoobie's YouTube service for?", a: "Creators who want to publish long-form videos consistently without spending hours editing or coordinating freelancers. Your dedicated professional editor learns your channel's style and helps make every upload feel connected to your brand." },
+    { q: "What does my YouTube editor handle?", a: "Professional long-form editing, brand-specific captions and subtitles, sound design, visual enhancements, hook and pacing improvements, and consistent brand formatting. You also get a dedicated communication channel and organized file delivery and project management." },
+    { q: "Can you match my channel's style?", a: "Yes. Try Scoobie includes a custom editing style based on your existing content. Share your channel, reference videos and brand preferences so your editor can build on your established look and pacing. Scoobie Plus also includes custom editing templates." },
+    { q: "Which specialized formats do you edit?", a: "Both packages cover all Scoobie specialized formats, including episodic and social-first series, day-in-the-life and behind-the-scenes content, documentaries and storytelling, talk shows, game shows, interviews, AI-generated content and podcasts. AI-powered content creation is an additional Scoobie Plus feature." },
+    { q: "How quickly will I receive my long-form edits?", a: "Try Scoobie includes a 48-hour turnaround for standard long-form edits. Scoobie Plus adds a priority production queue. For more complex projects involving advanced animation, visual effects or content creation, we'll confirm the scope and delivery schedule with you before work begins." },
+    { q: "How many revisions are included?", a: "Try Scoobie includes 2 revision rounds per video. Scoobie Plus includes everything in Try Scoobie and adds priority editing support. Share feedback through your dedicated communication channel so your editor can refine the next version around your channel's style." },
+    { q: "Can you turn my videos into Shorts and content for other platforms?", a: "Yes. Scoobie Plus includes long-form to short-form repurposing and Content Repurposing & Distribution intelligence. We transform your videos and existing content library into Shorts, carousels, graphics, quotes and articles, tailored to each platform and strategically distributed to reach new audiences. These features are not included in Try Scoobie." },
+    { q: "Are thumbnails included, and which package should I choose?", a: "Thumbnail and cover design are included in Scoobie Plus, alongside advanced captions and animations, VFX and motion graphics, AI-powered content creation, and priority production support. Try Scoobie is for dedicated, consistent long-form editing. Select Talk to us on either package to discuss your channel and find the right fit." },
   ];
   return (
     <section id="faq" className="bg-cream py-24">
