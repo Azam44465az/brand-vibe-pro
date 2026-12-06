@@ -469,7 +469,11 @@ function FAQ() {
   const items = [
     {
       q: "Who is Scoobie for?",
-      a: "Scoobie is built for creators who want to publish consistently without spending hours editing or managing freelancers. Whether you're building a personal brand, a channel or a recurring show, you get a dedicated professional editor who learns your content and style.",
+      a: "Scoobie is built for creators who want to publish consistently without spending hours editing or managing freelancers. Whether you're building a personal brand, a channel or a recurring show, you get a dedicated professional editor and manager who learns your content and style.",
+    },
+    {
+      q: "What does a content manager do?",
+      a: "Your content manager takes responsibility for keeping your content production moving, from coordinating edits and your production flow to staying on top of relevant trends, formats and posting schedules. They help keep your content consistent across platforms, so you can focus on creating instead of managing every moving part. With Scoobie Plus, that also includes AI-powered editing and content creation, keeping up with AI content trends, and coordinating repurposing and distribution.",
     },
     {
       q: "What does my dedicated editor handle?",
