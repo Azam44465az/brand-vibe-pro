@@ -10,7 +10,6 @@ export function HowItWorks({ platform }: { platform?: "Instagram" | "YouTube" })
       image: editorImage,
       alt: "Video editor in a bright studio with a video editing timeline on his screens",
       color: "bg-secondary text-secondary-foreground",
-      caption: "Your style. Your dedicated editor.",
     },
     {
       title: "Create together.",
@@ -18,7 +17,6 @@ export function HowItWorks({ platform }: { platform?: "Instagram" | "YouTube" })
       image: collaborationImage,
       alt: "Content creator reviewing footage with her remote editor on a laptop",
       color: "bg-accent text-accent-foreground",
-      caption: "One place to brief, review and approve.",
     },
     {
       title: "Keep showing up.",
@@ -26,7 +24,6 @@ export function HowItWorks({ platform }: { platform?: "Instagram" | "YouTube" })
       image: creatorImage,
       alt: "Content creator recording a talking-head video with a camera and microphone",
       color: "bg-primary text-primary-foreground",
-      caption: "A content rhythm you can count on.",
     },
   ];
 
@@ -42,10 +39,9 @@ export function HowItWorks({ platform }: { platform?: "Instagram" | "YouTube" })
                 <h3 className="mt-5 font-display text-3xl font-extrabold leading-tight tracking-normal">{step.title}</h3>
                 <p className="mt-4 text-sm leading-6 text-muted-foreground sm:text-base">{step.description}</p>
               </div>
-              <div className="px-6 sm:px-7">
+              <div className="px-6 pb-6 sm:px-7 sm:pb-7">
                 <img src={step.image} alt={step.alt} loading="lazy" width={1024} height={768} className="aspect-[4/3] w-full rounded-sm object-cover" />
               </div>
-              <p className="px-6 py-5 text-xs font-semibold leading-5 text-muted-foreground sm:px-7">{step.caption}</p>
             </article>
           ))}
         </div>
