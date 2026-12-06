@@ -156,7 +156,7 @@ function Nav({ onOpenChooser }: { onOpenChooser: () => void }) {
 }
 
 function RotatingRole() {
-  const words = ["video editor", "content partner"];
+  const words = ["video editor", "content manager"];
   const [idx, setIdx] = useState(0);
   const [shown, setShown] = useState(true);
 
