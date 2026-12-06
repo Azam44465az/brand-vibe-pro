@@ -19,7 +19,6 @@ import {
   MoreHorizontal,
   Zap,
 } from "lucide-react";
-import { Button } from "./ui/button";
 import { openBookingModal } from "./BookingModal";
 
 export function openQuiz() {
@@ -159,10 +158,10 @@ export function QuizModal() {
   return (
     <div className="fixed inset-0 z-[110] flex items-end justify-center p-0 sm:items-center sm:p-4">
       <div className="absolute inset-0 bg-ink/70 backdrop-blur-sm" onClick={() => setOpen(false)} />
-      <div className="relative w-full max-w-2xl max-h-[95vh] sm:max-h-[92vh] overflow-y-auto rounded-t-[1.75rem] sm:rounded-lg border border-ink/10 bg-surface shadow-2xl">
-        <div className="sticky top-0 z-10 flex items-center justify-between gap-3 border-b border-ink/5 bg-surface/95 px-4 py-3 backdrop-blur sm:px-6 sm:py-4">
+      <div className="relative w-full max-w-2xl max-h-[95vh] sm:max-h-[92vh] overflow-y-auto rounded-t-[1.75rem] sm:rounded-[2rem] border border-ink/10 bg-white shadow-2xl">
+        <div className="sticky top-0 z-10 flex items-center justify-between gap-3 border-b border-ink/5 bg-white/95 px-4 py-3 backdrop-blur sm:px-6 sm:py-4">
           <div className="min-w-0 flex-1">
-            <div className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-normal text-ink/60 sm:text-[11px]">
+            <div className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-wider text-ink/60 sm:text-[11px]">
               <Sparkles className="h-3 w-3 shrink-0 text-brand-blue" />
               <span className="truncate">
                 {isResult ? "Your custom plan" : `Step ${step + 1} of ${TOTAL_STEPS}`}
@@ -175,13 +174,13 @@ export function QuizModal() {
               />
             </div>
           </div>
-          <Button variant="ghost"
+          <button
             onClick={() => setOpen(false)}
             aria-label="Close"
             className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-ink/5 text-ink hover:bg-ink/10"
           >
             <X className="h-4 w-4" />
-          </Button>
+          </button>
         </div>
 
         <div className="px-4 py-6 sm:px-8 sm:py-8">
@@ -196,25 +195,25 @@ export function QuizModal() {
                     {ROLES.map((r) => {
                       const active = role === r.id;
                       return (
-                        <Button variant="ghost"
+                        <button
                           key={r.id}
                           onClick={() => setRole(r.id)}
-                          className={`h-auto justify-start whitespace-normal flex items-start gap-3 rounded-lg border-2 p-4 text-left transition-all ${
+                          className={`flex items-start gap-3 rounded-2xl border-2 p-4 text-left transition-all ${
                             active
                               ? "border-ink bg-cream"
-                              : "border-ink/10 bg-surface hover:border-ink/25"
+                              : "border-ink/10 bg-white hover:border-ink/25"
                           }`}
                         >
-                          <span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-brand-yellow text-ink">
+                          <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-brand-yellow text-ink">
                             {r.icon}
                           </span>
                           <span>
-                            <span className="font-display block text-lg font-bold text-ink">
+                            <span className="font-display block text-lg font-extrabold text-ink">
                               {r.id}
                             </span>
                             <span className="text-sm text-ink/60">{r.desc}</span>
                           </span>
-                        </Button>
+                        </button>
                       );
                     })}
                   </div>
@@ -230,19 +229,19 @@ export function QuizModal() {
                     {PLATFORMS.map((p) => {
                       const active = platforms.includes(p.id);
                       return (
-                        <Button variant="ghost"
+                        <button
                           key={p.id}
                           onClick={() => toggle(p.id, platforms, setPlatforms)}
                           className={`inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold transition-colors ${
                             active
-                              ? "bg-brand-blue text-primary-foreground"
+                              ? "bg-brand-blue text-white"
                               : "bg-ink/5 text-ink hover:bg-ink/10"
                           }`}
                           aria-pressed={active}
                         >
                           {p.icon}
                           {p.id}
-                        </Button>
+                        </button>
                       );
                     })}
                   </div>
@@ -258,10 +257,10 @@ export function QuizModal() {
                     {FORMATS.map((f) => {
                       const active = formats.includes(f);
                       return (
-                        <Button variant="ghost"
+                        <button
                           key={f}
                           onClick={() => toggleFormat(f)}
-                          className={`h-auto rounded-full px-4 py-2.5 text-sm font-semibold transition-colors ${
+                          className={`rounded-full px-4 py-2.5 text-sm font-semibold transition-colors ${
                             active
                               ? "bg-brand-pink text-ink"
                               : "bg-ink/5 text-ink hover:bg-ink/10"
@@ -269,7 +268,7 @@ export function QuizModal() {
                           aria-pressed={active}
                         >
                           {f}
-                        </Button>
+                        </button>
                       );
                     })}
                   </div>
@@ -284,22 +283,22 @@ export function QuizModal() {
                   <div className="space-y-5">
                     {formats.map((f) => (
                       <div key={f}>
-                        <div className="font-display text-sm font-bold text-ink">{f}</div>
+                        <div className="font-display text-sm font-extrabold text-ink">{f}</div>
                         <div className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-4">
                           {volumeOptionsFor(f).map((v) => {
                             const active = volumes[f] === v;
                             return (
-                              <Button variant="ghost"
+                              <button
                                 key={v}
                                 onClick={() => setVolumes((s) => ({ ...s, [f]: v }))}
-                                className={`h-auto rounded-lg border px-3 py-3 text-center font-display text-base font-bold transition-all ${
+                                className={`rounded-xl border-2 px-3 py-3 text-center font-display text-base font-extrabold transition-all ${
                                   active
                                     ? "border-ink bg-brand-yellow text-ink"
-                                    : "border-ink/10 bg-surface text-ink hover:border-ink/25"
+                                    : "border-ink/10 bg-white text-ink hover:border-ink/25"
                                 }`}
                               >
                                 {v}
-                              </Button>
+                              </button>
                             );
                           })}
                         </div>
@@ -315,17 +314,17 @@ export function QuizModal() {
                     {TURNAROUNDS.map((t) => {
                       const active = turnaround === t;
                       return (
-                        <Button variant="ghost"
+                        <button
                           key={t}
                           onClick={() => setTurnaround(t)}
-                          className={`h-auto rounded-lg border px-4 py-5 text-center font-display text-xl font-bold transition-all ${
+                          className={`rounded-2xl border-2 px-4 py-5 text-center font-display text-xl font-extrabold transition-all ${
                             active
                               ? "border-ink bg-brand-pink text-ink"
-                              : "border-ink/10 bg-surface text-ink hover:border-ink/25"
+                              : "border-ink/10 bg-white text-ink hover:border-ink/25"
                           }`}
                         >
                           {t}
-                        </Button>
+                        </button>
                       );
                     })}
                   </div>
@@ -333,21 +332,21 @@ export function QuizModal() {
               )}
 
               <div className="mt-8 flex items-center justify-between gap-2">
-                <Button variant="ghost"
+                <button
                   onClick={() => setStep((s) => Math.max(0, s - 1))}
                   disabled={step === 0}
-                  className="h-auto inline-flex items-center gap-1.5 rounded-full border border-input bg-surface px-4 py-2.5 text-sm font-semibold text-ink transition-colors hover:border-ink/25 disabled:opacity-40 sm:px-5"
+                  className="inline-flex items-center gap-1.5 rounded-full border-2 border-ink/10 bg-white px-4 py-2.5 text-sm font-semibold text-ink transition-colors hover:border-ink/25 disabled:opacity-40 sm:px-5"
                 >
                   <ArrowLeft className="h-4 w-4" /> Back
-                </Button>
-                <Button variant="ghost"
+                </button>
+                <button
                   onClick={() => setStep((s) => s + 1)}
                   disabled={!canAdvance()}
-                  className="h-auto inline-flex items-center gap-1.5 rounded-full bg-brand-blue px-5 py-3 text-sm font-semibold text-primary-foreground shadow-button transition-all hover:bg-primary-brand-dark disabled:cursor-not-allowed disabled:opacity-40 disabled:shadow-none sm:px-6"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-brand-blue px-5 py-3 text-sm font-semibold text-white shadow-[0_6px_0_0_var(--brand-blue-dark)] transition-all hover:translate-y-0.5 hover:shadow-[0_3px_0_0_var(--brand-blue-dark)] disabled:cursor-not-allowed disabled:opacity-40 disabled:shadow-none sm:px-6"
                 >
                   {step === TOTAL_STEPS - 1 ? "See my plan" : "Continue"}
                   <ArrowRight className="h-4 w-4" />
-                </Button>
+                </button>
               </div>
             </>
           )}
@@ -355,10 +354,10 @@ export function QuizModal() {
           {isResult && (
             <div>
               <div className="text-center">
-                <div className="mx-auto grid h-14 w-14 place-items-center rounded-lg bg-brand-yellow">
+                <div className="mx-auto grid h-14 w-14 place-items-center rounded-2xl bg-brand-yellow">
                   <Zap className="h-7 w-7 text-ink" />
                 </div>
-                <h2 className="font-display mt-5 text-balance text-3xl font-bold text-ink md:text-4xl">
+                <h2 className="font-display mt-5 text-balance text-3xl font-extrabold text-ink md:text-4xl">
                   Your recommended plan
                 </h2>
                 <p className="mt-2 text-sm text-muted-foreground">
@@ -366,19 +365,19 @@ export function QuizModal() {
                 </p>
               </div>
 
-              <div className="mt-6 overflow-hidden rounded-lg border border-input bg-cream">
-                <div className="bg-ink px-5 py-5 text-primary-foreground sm:px-6">
-                  <div className="text-[11px] font-bold uppercase tracking-normal text-primary-foreground/60">
+              <div className="mt-6 overflow-hidden rounded-3xl border-2 border-ink/10 bg-cream">
+                <div className="bg-ink px-5 py-5 text-white sm:px-6">
+                  <div className="text-[11px] font-bold uppercase tracking-wider text-white/60">
                     {recommendation.tier}
                   </div>
-                  <div className="font-display mt-1 text-xl font-bold sm:text-2xl">
+                  <div className="font-display mt-1 text-xl font-extrabold sm:text-2xl">
                     {recommendation.name}
                   </div>
                   <div className="mt-3 flex items-baseline gap-1">
-                    <span className="font-display text-3xl font-bold text-brand-yellow sm:text-4xl">
+                    <span className="font-display text-3xl font-extrabold text-brand-yellow sm:text-4xl">
                       {recommendation.priceLabel}
                     </span>
-                    <span className="text-sm font-semibold text-primary-foreground/70">/month</span>
+                    <span className="text-sm font-semibold text-white/70">/month</span>
                   </div>
                 </div>
                 <div className="p-6">
@@ -395,18 +394,18 @@ export function QuizModal() {
               </div>
 
               <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-                <Button variant="ghost"
+                <button
                   onClick={bookThis}
-                  className="h-auto inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-brand-blue px-6 py-3.5 text-sm font-semibold text-primary-foreground shadow-button transition-all hover:bg-primary-brand-dark"
+                  className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-brand-blue px-6 py-3.5 text-sm font-semibold text-white shadow-[0_6px_0_0_var(--brand-blue-dark)] transition-all hover:translate-y-0.5 hover:shadow-[0_3px_0_0_var(--brand-blue-dark)]"
                 >
                   Book this plan <ArrowRight className="h-4 w-4" />
-                </Button>
-                <Button variant="ghost"
+                </button>
+                <button
                   onClick={() => setStep(0)}
-                  className="h-auto inline-flex items-center justify-center gap-2 rounded-full border border-input bg-surface px-6 py-3.5 text-sm font-semibold text-ink transition-colors hover:border-ink/25"
+                  className="inline-flex items-center justify-center gap-2 rounded-full border-2 border-ink/10 bg-white px-6 py-3.5 text-sm font-semibold text-ink transition-colors hover:border-ink/25"
                 >
                   <ArrowLeft className="h-4 w-4" /> Retake quiz
-                </Button>
+                </button>
               </div>
               <p className="mt-3 text-center text-xs text-muted-foreground">
                 No credit card · Pause or cancel anytime · Checkout coming soon
@@ -430,7 +429,7 @@ function Step({
 }) {
   return (
     <div>
-      <h2 className="font-display text-balance text-2xl font-bold text-ink md:text-3xl">
+      <h2 className="font-display text-balance text-2xl font-extrabold text-ink md:text-3xl">
         {title}
       </h2>
       {sub && <p className="mt-2 text-sm text-muted-foreground">{sub}</p>}

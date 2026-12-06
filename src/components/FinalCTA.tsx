@@ -1,7 +1,7 @@
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 import type { ReactNode } from "react";
 import { Button } from "@/components/ui/button";
-import ctaCreators from "../assets/creator-studio-sofa.jpg";
+import ctaCreators from "../assets/cta-creators-couch.jpg";
 
 interface FinalCTAProps {
   onHire: () => void;
@@ -17,16 +17,16 @@ interface FinalCTAProps {
 export function FinalCTA({
   onHire,
   headline,
-  description = "Tell us where you create. We’ll introduce you to a dedicated editor with experience in your format, ready to bring your vision to life.",
+  description = "Tell us where you post and we'll match you with an editor who's shipped for that exact format.",
   primaryLabel = "Hire an editor",
   secondaryLabel = "Talk to us",
   trustText = "Editors matched in 24 hours · Pause or cancel any time",
   image = ctaCreators,
-  imageAlt = "Three creators reviewing their content with a camera, laptop and phone on a blush sofa in a sunlit studio",
+  imageAlt = "Three creators sitting together on an orange couch, reviewing video edits on their laptops in a sunlit studio",
 }: FinalCTAProps) {
   const defaultHeadline = (
     <>
-      Ready to meet your{" "}
+      Ready to hire your{" "}
       <span className="inline-block rounded-lg bg-accent-brand px-2 py-1 text-ink sm:rounded-xl sm:px-3">
         personal editor?
       </span>
@@ -35,7 +35,7 @@ export function FinalCTA({
 
   return (
     <section className="px-4 py-16 sm:px-6 sm:py-20 lg:py-24">
-      <div data-final-cta className="relative mx-auto max-w-7xl overflow-hidden rounded-lg bg-ink text-primary-foreground">
+      <div data-final-cta className="relative mx-auto max-w-7xl overflow-hidden rounded-3xl bg-ink text-primary-foreground">
           <img
             src={image}
             alt={imageAlt}
@@ -50,7 +50,7 @@ export function FinalCTA({
           />
         <div className="relative flex min-h-[560px] max-w-xl flex-col justify-center p-8 sm:p-12">
           <div className="max-w-xl">
-            <h2 className="font-display text-balance text-3xl font-bold sm:text-4xl md:text-5xl lg:text-[3.25rem] lg:leading-[1.05]">
+            <h2 className="font-display text-balance text-3xl font-extrabold sm:text-4xl md:text-5xl lg:text-[3.25rem] lg:leading-[1.05]">
               {headline ?? defaultHeadline}
             </h2>
             <p className="mt-5 max-w-lg text-base text-primary-foreground/85 sm:mt-6 sm:text-lg">

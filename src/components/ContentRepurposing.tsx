@@ -1,5 +1,5 @@
 import { ArrowRight, Layers, UserPlus, CircleDollarSign, Rocket, Split, Gauge } from "lucide-react";
-import creatorImage from "../assets/creator-repurposing-studio.jpg";
+import creatorImage from "../assets/repurposing-creators.jpg";
 import { Button } from "./ui/button";
 
 const benefits = [
@@ -15,11 +15,11 @@ export function ContentRepurposing({ onTalk }: { onTalk: () => void }) {
   return (
     <section id="repurposing" aria-labelledby="repurposing-title" className="bg-background text-foreground">
       <div className="relative overflow-hidden bg-accent">
-        <img src={creatorImage} alt="Three creators collaborating with a camera, laptop and phone in a softly sunlit studio" width={1672} height={941} loading="lazy" className="absolute inset-0 hidden h-full w-full object-cover lg:block" />
+        <img src={creatorImage} alt="Three creators with a vlogging camera, laptop and phone in a bright pastel studio" width={1672} height={941} loading="lazy" className="absolute inset-0 hidden h-full w-full object-cover lg:block" />
         <div className="relative mx-auto flex max-w-7xl items-center px-6 py-14 sm:py-20 lg:min-h-[680px] lg:py-16">
           <div className="max-w-lg lg:w-[44%]">
             <p className="text-sm font-bold text-primary">Content Repurposing &amp; Distribution</p>
-            <h2 id="repurposing-title" className="font-display mt-5 text-5xl font-bold leading-[1.05] sm:text-6xl">
+            <h2 id="repurposing-title" className="platform-hero-title mt-5 text-5xl font-bold uppercase leading-[1.05] sm:text-6xl">
               Get more from<br /><span className="text-primary">every video.</span>
             </h2>
             <p className="mt-6 max-w-md text-base leading-relaxed text-foreground/80 sm:text-lg">
@@ -33,8 +33,8 @@ export function ContentRepurposing({ onTalk }: { onTalk: () => void }) {
 
       <div className="mx-auto max-w-7xl px-6 py-14 sm:py-20">
         <div>
-          <h3 className="font-display text-3xl font-bold sm:text-4xl">Why repurpose with Scoobie?</h3>
-          <div className="mt-9 grid gap-px overflow-hidden rounded-lg border border-border bg-border sm:grid-cols-2 lg:grid-cols-3">
+          <h3 className="platform-hero-title text-3xl font-bold uppercase sm:text-4xl">Why repurpose with Scoobie?</h3>
+          <div className="mt-9 grid gap-px overflow-hidden rounded-3xl border border-border bg-border sm:grid-cols-2 lg:grid-cols-3">
             {benefits.map(({ icon: Icon, title, description }) => (
               <div key={title} data-benefit-cell className="bg-surface p-7 sm:p-10 lg:min-h-[210px]">
                 <div className="flex items-center gap-3">

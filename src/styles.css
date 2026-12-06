@@ -4,30 +4,33 @@
 
 @custom-variant dark (&:is(.dark *));
 
-/* A restrained berry, blush, and airy blue palette.
-   All page colors and elevation treatments resolve through these tokens. */
+/* ============================================================
+   STRICT COLOR SYSTEM — 5 tokens, one direction
+   ------------------------------------------------------------
+   --primary   : hot pink  — CTAs, links, primary chips
+   --secondary : soft pink — surfaces, secondary chips
+   --accent    : yellow    — highlight ONLY (headline swipes, small chips)
+   --ink       : near-black — text, dark surfaces, borders
+   --cream     : off-white — page/section surfaces
+   ============================================================ */
 :root {
-  --primary-brand: oklch(0.46 0.14 8);
-  --primary-brand-dark: oklch(0.37 0.12 8);
-  --secondary-brand: oklch(0.94 0.035 10);
-  --accent-brand: oklch(0.92 0.035 230);
-  --ink: oklch(0.24 0.018 12);
-  --cream: oklch(0.97 0.012 60);
-  --surface: oklch(0.995 0.004 60);
-  --shadow-soft: 0 8px 28px -14px color-mix(in oklab, var(--ink) 16%, transparent);
-  --shadow-navigation: 0 4px 24px -10px color-mix(in oklab, var(--ink) 12%, transparent);
-  --shadow-featured: 0 16px 44px -24px color-mix(in oklab, var(--primary-brand) 28%, transparent);
-  --shadow-button: 0 4px 12px -5px color-mix(in oklab, var(--primary-brand) 35%, transparent);
+  --primary-brand: oklch(0.55 0.17 5);        /* Berry Jam */
+  --primary-brand-dark: oklch(0.42 0.16 5);
+  --secondary-brand: oklch(0.86 0.08 5);      /* Bubblegum Pink */
+  --accent-brand: oklch(0.85 0.06 240);       /* Skyline Blue */
+  --ink: oklch(0.18 0.02 20);
+  --cream: oklch(0.93 0.04 85);               /* Cream Oat */
+  --surface: oklch(0.99 0.01 85);
 
   /* Hero section tokens — mapped to brand palette */
   --hero-dark: var(--accent-brand);
-  --hero-card: oklch(0.96 0.02 230);
+  --hero-card: oklch(0.92 0.06 240);
   --hero-accent: var(--primary-brand);
-  --hero-muted: oklch(0.43 0.018 230);
+  --hero-muted: oklch(0.4 0.02 240);
 
 
   /* shadcn tokens map to the 5 brand tokens */
-  --radius: 0.5rem;
+  --radius: 1.25rem;
   --background: var(--surface);
   --foreground: var(--ink);
   --card: var(--surface);
@@ -39,13 +42,13 @@
   --secondary: var(--secondary-brand);
   --secondary-foreground: var(--ink);
   --muted: var(--cream);
-  --muted-foreground: oklch(0.46 0.018 20);
+  --muted-foreground: oklch(0.48 0.02 20);
   --accent: var(--accent-brand);
   --accent-foreground: var(--ink);
   --destructive: oklch(0.6 0.22 27);
   --destructive-foreground: oklch(0.98 0 0);
-  --border: oklch(0.24 0.018 12 / 12%);
-  --input: oklch(0.24 0.018 12 / 18%);
+  --border: oklch(0.16 0.02 20 / 10%);
+  --input: oklch(0.16 0.02 20 / 12%);
   --ring: var(--primary-brand);
 
   /* Legacy aliases collapse into the 5-token system so any
@@ -120,12 +123,8 @@
   --color-soft-purple: var(--cream);
   --color-soft-green: var(--cream);
 
-  --font-display: "Manrope", "Plus Jakarta Sans", system-ui, sans-serif;
-  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
-  --shadow-soft: var(--shadow-soft);
-  --shadow-navigation: var(--shadow-navigation);
-  --shadow-featured: var(--shadow-featured);
-  --shadow-button: var(--shadow-button);
+  --font-display: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, sans-serif;
 }
 
 @layer base {
@@ -134,17 +133,16 @@
     background-color: var(--color-background);
     color: var(--color-foreground);
     font-family: var(--font-sans);
-    letter-spacing: 0;
     -webkit-font-smoothing: antialiased;
   }
   .font-display {
     font-family: var(--font-display);
-    letter-spacing: 0;
-    line-height: 1.12;
+    letter-spacing: -0.03em;
+    line-height: 1;
   }
   .font-brand {
     font-family: "Baloo 2", "Plus Jakarta Sans", cursive;
-    letter-spacing: 0;
+    letter-spacing: -0.02em;
     line-height: 1;
   }
 }
@@ -152,17 +150,8 @@
 @utility text-balance { text-wrap: balance; }
 
 .platform-hero-title {
-  font-family: var(--font-display);
+  font-family: "Oswald", "Plus Jakarta Sans", sans-serif;
   letter-spacing: 0;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
 }
 
 /* ============================================================

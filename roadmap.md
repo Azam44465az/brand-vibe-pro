@@ -71,13 +71,3 @@
 # FAQ refresh
 - [x] Refresh Home, Instagram and YouTube questions and answers around creators, dedicated editing, specialized formats, current packages and repurposing.
 - [x] Verify FAQ expansion and readable answers on desktop and mobile across all three pages.
-
-# Premium, warm brand refresh
-- [x] Refine customer-facing wording without changing information, package terms, or prices.
-- [x] Refine shared colors, typography, shadows, and page styling while preserving imagery and layouts.
-- [x] Verify all pages, package details, and contact controls on desktop and mobile; all 42 package/contact tests pass and both platform quizzes open the selected plan in booking.
-
-# Premium creator imagery
-- [x] Create a cohesive creator-focused photo collection for opening sections, formats, process, and closing sections.
-- [x] Replace website photography without changing wording, packages, prices, or page structure.
-- [x] Verify photos, crops, and contact controls on desktop and mobile across all three pages.
