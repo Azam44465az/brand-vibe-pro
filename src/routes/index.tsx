@@ -2,8 +2,8 @@ import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import {
   Instagram, Youtube, Music2, Linkedin, Mic, Twitch, Sparkles, ArrowRight,
-  Star, CheckCircle2, MessageCircle, Clock, Heart, X, MoreHorizontal, ChevronDown,
-  Rocket, Building2, Home, GraduationCap, ShoppingBag, Users, TrendingUp,
+  Star, CheckCircle2, MessageCircle, X, MoreHorizontal, ChevronDown,
+  Rocket, Building2, Home, GraduationCap, ShoppingBag,
   Film, Scissors, Image as ImageIcon, Zap,
 } from "lucide-react";
 import { Carousel } from "../components/Carousel";
@@ -24,6 +24,11 @@ import masonryCamera from "../assets/minimal-creator-camera.jpg";
 import masonryTablet from "../assets/minimal-creator-tablet.jpg";
 import creatorBanner from "../assets/creator-banner-sky.jpg";
 import quizConsultationImage from "../assets/quiz-consultation.jpg";
+import workspaceBrief from "../assets/workspace-brief.jpg";
+import workspaceOnTime from "../assets/workspace-ontime.jpg";
+import workspaceEditor from "../assets/workspace-editor.jpg";
+import workspaceTalent from "../assets/workspace-talent.jpg";
+import workspacePerform from "../assets/workspace-perform.jpg";
 
 
 export const Route = createFileRoute("/")({
@@ -358,6 +363,49 @@ function WhoFor() {
   );
 }
 
+const workspaceCards = [
+  {
+    title: "Your dedicated editor",
+    description: "One editor who learns your brand, so every video looks and sounds like you.",
+    image: workspaceEditor,
+    alt: "Video editor in headphones smiling while editing a timeline",
+    position: "object-bottom",
+    wide: false,
+  },
+  {
+    title: "On time, every time",
+    description: "48-hour delivery in your timezone. Consistency you can plan around.",
+    image: workspaceOnTime,
+    alt: "Creator smiling at a finished video on his phone",
+    position: "object-bottom",
+    wide: false,
+  },
+  {
+    title: "Top 1% talent",
+    description: "Hand-screened editors who've made content that performs for top brands.",
+    image: workspaceTalent,
+    alt: "Editor reviewing shots on a professional camera",
+    position: "object-bottom",
+    wide: false,
+  },
+  {
+    title: "Built to perform",
+    description: "Hooks, pacing and captions made for views, shares and engagement.",
+    image: workspacePerform,
+    alt: "Two creators filming a vertical reel with a phone and ring light",
+    position: "object-[70%_center]",
+    wide: false,
+  },
+  {
+    title: "Effortless from brief to publish",
+    description: "Drop footage, leave time-stamped notes and approve cuts in one dashboard. No chasing DMs, no Drive mess — we handle the rest.",
+    image: workspaceBrief,
+    alt: "Creator reviewing a video edit with comments on her laptop",
+    position: "object-center",
+    wide: true,
+  },
+];
+
 function ThePlatform() {
   return (
     <section id="the-platform" className="bg-cream py-24">
@@ -371,48 +419,27 @@ function ThePlatform() {
           </p>
         </div>
 
-        <div className="mt-14 grid gap-6 md:grid-cols-6">
-          <div className="md:col-span-4 rounded-[2rem] bg-brand-blue p-10 text-white relative overflow-hidden">
-            
-            <div className="relative">
-              <div className="grid h-12 w-12 place-items-center rounded-2xl bg-white/20">
-                <MessageCircle className="h-6 w-6" />
+        <div className="mt-14 grid gap-4 md:grid-cols-3 md:gap-5">
+          {workspaceCards.map((card) => (
+            <article
+              key={card.title}
+              className={`group relative isolate min-h-[420px] overflow-hidden rounded-2xl bg-ink md:min-h-[460px] ${card.wide ? "md:col-span-2" : ""}`}
+            >
+              <img
+                src={card.image}
+                alt={card.alt}
+                loading="lazy"
+                width={card.wide ? 1600 : 1024}
+                height={card.wide ? 900 : 1280}
+                className={`absolute inset-0 -z-10 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105 ${card.position}`}
+              />
+              <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-b from-ink/80 via-ink/25 to-transparent" />
+              <div className="max-w-md p-7 text-primary-foreground sm:p-8">
+                <h3 className="font-display text-2xl font-extrabold sm:text-3xl">{card.title}</h3>
+                <p className="mt-3 text-base leading-relaxed text-primary-foreground/85">{card.description}</p>
               </div>
-              <h3 className="font-display mt-6 text-3xl font-extrabold md:text-4xl">Effortless from brief to publish.</h3>
-              <p className="mt-3 max-w-xl text-white/80">
-                Drop footage, leave time-stamped notes and approve cuts in one dashboard. No chasing DMs, no Drive mess — we handle the rest.
-              </p>
-              <div className="mt-8 flex flex-wrap gap-2">
-                {["Briefs", "Comments", "Versions", "Asset library", "Approvals"].map(t => (
-                  <span key={t} className="rounded-full bg-white/15 px-4 py-1.5 text-sm font-semibold">{t}</span>
-                ))}
-              </div>
-            </div>
-          </div>
-
-          <div className="md:col-span-2 rounded-[2rem] bg-brand-yellow p-8 text-ink">
-            <div className="grid h-12 w-12 place-items-center rounded-2xl bg-white"><Clock className="h-6 w-6" /></div>
-            <h3 className="font-display mt-6 text-2xl font-extrabold">On time, every time</h3>
-            <p className="mt-2 text-ink/70">48-hour delivery in your timezone. Consistency you can plan around.</p>
-          </div>
-
-          <div className="md:col-span-2 rounded-[2rem] bg-brand-pink p-8 text-ink">
-            <div className="grid h-12 w-12 place-items-center rounded-2xl bg-white"><Heart className="h-6 w-6" /></div>
-            <h3 className="font-display mt-6 text-2xl font-extrabold">Your dedicated editor</h3>
-            <p className="mt-2 text-ink/70">One editor who learns your brand, so every video looks and sounds like you.</p>
-          </div>
-
-          <div className="md:col-span-2 rounded-[2rem] bg-brand-purple p-8 text-white">
-            <div className="grid h-12 w-12 place-items-center rounded-2xl bg-white/20"><Users className="h-6 w-6" /></div>
-            <h3 className="font-display mt-6 text-2xl font-extrabold">Top 1% talent</h3>
-            <p className="mt-2 text-white/80">Hand-screened editors who've made content that performs for top brands.</p>
-          </div>
-
-          <div className="md:col-span-2 rounded-[2rem] bg-brand-green p-8 text-ink">
-            <div className="grid h-12 w-12 place-items-center rounded-2xl bg-white"><TrendingUp className="h-6 w-6" /></div>
-            <h3 className="font-display mt-6 text-2xl font-extrabold">Built to perform</h3>
-            <p className="mt-2 text-ink/70">Hooks, pacing and captions made for views, shares and engagement.</p>
-          </div>
+            </article>
+          ))}
         </div>
       </div>
     </section>
