@@ -75,3 +75,7 @@
 # Workspace photography brand alignment
 - [x] Replace washed-out workspace photos with natural sunlit studio imagery matching the supplied brand reference.
 - [x] Verify photos and face-safe text placement on desktop and mobile.
+
+# Simplify workspace imagery
+- [x] Use two single-creator photos and three minimal tool photos in the existing bright pastel brand style.
+- [x] Check desktop and mobile photo placement and readability.

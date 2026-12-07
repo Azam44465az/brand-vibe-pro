@@ -24,11 +24,11 @@ import masonryCamera from "../assets/minimal-creator-camera.jpg";
 import masonryTablet from "../assets/minimal-creator-tablet.jpg";
 import creatorBanner from "../assets/creator-banner-sky.jpg";
 import quizConsultationImage from "../assets/quiz-consultation.jpg";
-import workspaceBrief from "../assets/workspace-brand-brief.jpg";
-import workspaceOnTime from "../assets/workspace-brand-ontime.jpg";
-import workspaceEditor from "../assets/workspace-brand-editor.jpg";
-import workspaceTalent from "../assets/workspace-brand-talent.jpg";
-import workspacePerform from "../assets/workspace-brand-perform.jpg";
+import workspaceBrief from "../assets/workspace-simple-brief.jpg";
+import workspaceOnTime from "../assets/workspace-simple-ontime.jpg";
+import workspaceEditor from "../assets/workspace-simple-editor.jpg";
+import workspaceTalent from "../assets/workspace-simple-talent.jpg";
+import workspacePerform from "../assets/workspace-simple-perform.jpg";
 
 
 export const Route = createFileRoute("/")({
@@ -368,7 +368,7 @@ const workspaceCards = [
     title: "Your dedicated editor",
     description: "One editor who learns your brand, so every video looks and sounds like you.",
     image: workspaceEditor,
-    alt: "Dedicated editor reviewing footage on her laptop in a sunlit creative studio",
+    alt: "Dedicated editor with a laptop against a clean pink backdrop",
     position: "object-top",
     wide: false,
   },
@@ -376,7 +376,7 @@ const workspaceCards = [
     title: "On time, every time",
     description: "48-hour delivery in your timezone. Consistency you can plan around.",
     image: workspaceOnTime,
-    alt: "Creator smiling at a finished video on his phone",
+    alt: "Phone displaying a video editing timeline against a sky-blue backdrop",
     position: "object-top",
     wide: false,
   },
@@ -384,7 +384,7 @@ const workspaceCards = [
     title: "Top 1% talent",
     description: "Hand-screened editors who've made content that performs for top brands.",
     image: workspaceTalent,
-    alt: "Editor reviewing shots on a professional camera",
+    alt: "Professional headphones and editing dial on a yellow backdrop",
     position: "object-top",
     wide: false,
   },
@@ -392,7 +392,7 @@ const workspaceCards = [
     title: "Built to perform",
     description: "Hooks, pacing and captions made for views, shares and engagement.",
     image: workspacePerform,
-    alt: "Creator recording a video on her phone in a warm sunlit studio",
+    alt: "One creator recording a video against a clean teal backdrop",
     position: "object-top",
     wide: false,
   },
@@ -400,7 +400,7 @@ const workspaceCards = [
     title: "Effortless from brief to publish",
     description: "Drop footage, leave time-stamped notes and approve cuts in one dashboard. No chasing DMs, no Drive mess — we handle the rest.",
     image: workspaceBrief,
-    alt: "Creator reviewing a video edit with comments on her laptop",
+    alt: "Laptop displaying a video editing workspace against a sky-blue backdrop",
     position: "object-[72%_center] md:object-center",
     wide: true,
   },
@@ -423,7 +423,7 @@ function ThePlatform() {
           {workspaceCards.map((card) => (
             <article
               key={card.title}
-              className={`group relative isolate flex min-h-[540px] flex-col overflow-hidden rounded-2xl bg-ink ${card.wide ? "justify-end md:col-span-2 md:justify-start" : ""}`}
+              className={`group relative isolate flex min-h-[540px] flex-col overflow-hidden rounded-2xl ${card.wide ? "bg-cream justify-end md:col-span-2 md:justify-start" : "bg-ink"}`}
             >
               <img
                 src={card.image}
@@ -431,12 +431,11 @@ function ThePlatform() {
                 loading="lazy"
                 width={card.wide ? 1600 : 1024}
                 height={card.wide ? 900 : 1280}
-                className={`absolute inset-0 -z-10 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105 ${card.position}`}
+                className={`absolute inset-0 -z-10 ${card.wide ? "h-[58%] md:h-full" : "h-full"} w-full object-cover transition-transform duration-700 group-hover:scale-105 ${card.position}`}
               />
-              <div aria-hidden className={`absolute inset-0 -z-10 from-ink/80 via-ink/25 to-transparent ${card.wide ? "bg-gradient-to-t md:bg-gradient-to-b" : "bg-gradient-to-b"}`} />
-              <div className="max-w-md p-7 text-primary-foreground sm:p-8">
+              <div className="max-w-md p-7 text-ink sm:p-8">
                 <h3 className="font-display text-2xl font-extrabold sm:text-3xl">{card.title}</h3>
-                <p className="mt-3 text-base leading-relaxed text-primary-foreground/85">{card.description}</p>
+                <p className="mt-3 text-base leading-relaxed text-ink/85">{card.description}</p>
               </div>
             </article>
           ))}
