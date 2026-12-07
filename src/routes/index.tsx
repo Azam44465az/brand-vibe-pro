@@ -24,11 +24,11 @@ import masonryCamera from "../assets/minimal-creator-camera.jpg";
 import masonryTablet from "../assets/minimal-creator-tablet.jpg";
 import creatorBanner from "../assets/creator-banner-sky.jpg";
 import quizConsultationImage from "../assets/quiz-consultation.jpg";
-import workspaceBrief from "../assets/workspace-brief.jpg";
-import workspaceOnTime from "../assets/workspace-ontime.jpg";
-import workspaceEditor from "../assets/workspace-editor.jpg";
-import workspaceTalent from "../assets/workspace-talent.jpg";
-import workspacePerform from "../assets/workspace-perform.jpg";
+import workspaceBrief from "../assets/workspace-calm-brief.jpg";
+import workspaceOnTime from "../assets/workspace-calm-ontime.jpg";
+import workspaceEditor from "../assets/workspace-calm-editor.jpg";
+import workspaceTalent from "../assets/workspace-calm-talent.jpg";
+import workspacePerform from "../assets/workspace-calm-perform.jpg";
 
 
 export const Route = createFileRoute("/")({
@@ -393,7 +393,7 @@ const workspaceCards = [
     description: "Hooks, pacing and captions made for views, shares and engagement.",
     image: workspacePerform,
     alt: "Two creators filming a vertical reel with a phone and ring light",
-    position: "object-[70%_center]",
+    position: "object-bottom",
     wide: false,
   },
   {
@@ -401,7 +401,7 @@ const workspaceCards = [
     description: "Drop footage, leave time-stamped notes and approve cuts in one dashboard. No chasing DMs, no Drive mess — we handle the rest.",
     image: workspaceBrief,
     alt: "Creator reviewing a video edit with comments on her laptop",
-    position: "object-center",
+    position: "object-[72%_center] md:object-center",
     wide: true,
   },
 ];
@@ -423,7 +423,7 @@ function ThePlatform() {
           {workspaceCards.map((card) => (
             <article
               key={card.title}
-              className={`group relative isolate min-h-[420px] overflow-hidden rounded-2xl bg-ink md:min-h-[460px] ${card.wide ? "md:col-span-2" : ""}`}
+              className={`group relative isolate flex min-h-[420px] flex-col overflow-hidden rounded-2xl bg-ink md:min-h-[460px] ${card.wide ? "justify-end md:col-span-2 md:justify-start" : ""}`}
             >
               <img
                 src={card.image}
@@ -433,7 +433,7 @@ function ThePlatform() {
                 height={card.wide ? 900 : 1280}
                 className={`absolute inset-0 -z-10 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105 ${card.position}`}
               />
-              <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-b from-ink/80 via-ink/25 to-transparent" />
+              <div aria-hidden className={`absolute inset-0 -z-10 from-ink/80 via-ink/25 to-transparent ${card.wide ? "bg-gradient-to-t md:bg-gradient-to-b" : "bg-gradient-to-b"}`} />
               <div className="max-w-md p-7 text-primary-foreground sm:p-8">
                 <h3 className="font-display text-2xl font-extrabold sm:text-3xl">{card.title}</h3>
                 <p className="mt-3 text-base leading-relaxed text-primary-foreground/85">{card.description}</p>
