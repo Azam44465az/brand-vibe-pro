@@ -1,7 +1,7 @@
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 import type { ReactNode } from "react";
 import { Button } from "@/components/ui/button";
-import ctaCreators from "../assets/scoobie-creators-gradient-wide.jpg";
+import ctaCreators from "../assets/cta-creators-couch.jpg";
 
 interface FinalCTAProps {
   onHire: () => void;
@@ -22,7 +22,7 @@ export function FinalCTA({
   secondaryLabel = "Talk to us",
   trustText = "Editors matched in 24 hours · Pause or cancel any time",
   image = ctaCreators,
-  imageAlt = "Five creators in pastel outfits against a mint, blue and violet gradient",
+  imageAlt = "Three creators sitting together on an orange couch, reviewing video edits on their laptops in a sunlit studio",
 }: FinalCTAProps) {
   const defaultHeadline = (
     <>
@@ -40,8 +40,8 @@ export function FinalCTA({
             src={image}
             alt={imageAlt}
             loading="lazy"
-            width={1792}
-            height={1008}
+            width={1920}
+            height={1024}
             className="absolute inset-0 h-full w-full object-cover object-[65%_center] lg:object-center"
           />
           <div

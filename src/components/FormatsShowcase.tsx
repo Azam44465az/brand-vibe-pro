@@ -132,7 +132,6 @@ export function FormatsShowcase() {
                 height={1200}
                 className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
               />
-              <div aria-hidden className="absolute inset-0 bg-gradient-to-br from-brand-green/15 via-brand-blue/10 to-brand-purple/20 mix-blend-color" />
               <div aria-hidden className="absolute inset-0 bg-linear-to-t from-ink from-10% via-ink/75 via-40% to-transparent to-70%" />
               <div className="absolute inset-x-0 bottom-0 p-5 sm:p-6">
                 <p className="text-xs font-bold uppercase tracking-[0.2em] text-accent-brand">{f.tag}</p>
