@@ -25,9 +25,9 @@ import masonryTablet from "../assets/minimal-creator-tablet.jpg";
 import creatorBanner from "../assets/creator-banner-sky.jpg";
 import quizConsultationImage from "../assets/quiz-consultation.jpg";
 import workspaceBrief from "../assets/workspace-simple-brief.jpg";
-import workspaceOnTime from "../assets/workspace-delivery-clock.jpg";
+import workspaceOnTime from "../assets/workspace-delivery-phone-v2.jpg";
 import workspaceEditor from "../assets/workspace-simple-editor.jpg";
-import workspaceTalent from "../assets/workspace-talent-award.jpg";
+import workspaceTalent from "../assets/workspace-talent-studio-v2.jpg";
 import workspacePerform from "../assets/workspace-simple-perform.jpg";
 
 
@@ -376,7 +376,7 @@ const workspaceCards = [
     title: "On time, every time",
     description: "48-hour delivery in your timezone. Consistency you can plan around.",
     image: workspaceOnTime,
-    alt: "Desk clock against a sky-blue backdrop representing reliable on-time delivery",
+    alt: "Smartphone video editing timeline with a completion check against a sky-blue backdrop",
     position: "object-top",
     wide: false,
   },
@@ -384,7 +384,7 @@ const workspaceCards = [
     title: "Top 1% talent",
     description: "Hand-screened editors who've made content that performs for top brands.",
     image: workspaceTalent,
-    alt: "Silver star award against a yellow backdrop representing top-tier editing talent",
+    alt: "Professional laptop editing timeline and studio headphones against a yellow backdrop",
     position: "object-top",
     wide: false,
   },
