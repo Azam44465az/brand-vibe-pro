@@ -16,19 +16,14 @@ import { BookingModal, openBookingModal } from "../components/BookingModal";
 import { QuizModal, openQuiz } from "../components/QuizModal";
 import { FinalCTA } from "../components/FinalCTA";
 import { Button } from "../components/ui/button";
-import masonryFilming from "../assets/minimal-creator-phone.jpg";
-import masonryVlogging from "../assets/minimal-creator-sky.jpg";
-import masonryRecording from "../assets/minimal-creator-laptop.jpg";
-import masonryReview from "../assets/minimal-creators-together.jpg";
-import masonryCamera from "../assets/minimal-creator-camera.jpg";
-import masonryTablet from "../assets/minimal-creator-tablet.jpg";
-import creatorBanner from "../assets/creator-banner-sky.jpg";
-import quizConsultationImage from "../assets/quiz-consultation.jpg";
-import workspaceBrief from "../assets/workspace-simple-brief.jpg";
-import workspaceOnTime from "../assets/workspace-delivery-phone-v2.jpg";
-import workspaceEditor from "../assets/workspace-simple-editor.jpg";
-import workspaceTalent from "../assets/workspace-talent-studio-v2.jpg";
-import workspacePerform from "../assets/workspace-simple-perform.jpg";
+import heroCreators from "../assets/scoobie-creators-gradient-hero.jpg";
+import creatorBanner from "../assets/scoobie-creators-gradient-left.jpg";
+import quizConsultationImage from "../assets/scoobie-creators-gradient-wide.jpg";
+import workspaceBrief from "../assets/workspace-gradient-brief.jpg";
+import workspaceOnTime from "../assets/workspace-gradient-delivery.jpg";
+import workspaceEditor from "../assets/workspace-gradient-editor.jpg";
+import workspaceTalent from "../assets/workspace-gradient-talent.jpg";
+import workspacePerform from "../assets/workspace-gradient-performance.jpg";
 
 
 export const Route = createFileRoute("/")({
@@ -216,42 +211,19 @@ function Hero({ onOpenChooser }: { onOpenChooser: () => void }) {
           </div>
         </div>
 
-        <div className="relative h-[560px] overflow-hidden lg:h-[640px]">
-          <div className="absolute inset-x-0 top-0 z-10 h-24 bg-gradient-to-b from-hero-dark to-transparent" />
-          <div className="absolute inset-x-0 bottom-0 z-10 h-24 bg-gradient-to-t from-hero-dark to-transparent" />
-          <div className="grid h-full grid-cols-3 gap-3">
-            <MasonryColumn items={[
-              { img: masonryFilming, h: "h-[280px]", label: "Filming your first take" },
-              { img: masonryReview, h: "h-[360px]", label: "Reviewed together" },
-            ]} />
-            <MasonryColumn items={[
-              { img: masonryVlogging, h: "h-[320px]", label: "On location" },
-              { img: masonryCamera, h: "h-[260px]", label: "Reviewing your latest take" },
-            ]} offset />
-            <MasonryColumn items={[
-              { img: masonryRecording, h: "h-[340px]", label: "Studio sessions" },
-              { img: masonryTablet, h: "h-[280px]", label: "Planning your next video" },
-            ]} />
-          </div>
+        <div className="relative h-[560px] overflow-hidden rounded-3xl lg:h-[640px]">
+          <img
+            src={heroCreators}
+            alt="Five Scoobie creators and editors in pastel outfits against a mint, blue and violet gradient"
+            width={1152}
+            height={1440}
+            className="h-full w-full object-cover object-top"
+          />
         </div>
       </div>
     </section>
   );
 }
-
-
-function MasonryColumn({ items, offset }: { items: { img: string; h: string; label: string }[]; offset?: boolean }) {
-  return (
-    <div className={`flex flex-col gap-3 ${offset ? "mt-10" : ""}`}>
-      {items.map((item, i) => (
-        <div key={i} className={`group relative overflow-hidden rounded-2xl ${item.h} bg-hero-card`}>
-          <img src={item.img} alt={item.label} width={768} height={1024} className="h-full w-full object-cover" />
-        </div>
-      ))}
-    </div>
-  );
-}
-
 
 
 
@@ -368,7 +340,7 @@ const workspaceCards = [
     title: "Your dedicated editor",
     description: "One editor who learns your brand, so every video looks and sounds like you.",
     image: workspaceEditor,
-    alt: "Dedicated editor with a laptop against a clean pink backdrop",
+    alt: "Dedicated editor in a pink suit with a laptop against a mint, blue and violet gradient",
     position: "object-top",
     wide: false,
   },
@@ -376,7 +348,7 @@ const workspaceCards = [
     title: "On time, every time",
     description: "48-hour delivery in your timezone. Consistency you can plan around.",
     image: workspaceOnTime,
-    alt: "Smartphone video editing timeline with a completion check against a sky-blue backdrop",
+    alt: "Creator checking his smartwatch and phone against a mint and blue gradient",
     position: "object-top",
     wide: false,
   },
@@ -384,7 +356,7 @@ const workspaceCards = [
     title: "Top 1% talent",
     description: "Hand-screened editors who've made content that performs for top brands.",
     image: workspaceTalent,
-    alt: "Professional laptop editing timeline and studio headphones against a yellow backdrop",
+    alt: "Professional creator with headphones and a camera against a violet and mint gradient",
     position: "object-top",
     wide: false,
   },
@@ -392,7 +364,7 @@ const workspaceCards = [
     title: "Built to perform",
     description: "Hooks, pacing and captions made for views, shares and engagement.",
     image: workspacePerform,
-    alt: "One creator recording a video against a clean teal backdrop",
+    alt: "Creator recording a video against a mint, blue and violet gradient",
     position: "object-top",
     wide: false,
   },
@@ -400,7 +372,7 @@ const workspaceCards = [
     title: "Effortless from brief to publish",
     description: "Drop footage, leave time-stamped notes and approve cuts in one dashboard. No chasing DMs, no Drive mess — we handle the rest.",
     image: workspaceBrief,
-    alt: "Laptop displaying a video editing workspace against a sky-blue backdrop",
+    alt: "Three creators with a laptop, phone and camera against a bright gradient",
     position: "object-[72%_center] md:object-center",
     wide: true,
   },
@@ -453,7 +425,7 @@ function ServiceBanner({ onOpenChooser }: { onOpenChooser: () => void }) {
   return (
     <section id="pricing" className="bg-background px-4 py-20 sm:px-6 sm:py-24">
       <div className="relative mx-auto max-w-7xl overflow-hidden rounded-3xl">
-        <img src={creatorBanner} alt="Creators jumping joyfully into a bright blue sky" loading="lazy" width={1920} height={1024} className="absolute inset-0 h-full w-full object-cover object-left" />
+        <img src={creatorBanner} alt="Four creators in pastel outfits against a mint, blue and violet gradient" loading="lazy" width={1792} height={1008} className="absolute inset-0 h-full w-full object-cover object-left" />
         <div aria-hidden className="absolute inset-0 bg-gradient-to-r from-ink/10 via-ink/60 to-ink/90" />
         <div className="relative ml-auto flex min-h-[560px] max-w-xl flex-col justify-center p-8 text-primary-foreground sm:p-12">
           <h2 className="font-display text-4xl font-extrabold tracking-normal sm:text-5xl md:text-6xl">Create once. Show up everywhere.</h2>
@@ -472,7 +444,7 @@ function QuizPrompt() {
     <section id="quiz" className="pt-16 pb-4 sm:pt-20 sm:pb-6">
       <div className="mx-auto max-w-5xl px-4 sm:px-6">
         <div className="flex flex-col gap-6 overflow-hidden rounded-[1.75rem] bg-hero-card p-5 sm:p-7 md:flex-row md:items-center md:gap-8 md:p-8">
-          <img src={quizConsultationImage} alt="Creator reviewing video content on her phone and laptop" width={1280} height={1024} loading="lazy" className="h-44 w-full rounded-xl object-cover sm:h-56 md:h-48 md:w-[260px] md:shrink-0" />
+          <img src={quizConsultationImage} alt="Scoobie creators in pastel outfits against a colorful gradient" width={1280} height={1024} loading="lazy" className="h-44 w-full rounded-xl object-cover sm:h-56 md:h-48 md:w-[260px] md:shrink-0" />
           <div className="min-w-0 flex-1">
             <h2 className="font-display text-balance text-2xl font-extrabold text-ink sm:text-3xl md:text-4xl">Not sure which plan?</h2>
             <p className="mt-3 max-w-xl text-sm leading-relaxed text-ink/70 sm:text-base">

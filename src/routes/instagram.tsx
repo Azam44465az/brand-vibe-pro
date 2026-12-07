@@ -12,12 +12,12 @@ import { BookingModal, openBookingModal } from "../components/BookingModal";
 import { FinalCTA } from "../components/FinalCTA";
 import { Button } from "../components/ui/button";
 import { PlatformQuizModal, openPlatformQuiz, type PlatformQuizConfig } from "../components/PlatformQuizModal";
-import quizConsultationImage from "../assets/quiz-consultation.jpg";
+import quizConsultationImage from "../assets/scoobie-creators-gradient-wide.jpg";
 import { InstagramPricing } from "../components/InstagramPricing";
-import creatorCamera from "../assets/minimal-creator-camera.jpg";
-import creatorPhone from "../assets/minimal-creator-phone.jpg";
-import creatorLaptop from "../assets/minimal-creator-laptop.jpg";
-import creatorTablet from "../assets/minimal-creator-tablet.jpg";
+import creatorCamera from "../assets/workspace-gradient-talent.jpg";
+import creatorPhone from "../assets/workspace-gradient-delivery.jpg";
+import creatorLaptop from "../assets/workspace-gradient-editor.jpg";
+import creatorTablet from "../assets/workspace-gradient-performance.jpg";
 
 const hire = () => openBookingModal({ platform: "Instagram" });
 
@@ -117,10 +117,10 @@ function Hero() {
         {/* preview cards */}
         <div data-instagram-previews className="relative mx-auto mt-16 grid max-w-5xl grid-cols-2 gap-4 md:grid-cols-4">
           {[
-            { image: creatorCamera, alt: "Creator reviewing a take on his camera against a minimal pink background", t: "Reels", i: <Film className="h-6 w-6" /> },
-            { image: creatorPhone, alt: "Creator recording a story on her phone against a minimal pink background", t: "Stories", i: <Instagram className="h-6 w-6" /> },
-            { image: creatorLaptop, alt: "Creator reviewing short-form content on her laptop against a blue background", t: "Shorts", i: <Zap className="h-6 w-6" /> },
-            { image: creatorTablet, alt: "Creator planning content on her tablet against a minimal blue background", t: "Carousels", i: <Sparkles className="h-6 w-6" /> },
+            { image: creatorCamera, alt: "Creator with headphones and a camera against a violet and mint gradient", t: "Reels", i: <Film className="h-6 w-6" /> },
+            { image: creatorPhone, alt: "Creator checking his phone against a mint and blue gradient", t: "Stories", i: <Instagram className="h-6 w-6" /> },
+            { image: creatorLaptop, alt: "Editor with a laptop against a mint, blue and violet gradient", t: "Shorts", i: <Zap className="h-6 w-6" /> },
+            { image: creatorTablet, alt: "Creator filming with her phone against a bright gradient", t: "Carousels", i: <Sparkles className="h-6 w-6" /> },
           ].map((p, i) => (
             <div key={p.t} className={`relative aspect-[9/12] overflow-hidden rounded-3xl bg-secondary text-primary-foreground shadow-[0_8px_0_0_var(--border)] transition-transform motion-safe:hover:rotate-0 ${i % 2 ? "rotate-3" : "-rotate-3"}`}>
               <img src={p.image} alt={p.alt} width={768} height={1024} className="absolute inset-0 h-full w-full object-cover" />
@@ -341,7 +341,7 @@ function QuizPrompt() {
     <section className="pt-16 pb-4 sm:pt-20 sm:pb-6">
       <div className="mx-auto max-w-5xl px-4 sm:px-6">
         <div className="flex flex-col gap-6 overflow-hidden rounded-[1.75rem] bg-hero-card p-5 sm:p-7 md:flex-row md:items-center md:gap-8 md:p-8">
-          <img src={quizConsultationImage} alt="Creator reviewing video content on her phone and laptop" width={1280} height={1024} loading="lazy" className="h-44 w-full rounded-xl object-cover sm:h-56 md:h-48 md:w-[260px] md:shrink-0" />
+          <img src={quizConsultationImage} alt="Scoobie creators in pastel outfits against a colorful gradient" width={1280} height={1024} loading="lazy" className="h-44 w-full rounded-xl object-cover sm:h-56 md:h-48 md:w-[260px] md:shrink-0" />
           <div className="min-w-0 flex-1">
             <h2 className="font-display text-balance text-2xl font-extrabold text-ink sm:text-3xl md:text-4xl">Not sure which Instagram plan?</h2>
             <p className="mt-3 max-w-xl text-sm leading-relaxed text-ink/70 sm:text-base">

@@ -1,6 +1,6 @@
-import editorImage from "../assets/process-editor.jpg";
-import collaborationImage from "../assets/process-collaboration.jpg";
-import creatorImage from "../assets/process-creator.jpg";
+import editorImage from "../assets/workspace-gradient-editor.jpg";
+import collaborationImage from "../assets/scoobie-creators-gradient-hero.jpg";
+import creatorImage from "../assets/workspace-gradient-performance.jpg";
 
 export function HowItWorks({ platform }: { platform?: "Instagram" | "YouTube" }) {
   const steps = [
@@ -8,21 +8,21 @@ export function HowItWorks({ platform }: { platform?: "Instagram" | "YouTube" })
       title: "Meet your editor.",
       description: `Share your style and goals. We’ll match you with a dedicated ${platform ? `${platform} ` : ""}editor who understands your content.`,
       image: editorImage,
-      alt: "Video editor in a bright studio with a video editing timeline on his screens",
+      alt: "Dedicated video editor with a laptop against a mint, blue and violet gradient",
       color: "bg-secondary text-secondary-foreground",
     },
     {
       title: "Create together.",
       description: "You bring the footage. Your editor brings the hooks, pacing and polish. Review every cut in one shared workspace.",
       image: collaborationImage,
-      alt: "Content creator reviewing footage with her remote editor on a laptop",
+      alt: "Five creators collaborating with a laptop, phone, camera and microphone against a bright gradient",
       color: "bg-accent text-accent-foreground",
     },
     {
       title: "Keep showing up.",
       description: "Stay focused on creating. Get on-brand content on schedule, built to earn attention and keep your audience coming back.",
       image: creatorImage,
-      alt: "Content creator recording a talking-head video with a camera and microphone",
+      alt: "Content creator recording a video on her phone against a bright gradient",
       color: "bg-primary text-primary-foreground",
     },
   ];
@@ -40,7 +40,7 @@ export function HowItWorks({ platform }: { platform?: "Instagram" | "YouTube" })
                 <p className="mt-4 text-sm leading-6 text-muted-foreground sm:text-base">{step.description}</p>
               </div>
               <div className="px-6 pb-6 sm:px-7 sm:pb-7">
-                <img src={step.image} alt={step.alt} loading="lazy" width={1024} height={768} className="aspect-[4/3] w-full rounded-sm object-cover" />
+                <img src={step.image} alt={step.alt} loading="lazy" width={1024} height={768} className="aspect-[4/3] w-full rounded-sm object-cover object-[center_30%]" />
               </div>
             </article>
           ))}

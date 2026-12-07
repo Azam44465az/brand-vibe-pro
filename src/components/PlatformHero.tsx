@@ -1,11 +1,11 @@
 import { ArrowRight, CheckCircle2, Instagram, Youtube } from "lucide-react";
 import { Button } from "./ui/button";
-import creatorPhone from "../assets/minimal-creator-phone.jpg";
-import creatorCamera from "../assets/minimal-creator-camera.jpg";
-import creatorLaptop from "../assets/minimal-creator-laptop.jpg";
-import creatorTogether from "../assets/minimal-creators-together.jpg";
-import creatorSky from "../assets/minimal-creator-sky.jpg";
-import creatorTablet from "../assets/minimal-creator-tablet.jpg";
+import creatorPhone from "../assets/workspace-gradient-delivery.jpg";
+import creatorCamera from "../assets/workspace-gradient-talent.jpg";
+import creatorLaptop from "../assets/workspace-gradient-editor.jpg";
+import creatorTogether from "../assets/workspace-gradient-brief.jpg";
+import creatorSky from "../assets/scoobie-creators-gradient-hero.jpg";
+import creatorTablet from "../assets/workspace-gradient-performance.jpg";
 
 export function PlatformHero({ platform, onTalk }: { platform: "Instagram" | "YouTube"; onTalk: () => void }) {
   const isInstagram = platform === "Instagram";
