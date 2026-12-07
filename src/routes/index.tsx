@@ -24,11 +24,11 @@ import masonryCamera from "../assets/minimal-creator-camera.jpg";
 import masonryTablet from "../assets/minimal-creator-tablet.jpg";
 import creatorBanner from "../assets/creator-banner-sky.jpg";
 import quizConsultationImage from "../assets/quiz-consultation.jpg";
-import workspaceBrief from "../assets/workspace-calm-brief.jpg";
-import workspaceOnTime from "../assets/workspace-calm-ontime.jpg";
-import workspaceEditor from "../assets/workspace-calm-editor.jpg";
-import workspaceTalent from "../assets/workspace-calm-talent.jpg";
-import workspacePerform from "../assets/workspace-calm-perform.jpg";
+import workspaceBrief from "../assets/workspace-brand-brief.jpg";
+import workspaceOnTime from "../assets/workspace-brand-ontime.jpg";
+import workspaceEditor from "../assets/workspace-brand-editor.jpg";
+import workspaceTalent from "../assets/workspace-brand-talent.jpg";
+import workspacePerform from "../assets/workspace-brand-perform.jpg";
 
 
 export const Route = createFileRoute("/")({
@@ -368,8 +368,8 @@ const workspaceCards = [
     title: "Your dedicated editor",
     description: "One editor who learns your brand, so every video looks and sounds like you.",
     image: workspaceEditor,
-    alt: "Video editor in headphones smiling while editing a timeline",
-    position: "object-bottom",
+    alt: "Dedicated editor reviewing footage on her laptop in a sunlit creative studio",
+    position: "object-top",
     wide: false,
   },
   {
@@ -377,7 +377,7 @@ const workspaceCards = [
     description: "48-hour delivery in your timezone. Consistency you can plan around.",
     image: workspaceOnTime,
     alt: "Creator smiling at a finished video on his phone",
-    position: "object-bottom",
+    position: "object-top",
     wide: false,
   },
   {
@@ -385,15 +385,15 @@ const workspaceCards = [
     description: "Hand-screened editors who've made content that performs for top brands.",
     image: workspaceTalent,
     alt: "Editor reviewing shots on a professional camera",
-    position: "object-bottom",
+    position: "object-top",
     wide: false,
   },
   {
     title: "Built to perform",
     description: "Hooks, pacing and captions made for views, shares and engagement.",
     image: workspacePerform,
-    alt: "Two creators filming a vertical reel with a phone and ring light",
-    position: "object-bottom",
+    alt: "Creator recording a video on her phone in a warm sunlit studio",
+    position: "object-top",
     wide: false,
   },
   {
@@ -423,7 +423,7 @@ function ThePlatform() {
           {workspaceCards.map((card) => (
             <article
               key={card.title}
-              className={`group relative isolate flex min-h-[420px] flex-col overflow-hidden rounded-2xl bg-ink md:min-h-[460px] ${card.wide ? "justify-end md:col-span-2 md:justify-start" : ""}`}
+              className={`group relative isolate flex min-h-[540px] flex-col overflow-hidden rounded-2xl bg-ink ${card.wide ? "justify-end md:col-span-2 md:justify-start" : ""}`}
             >
               <img
                 src={card.image}

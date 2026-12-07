@@ -71,3 +71,7 @@
 # FAQ refresh
 - [x] Refresh Home, Instagram and YouTube questions and answers around creators, dedicated editing, specialized formats, current packages and repurposing.
 - [x] Verify FAQ expansion and readable answers on desktop and mobile across all three pages.
+
+# Workspace photography brand alignment
+- [x] Replace washed-out workspace photos with natural sunlit studio imagery matching the supplied brand reference.
+- [x] Verify photos and face-safe text placement on desktop and mobile.
