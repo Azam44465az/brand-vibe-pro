@@ -15,7 +15,7 @@ export function ContentRepurposing({ onTalk }: { onTalk: () => void }) {
   return (
     <section id="repurposing" aria-labelledby="repurposing-title" className="bg-background text-foreground">
       <div className="relative overflow-hidden bg-accent">
-        <img src={creatorImage} alt="Three creators with a vlogging camera, laptop and phone in a bright pastel studio" width={1672} height={941} loading="lazy" className="absolute inset-0 hidden h-full w-full object-cover lg:block" />
+        <img src={creatorImage} alt="Three creators with a vlogging camera, laptop and phone in a bright pastel studio" width={1672} height={941} loading="lazy" className="absolute inset-0 hidden h-full w-full object-cover object-top lg:block" />
         <div className="relative mx-auto flex max-w-7xl items-center px-6 py-14 sm:py-20 lg:min-h-[680px] lg:py-16">
           <div className="max-w-lg lg:w-[44%]">
             <p className="text-sm font-bold text-primary">Content Repurposing &amp; Distribution</p>
