@@ -79,3 +79,8 @@
 # Simplify workspace imagery
 - [x] Use two single-creator photos and three minimal tool photos in the existing bright pastel brand style.
 - [x] Check desktop and mobile photo placement and readability.
+
+# Brand colour revision
+- [ ] Apply the supplied soft Berry Jam glow to major homepage and platform areas.
+- [ ] Make blue secondary and replace every cream surface with pure white.
+- [ ] Verify the revised palette across all pages and forms on desktop and mobile.

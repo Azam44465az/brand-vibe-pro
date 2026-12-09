@@ -5,31 +5,41 @@
 @custom-variant dark (&:is(.dark *));
 
 /* ============================================================
-   STRICT COLOR SYSTEM — 5 tokens, one direction
+   BRAND COLOR SYSTEM
    ------------------------------------------------------------
-   --primary   : hot pink  — CTAs, links, primary chips
-   --secondary : soft pink — surfaces, secondary chips
-   --accent    : yellow    — highlight ONLY (headline swipes, small chips)
-   --ink       : near-black — text, dark surfaces, borders
-   --cream     : off-white — page/section surfaces
+   --primary-brand   : Berry Jam — CTAs, links and active states
+   --secondary-brand : Blue — secondary actions and information
+   --accent-brand    : Soft berry — highlights and quiet surfaces
+   --ink             : Near-black — text, dark surfaces and borders
+   --cream           : Pure white — retained token name, never cream
    ============================================================ */
 :root {
-  --primary-brand: oklch(0.55 0.17 5);        /* Berry Jam */
-  --primary-brand-dark: oklch(0.42 0.16 5);
-  --secondary-brand: oklch(0.86 0.08 5);      /* Bubblegum Pink */
-  --accent-brand: oklch(0.85 0.06 240);       /* Skyline Blue */
+  --primary-brand: oklch(0.55 0.17 3);
+  --primary-brand-dark: oklch(0.42 0.16 3);
+  --primary-glow-deep: oklch(0.6187 0.1596 2.67);
+  --primary-glow-light: oklch(0.854 0.0789 358.72);
+  --primary-glow-base: oklch(0.95 0.035 358.72);
+  --secondary-brand: oklch(0.52 0.15 240);
+  --secondary-brand-dark: oklch(0.42 0.14 240);
+  --secondary-soft: oklch(0.88 0.07 240);
+  --accent-brand: var(--primary-glow-light);
   --ink: oklch(0.18 0.02 20);
-  --cream: oklch(0.93 0.04 85);               /* Cream Oat */
-  --surface: oklch(0.99 0.01 85);
+  --cream: oklch(1 0 0);
+  --surface: oklch(1 0 0);
 
-  /* Hero section tokens — mapped to brand palette */
-  --hero-dark: var(--accent-brand);
-  --hero-card: oklch(0.92 0.06 240);
+  /* Soft Berry Jam glow sampled from the supplied brand reference. */
+  --gradient-primary-glow:
+    radial-gradient(90% 85% at 0% 0%, var(--primary-glow-deep) 0%, var(--primary-glow-light) 45%, oklch(0.854 0.0789 358.72 / 0) 76%),
+    radial-gradient(85% 90% at 100% 100%, var(--primary-glow-deep) 0%, var(--primary-glow-light) 45%, oklch(0.854 0.0789 358.72 / 0) 78%),
+    radial-gradient(95% 85% at 52% 45%, var(--primary-glow-base) 0%, var(--primary-glow-light) 70%, var(--primary-glow-deep) 130%);
+
+  /* Hero section tokens — mapped to the brand palette. */
+  --hero-dark: var(--primary-glow-base);
+  --hero-card: var(--secondary-soft);
   --hero-accent: var(--primary-brand);
   --hero-muted: oklch(0.4 0.02 240);
 
-
-  /* shadcn tokens map to the 5 brand tokens */
+  /* shadcn semantic tokens. */
   --radius: 1.25rem;
   --background: var(--surface);
   --foreground: var(--ink);
@@ -40,8 +50,8 @@
   --primary: var(--primary-brand);
   --primary-foreground: oklch(1 0 0);
   --secondary: var(--secondary-brand);
-  --secondary-foreground: var(--ink);
-  --muted: var(--cream);
+  --secondary-foreground: oklch(1 0 0);
+  --muted: var(--surface);
   --muted-foreground: oklch(0.48 0.02 20);
   --accent: var(--accent-brand);
   --accent-foreground: var(--ink);
@@ -51,20 +61,19 @@
   --input: oklch(0.16 0.02 20 / 12%);
   --ring: var(--primary-brand);
 
-  /* Legacy aliases collapse into the 5-token system so any
-     lingering brand or soft classnames stay on-palette. */
+  /* Existing class names now resolve to the same berry/blue/white system. */
   --brand-blue: var(--primary-brand);
   --brand-blue-dark: var(--primary-brand-dark);
-  --brand-pink: var(--secondary-brand);
-  --brand-yellow: var(--accent-brand);
+  --brand-pink: var(--primary-glow-light);
+  --brand-yellow: var(--secondary-soft);
   --brand-purple: var(--ink);
-  --brand-green: var(--cream);
-  --brand-orange: var(--secondary-brand);
-  --soft-blue: var(--secondary-brand);
-  --soft-pink: var(--secondary-brand);
-  --soft-yellow: var(--cream);
-  --soft-purple: var(--cream);
-  --soft-green: var(--cream);
+  --brand-green: var(--surface);
+  --brand-orange: var(--primary-glow-light);
+  --soft-blue: var(--secondary-soft);
+  --soft-pink: var(--primary-glow-light);
+  --soft-yellow: var(--secondary-soft);
+  --soft-purple: var(--primary-glow-light);
+  --soft-green: var(--surface);
 }
 
 @theme inline {
@@ -94,34 +103,38 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
 
-  /* Semantic brand tokens — use these in new code */
+  /* Semantic brand tokens — use these in new code. */
   --color-primary-brand: var(--primary-brand);
   --color-primary-brand-dark: var(--primary-brand-dark);
+  --color-primary-glow-deep: var(--primary-glow-deep);
+  --color-primary-glow-light: var(--primary-glow-light);
+  --color-primary-glow-base: var(--primary-glow-base);
   --color-secondary-brand: var(--secondary-brand);
+  --color-secondary-soft: var(--secondary-soft);
   --color-accent-brand: var(--accent-brand);
   --color-ink: var(--ink);
   --color-cream: var(--cream);
   --color-surface: var(--surface);
 
-  /* Dark hero semantic tokens */
+  /* Hero semantic tokens. */
   --color-hero-dark: var(--hero-dark);
   --color-hero-card: var(--hero-card);
   --color-hero-accent: var(--hero-accent);
   --color-hero-muted: var(--hero-muted);
 
-  /* Legacy aliases for existing className usage */
-  --color-brand-blue: var(--primary-brand);
-  --color-brand-blue-dark: var(--primary-brand-dark);
-  --color-brand-pink: var(--secondary-brand);
-  --color-brand-yellow: var(--accent-brand);
-  --color-brand-purple: var(--ink);
-  --color-brand-green: var(--cream);
-  --color-brand-orange: var(--secondary-brand);
-  --color-soft-blue: var(--secondary-brand);
-  --color-soft-pink: var(--secondary-brand);
-  --color-soft-yellow: var(--cream);
-  --color-soft-purple: var(--cream);
-  --color-soft-green: var(--cream);
+  /* Legacy aliases for existing className usage. */
+  --color-brand-blue: var(--brand-blue);
+  --color-brand-blue-dark: var(--brand-blue-dark);
+  --color-brand-pink: var(--brand-pink);
+  --color-brand-yellow: var(--brand-yellow);
+  --color-brand-purple: var(--brand-purple);
+  --color-brand-green: var(--brand-green);
+  --color-brand-orange: var(--brand-orange);
+  --color-soft-blue: var(--soft-blue);
+  --color-soft-pink: var(--soft-pink);
+  --color-soft-yellow: var(--soft-yellow);
+  --color-soft-purple: var(--soft-purple);
+  --color-soft-green: var(--soft-green);
 
   --font-display: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
   --font-sans: "Inter", system-ui, sans-serif;
@@ -148,6 +161,11 @@
 }
 
 @utility text-balance { text-wrap: balance; }
+
+@utility bg-berry-glow {
+  background-color: var(--primary-glow-base);
+  background-image: var(--gradient-primary-glow);
+}
 
 .platform-hero-title {
   font-family: "Oswald", "Plus Jakarta Sans", sans-serif;

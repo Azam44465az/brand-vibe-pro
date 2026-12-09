@@ -256,7 +256,7 @@ export function BlogFooter() {
               Your personal video editor for Instagram, YouTube and everything in between.
             </p>
             <div className="mt-5 flex gap-3">
-              <a href="https://instagram.com" target="_blank" rel="noreferrer" aria-label="Instagram" className="grid h-9 w-9 place-items-center rounded-full bg-ink/5 text-ink hover:bg-secondary-brand"><Instagram className="h-4 w-4" /></a>
+              <a href="https://instagram.com" target="_blank" rel="noreferrer" aria-label="Instagram" className="grid h-9 w-9 place-items-center rounded-full bg-ink/5 text-ink hover:bg-secondary-brand hover:text-primary-foreground"><Instagram className="h-4 w-4" /></a>
               <a href="https://youtube.com" target="_blank" rel="noreferrer" aria-label="YouTube" className="grid h-9 w-9 place-items-center rounded-full bg-ink/5 text-ink hover:bg-primary-brand hover:text-cream"><Youtube className="h-4 w-4" /></a>
               <a href="https://linkedin.com" target="_blank" rel="noreferrer" aria-label="LinkedIn" className="grid h-9 w-9 place-items-center rounded-full bg-ink/5 text-ink hover:bg-primary-brand hover:text-cream"><Linkedin className="h-4 w-4" /></a>
               <a href="mailto:hello@hirescoobie.com" aria-label="Email" className="grid h-9 w-9 place-items-center rounded-full bg-ink/5 text-ink hover:bg-accent-brand"><MessageCircle className="h-4 w-4" /></a>

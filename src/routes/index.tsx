@@ -66,8 +66,8 @@ function ChooserModal({ open, onClose }: { open: boolean; onClose: () => void })
       tag: "Long-form • Shorts • Thumbnails",
       desc: "Retention-optimized cuts, clean thumbnails, weekly uploads.",
       icon: <Youtube className="h-7 w-7" />,
-      cardBg: "bg-primary-brand",
-      textColor: "text-white",
+      cardBg: "bg-berry-glow",
+      textColor: "text-ink",
       onClick: () => navigate({ to: "/youtube" }),
     },
     {
@@ -187,9 +187,7 @@ function RotatingRole() {
 
 function Hero({ onOpenChooser }: { onOpenChooser: () => void }) {
   return (
-    <section className="relative overflow-hidden bg-hero-dark text-ink">
-      <div aria-hidden className="pointer-events-none absolute top-1/3 -left-20 h-[28rem] w-[28rem] rounded-full bg-primary-brand/20 blur-[140px]" />
-      <div aria-hidden className="pointer-events-none absolute bottom-0 right-1/4 h-80 w-80 rounded-full bg-secondary-brand/40 blur-[120px]" />
+    <section className="relative overflow-hidden bg-berry-glow text-ink">
 
       <div className="relative mx-auto grid min-h-[90vh] max-w-7xl grid-cols-1 items-center gap-10 px-6 py-20 lg:grid-cols-2">
         <div className="max-w-2xl">
@@ -458,7 +456,7 @@ function ServiceBanner({ onOpenChooser }: { onOpenChooser: () => void }) {
         <div className="relative ml-auto flex min-h-[560px] max-w-xl flex-col justify-center p-8 text-primary-foreground sm:p-12">
           <h2 className="font-display text-4xl font-extrabold tracking-normal sm:text-5xl md:text-6xl">Create once. Show up everywhere.</h2>
           <ul className="mt-8 space-y-4 text-base font-medium sm:text-lg">
-            {points.map((p) => <li key={p} className="flex items-start gap-3"><CheckCircle2 aria-hidden className="mt-1 h-5 w-5 shrink-0 text-secondary" />{p}</li>)}
+            {points.map((p) => <li key={p} className="flex items-start gap-3"><CheckCircle2 aria-hidden className="mt-1 h-5 w-5 shrink-0 text-accent-brand" />{p}</li>)}
           </ul>
           <Button onClick={onOpenChooser} className="mt-10 h-12 w-fit rounded-md px-7 font-bold">See plans <ArrowRight /></Button>
         </div>
@@ -471,7 +469,7 @@ function QuizPrompt() {
   return (
     <section id="quiz" className="pt-16 pb-4 sm:pt-20 sm:pb-6">
       <div className="mx-auto max-w-5xl px-4 sm:px-6">
-        <div className="flex flex-col gap-6 overflow-hidden rounded-[1.75rem] bg-hero-card p-5 sm:p-7 md:flex-row md:items-center md:gap-8 md:p-8">
+        <div className="flex flex-col gap-6 overflow-hidden rounded-[1.75rem] bg-berry-glow p-5 sm:p-7 md:flex-row md:items-center md:gap-8 md:p-8">
           <img src={quizConsultationImage} alt="Creator reviewing video content on her phone and laptop" width={1280} height={1024} loading="lazy" className="h-44 w-full rounded-xl object-cover sm:h-56 md:h-48 md:w-[260px] md:shrink-0" />
           <div className="min-w-0 flex-1">
             <h2 className="font-display text-balance text-2xl font-extrabold text-ink sm:text-3xl md:text-4xl">Not sure which plan?</h2>

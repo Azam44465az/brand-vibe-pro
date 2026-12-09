@@ -82,7 +82,7 @@ function Nav() {
 /* ---------- HERO ---------- */
 function Hero() {
   return (
-    <section className="relative overflow-hidden pt-16 pb-20">
+    <section className="relative overflow-hidden bg-berry-glow pt-16 pb-20">
 
       <div className="relative mx-auto max-w-7xl px-6 text-center">
         <h1 className="font-display mt-6 text-balance text-4xl sm:text-6xl lg:text-8xl font-extrabold text-ink">
@@ -104,7 +104,7 @@ function Hero() {
         </div>
         <div className="mt-6 flex items-center justify-center gap-2 text-sm text-muted-foreground">
           <div className="flex">
-            {[...Array(5)].map((_, i) => <Star key={i} className="h-4 w-4 fill-brand-yellow text-brand-yellow" />)}
+            {[...Array(5)].map((_, i) => <Star key={i} className="h-4 w-4 fill-primary-brand text-primary-brand" />)}
           </div>
           <span>4.9/5 from 800+ YouTube creators</span>
         </div>
@@ -167,14 +167,14 @@ function FeatureBlocks() {
         </div>
 
         <div className="mt-16 grid gap-6 md:grid-cols-6">
-          <div className="md:col-span-4 rounded-[2rem] bg-primary-brand p-10 text-white relative overflow-hidden">
+          <div className="md:col-span-4 rounded-[2rem] bg-berry-glow p-10 text-ink relative overflow-hidden">
             
             <div className="relative">
-              <div className="grid h-12 w-12 place-items-center rounded-2xl bg-white/20">
+              <div className="grid h-12 w-12 place-items-center rounded-2xl bg-white/50">
                 <MessageCircle className="h-6 w-6" />
               </div>
               <h3 className="font-display mt-6 text-3xl font-extrabold md:text-4xl">One dashboard. Zero chaos.</h3>
-              <p className="mt-3 max-w-xl text-white/80">
+              <p className="mt-3 max-w-xl text-ink/75">
                 Drop raw footage, share Notion briefs, drop time-stamped comments, approve cuts and thumbnails — all in one place. No more Google Drive mess.
               </p>
               <div className="mt-8 flex flex-wrap gap-2">
@@ -332,7 +332,7 @@ function QuizPrompt() {
   return (
     <section className="pt-16 pb-4 sm:pt-20 sm:pb-6">
       <div className="mx-auto max-w-5xl px-4 sm:px-6">
-        <div className="flex flex-col gap-6 overflow-hidden rounded-[1.75rem] bg-hero-card p-5 sm:p-7 md:flex-row md:items-center md:gap-8 md:p-8">
+        <div className="flex flex-col gap-6 overflow-hidden rounded-[1.75rem] bg-berry-glow p-5 sm:p-7 md:flex-row md:items-center md:gap-8 md:p-8">
           <img src={quizConsultationImage} alt="Creator reviewing video content on her phone and laptop" width={1280} height={1024} loading="lazy" className="h-44 w-full rounded-xl object-cover sm:h-56 md:h-48 md:w-[260px] md:shrink-0" />
           <div className="min-w-0 flex-1">
             <h2 className="font-display text-balance text-2xl font-extrabold text-ink sm:text-3xl md:text-4xl">Not sure which YouTube plan?</h2>
