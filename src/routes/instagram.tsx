@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import {
   Sparkles, Film, CheckCircle2, Zap, ArrowRight, Instagram,
   MessageCircle, Star, Clock, Users, TrendingUp, Heart, Rocket,
@@ -8,6 +8,7 @@ import { HowItWorks } from "../components/HowItWorks";
 import { FormatsShowcase } from "../components/FormatsShowcase";
 import { ContentRepurposing } from "../components/ContentRepurposing";
 import { ScoobieIcon, ScoobieWordmark } from "../components/Logo";
+import { SiteNav } from "../components/SiteNav";
 import { BookingModal, openBookingModal } from "../components/BookingModal";
 import { FinalCTA } from "../components/FinalCTA";
 import { Button } from "../components/ui/button";
@@ -60,27 +61,18 @@ export const Route = createFileRoute("/instagram")({
 /* ---------- NAV ---------- */
 function Nav() {
   return (
-    <div className="sticky top-4 z-50 flex justify-center px-4">
-      <nav className="flex w-full max-w-6xl items-center justify-between rounded-full border border-border bg-white/90 px-6 py-3 text-ink shadow-[0_4px_24px_rgba(20,20,60,0.08)] backdrop-blur">
-        <Link to="/" className="flex items-center gap-2 font-brand text-2xl font-extrabold tracking-tight text-primary-brand">
-          <span className="grid h-8 w-8 place-items-center rounded-lg bg-brand-blue text-white">
-            <ScoobieIcon className="h-5 w-5" />
-          </span>
-          <ScoobieWordmark dotColor="var(--ink)" />
-        </Link>
-        <div className="hidden items-center gap-8 text-sm font-semibold md:flex">
-          <a href="#platform" className="hover:text-brand-blue">Platform</a>
-          <a href="#editors" className="hover:text-brand-blue">Editors</a>
-          <a href="#how" className="hover:text-brand-blue">How it works</a>
-          <a href="#pricing" className="hover:text-brand-blue">Plans</a>
-          <a href="#faq" className="hover:text-brand-blue">FAQ</a>
-        </div>
-        <div className="flex items-center gap-2">
-          <Button onClick={hire} className="h-10 rounded-full px-5 font-semibold">Talk to us</Button>
-        </div>
-      </nav>
-
-    </div>
+    <SiteNav
+      logoTileClass="bg-primary-brand"
+      links={[
+        { label: "Platform", href: "#platform" },
+        { label: "Editors", href: "#editors" },
+        { label: "How it works", href: "#how" },
+        { label: "Plans", href: "#pricing" },
+        { label: "FAQ", href: "#faq" },
+      ]}
+      secondary={{ label: "Blog", to: "/blog" }}
+      cta={{ label: "Talk to us", onClick: hire }}
+    />
   );
 }
 

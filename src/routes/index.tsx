@@ -11,6 +11,7 @@ import { HowItWorks } from "../components/HowItWorks";
 import { FormatsShowcase } from "../components/FormatsShowcase";
 import { ContentRepurposing } from "../components/ContentRepurposing";
 import { ScoobieIcon, ScoobieWordmark } from "../components/Logo";
+import { SiteNav } from "../components/SiteNav";
 
 import { BookingModal, openBookingModal } from "../components/BookingModal";
 import { QuizModal, openQuiz } from "../components/QuizModal";
@@ -137,26 +138,18 @@ function ChooserModal({ open, onClose }: { open: boolean; onClose: () => void })
 
 function Nav({ onOpenChooser }: { onOpenChooser: () => void }) {
   return (
-    <div className="sticky top-4 z-40 flex justify-center px-4">
-      <nav className="flex w-full max-w-6xl items-center justify-between rounded-full border border-border bg-white/90 px-6 py-3 text-ink shadow-[0_4px_24px_rgba(20,20,60,0.08)] backdrop-blur transition-colors">
-        <Link to="/" className="flex items-center gap-2 font-brand text-2xl font-extrabold tracking-tight text-primary-brand">
-          <span className="grid h-8 w-8 place-items-center rounded-lg bg-primary-brand text-white">
-            <ScoobieIcon className="h-5 w-5" />
-          </span>
-          <ScoobieWordmark dotColor="var(--ink)" />
-        </Link>
-        <div className="hidden items-center gap-8 text-sm font-semibold md:flex">
-          <Link to="/instagram" className="hover:text-primary-brand">Instagram</Link>
-          <Link to="/youtube" className="hover:text-primary-brand">YouTube</Link>
-          <a href="#pricing" className="hover:text-primary-brand">Pricing</a>
-        </div>
-        <div className="flex items-center gap-2">
-          <button onClick={onOpenChooser} className="rounded-full bg-ink px-5 py-2.5 text-sm font-semibold text-white hover:bg-primary-brand-dark transition-colors">
-            Get started
-          </button>
-        </div>
-      </nav>
-    </div>
+    <SiteNav
+      logoTileClass="bg-primary-brand"
+      links={[
+        { label: "Instagram", to: "/instagram" },
+        { label: "YouTube", to: "/youtube" },
+        { label: "How it works", href: "#how" },
+        { label: "Pricing", href: "#pricing" },
+        { label: "FAQ", href: "#faq" },
+      ]}
+      secondary={{ label: "Blog", to: "/blog" }}
+      cta={{ label: "Get started", onClick: onOpenChooser }}
+    />
   );
 }
 
@@ -215,9 +208,7 @@ function Hero({ onOpenChooser }: { onOpenChooser: () => void }) {
         </div>
 
         <div className="relative h-[560px] overflow-hidden lg:h-[640px]">
-          <div className="absolute inset-x-0 top-0 z-10 h-24 bg-gradient-to-b from-hero-dark to-transparent" />
-          <div className="absolute inset-x-0 bottom-0 z-10 h-24 bg-gradient-to-t from-hero-dark to-transparent" />
-          <div className="grid h-full grid-cols-3 gap-3">
+          <div className="grid h-full grid-cols-3 gap-3 [-webkit-mask-image:linear-gradient(to_bottom,transparent,black_14%,black_86%,transparent)] [mask-image:linear-gradient(to_bottom,transparent,black_14%,black_86%,transparent)]">
             <MasonryColumn items={[
               { img: masonryFilming, h: "h-[280px]", label: "Filming your first take" },
               { img: masonryReview, h: "h-[360px]", label: "Reviewed together" },

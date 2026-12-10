@@ -1,0 +1,15 @@
+diff --git a/src/routes/index.tsx b/src/routes/index.tsx
+index db40281..f270ca7 100644
+--- a/src/routes/index.tsx
++++ b/src/routes/index.tsx
+@@ -208,9 +208,7 @@ function Hero({ onOpenChooser }: { onOpenChooser: () => void }) {
+         </div>
+ 
+         <div className="relative h-[560px] overflow-hidden lg:h-[640px]">
+-          <div className="absolute inset-x-0 top-0 z-10 h-24 bg-gradient-to-b from-hero-dark to-transparent" />
+-          <div className="absolute inset-x-0 bottom-0 z-10 h-24 bg-gradient-to-t from-hero-dark to-transparent" />
+-          <div className="grid h-full grid-cols-3 gap-3">
++          <div className="grid h-full grid-cols-3 gap-3 [-webkit-mask-image:linear-gradient(to_bottom,transparent,black_14%,black_86%,transparent)] [mask-image:linear-gradient(to_bottom,transparent,black_14%,black_86%,transparent)]">
+             <MasonryColumn items={[
+               { img: masonryFilming, h: "h-[280px]", label: "Filming your first take" },
+               { img: masonryReview, h: "h-[360px]", label: "Reviewed together" },
