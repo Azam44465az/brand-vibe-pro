@@ -2,6 +2,7 @@ import { ArrowRight, CheckCircle2 } from "lucide-react";
 import type { ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 import ctaCreators from "../assets/cta-creators-couch.jpg";
+import { openProjectModal } from "./ProjectModal";
 
 interface FinalCTAProps {
   onHire: () => void;
@@ -72,6 +73,12 @@ export function FinalCTA({
               </a>
               </Button>
             </div>
+            <p className="mt-5 text-sm text-primary-foreground/85">
+              Launching a show or series?{" "}
+              <button type="button" onClick={() => openProjectModal()} className="font-semibold text-accent-brand underline underline-offset-4">
+                Start a project
+              </button>
+            </p>
             <div className="mt-8 flex items-center gap-2 text-sm text-primary-foreground/80 sm:mt-10">
               <CheckCircle2 className="h-4 w-4 shrink-0 text-accent-brand" />
               <span>{trustText}</span>

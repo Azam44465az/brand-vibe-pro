@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowLeft, Menu, X } from "lucide-react";
 import { ScoobieIcon, ScoobieWordmark } from "./Logo";
+import { openProjectModal } from "./ProjectModal";
 
 type RoutePath = "/" | "/instagram" | "/youtube" | "/blog";
 
@@ -104,6 +105,16 @@ export function SiteNav({ links, secondary, cta, logoTileClass = "bg-primary-bra
               type="button"
               onClick={() => {
                 closeMenu();
+                openProjectModal();
+              }}
+              className="hidden h-11 items-center rounded-full border-2 border-ink/20 px-5 text-[15px] font-semibold text-ink transition-colors hover:bg-ink/5 sm:h-12 sm:px-6 md:inline-flex"
+            >
+              Start a project
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                closeMenu();
                 cta.onClick();
               }}
               className="h-11 rounded-full bg-ink px-5 text-[15px] font-semibold text-white transition-colors hover:bg-primary-brand-dark sm:h-12 sm:px-7"
@@ -135,6 +146,18 @@ export function SiteNav({ links, secondary, cta, logoTileClass = "bg-primary-bra
                   />
                 </li>
               ))}
+              <li>
+                <button
+                  type="button"
+                  onClick={() => {
+                    closeMenu();
+                    openProjectModal();
+                  }}
+                  className="block w-full rounded-2xl px-4 py-3 text-left text-base font-medium text-ink hover:bg-ink/5"
+                >
+                  Start a project
+                </button>
+              </li>
               {secondary && (
                 <li>
                   <ItemLink

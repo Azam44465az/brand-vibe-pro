@@ -44,7 +44,7 @@ const GOALS = [
  
 const VOLUMES = ["4 / mo", "8 / mo", "20 / mo", "40+ / mo"];
  
-const TIMEZONES = [
+export const TIMEZONES = [
   "PST (UTC-8)",
   "EST (UTC-5)",
   "GMT / UK",
@@ -129,7 +129,7 @@ async function sendLead(
 
  
 /** Browser timezone as a readable label, e.g. "Asia/Karachi (UTC+5)". */
-function detectTimezone(): string {
+export function detectTimezone(): string {
   try {
     const iana = Intl.DateTimeFormat().resolvedOptions().timeZone;
     if (!iana) return "";
@@ -147,7 +147,7 @@ function detectTimezone(): string {
 }
  
 /** "Asia/Karachi (UTC+5)" -> "Karachi", "PST (UTC-8)" -> "PST" */
-function shortTimezone(tz: string): string {
+export function shortTimezone(tz: string): string {
   return tz.split(" (")[0].split("/").pop() ?? tz;
 }
  
@@ -705,7 +705,7 @@ if (step === 1) {
   );
 }
  
-function Highlight({ children }: { children: ReactNode }) {
+export function Highlight({ children }: { children: ReactNode }) {
   return (
     <span className="relative inline-block px-1.5">
       <span
@@ -717,7 +717,7 @@ function Highlight({ children }: { children: ReactNode }) {
   );
 }
  
-function ChipRow({
+export function ChipRow({
   options,
   selected,
   onToggle,
@@ -750,7 +750,7 @@ function ChipRow({
   );
 }
  
-function Field({ label, children }: { label: string; children: ReactNode }) {
+export function Field({ label, children }: { label: string; children: ReactNode }) {
   return (
     <label className="block">
       <span className="mb-1.5 block text-[11px] font-bold uppercase tracking-wider text-ink/60">
@@ -761,7 +761,7 @@ function Field({ label, children }: { label: string; children: ReactNode }) {
   );
 }
  
-function NextStep({ n, title, body }: { n: number; title: string; body: string }) {
+export function NextStep({ n, title, body }: { n: number; title: string; body: string }) {
   return (
     <li className="flex items-start gap-3">
       <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-white font-display text-xs font-extrabold text-ink">

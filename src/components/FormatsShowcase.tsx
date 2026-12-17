@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronLeft, ChevronRight, ArrowRight } from "lucide-react";
+import { openProjectModal } from "./ProjectModal";
 import episodicSeries from "../assets/format-episodic-series.jpg";
 import socialSeries from "../assets/format-social-series.jpg";
 import dayInTheLife from "../assets/format-day-in-the-life.jpg";
@@ -137,9 +138,27 @@ export function FormatsShowcase() {
                 <p className="text-xs font-bold uppercase tracking-[0.2em] text-accent-brand">{f.tag}</p>
                 <h3 className="platform-hero-title mt-2 text-3xl font-bold uppercase leading-[1.05] text-balance sm:text-4xl">{f.title}</h3>
                 <p className="mt-3 text-sm leading-snug text-primary-foreground/85">{f.blurb}</p>
+                <button
+                  type="button"
+                  onClick={() => openProjectModal({ format: f.title })}
+                  className="mt-4 inline-flex h-10 items-center gap-2 rounded-full bg-white px-5 text-sm font-semibold text-ink transition-colors hover:bg-accent-brand"
+                >
+                  Start this project <ArrowRight className="h-4 w-4" />
+                </button>
               </div>
             </article>
           ))}
+        </div>
+
+        <div className="mt-8 flex flex-col items-start gap-3 px-6 sm:flex-row sm:items-center sm:gap-5">
+          <button
+            type="button"
+            onClick={() => openProjectModal()}
+            className="inline-flex h-12 items-center gap-2 rounded-full bg-ink px-7 text-[15px] font-semibold text-white transition-colors hover:bg-primary-brand-dark"
+          >
+            Start a project <ArrowRight className="h-4 w-4" />
+          </button>
+          <p className="text-sm text-ink/70">Launching a show or series? Tell us the format and we'll scope it.</p>
         </div>
 
         <div className="mt-6 flex gap-2 px-6 sm:hidden">

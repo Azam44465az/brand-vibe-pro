@@ -2,6 +2,7 @@ import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight, Sparkles, Twitter, Linkedin, Link2 } from "lucide-react";
 import { getPost, relatedPosts, POSTS, type BlogPost } from "@/lib/blog";
 import { BookingModal, openBookingModal } from "@/components/BookingModal";
+import { ProjectModal } from "@/components/ProjectModal";
 import { BlogFooter } from "./blog.index";
 import { ScoobieIcon, ScoobieWordmark } from "@/components/Logo";
 
@@ -194,6 +195,7 @@ function Article() {
 
       <BlogFooter />
       <BookingModal />
+      <ProjectModal />
     </div>
   );
 }

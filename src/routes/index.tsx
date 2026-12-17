@@ -14,6 +14,8 @@ import { ScoobieIcon, ScoobieWordmark } from "../components/Logo";
 import { SiteNav } from "../components/SiteNav";
 
 import { BookingModal, openBookingModal } from "../components/BookingModal";
+import { FAQ_EXTRA } from "../lib/faq-extra";
+import { ProjectModal, openProjectModal } from "../components/ProjectModal";
 import { QuizModal, openQuiz } from "../components/QuizModal";
 import { FinalCTA } from "../components/FinalCTA";
 import { Button } from "../components/ui/button";
@@ -147,8 +149,7 @@ function Nav({ onOpenChooser }: { onOpenChooser: () => void }) {
         { label: "Pricing", href: "#pricing" },
         { label: "FAQ", href: "#faq" },
       ]}
-      secondary={{ label: "Blog", to: "/blog" }}
-      cta={{ label: "Get started", onClick: onOpenChooser }}
+      cta={{ label: "Hire now", onClick: onOpenChooser }}
     />
   );
 }
@@ -195,9 +196,9 @@ function Hero({ onOpenChooser }: { onOpenChooser: () => void }) {
             <button onClick={onOpenChooser} className="inline-flex items-center gap-2 rounded-full bg-primary-brand px-7 py-3.5 text-base font-semibold text-white shadow-[0_8px_0_0_var(--primary-brand-dark)] hover:translate-y-0.5 hover:shadow-[0_4px_0_0_var(--primary-brand-dark)] transition-all">
               Hire an editor <ArrowRight className="h-4 w-4" />
             </button>
-            <a href="#how" className="inline-flex items-center gap-2 rounded-full border border-ink/20 px-7 py-3.5 text-base font-semibold text-ink hover:bg-ink/5 transition-colors">
-              How it works
-            </a>
+            <button onClick={() => openProjectModal()} className="inline-flex items-center gap-2 rounded-full border border-ink/20 px-7 py-3.5 text-base font-semibold text-ink hover:bg-ink/5 transition-colors">
+              Start a project
+            </button>
           </div>
           <div className="mt-6 flex items-center gap-2 text-sm text-hero-muted">
             <CheckCircle2 aria-hidden className="h-4 w-4 text-hero-accent" />
@@ -522,8 +523,9 @@ function FAQ() {
     },
     {
       q: "How do I get started?",
-      a: "Select your platform and choose Talk to us. Tell us about your content, share your creator profile if you'd like, and choose email or WhatsApp as your preferred contact method. We'll discuss your goals, content needs and package options with you before you get started.",
+      a: "Tap Hire now and select your platform, or tap Start a project if you're launching a show or series. Tell us about your content, share your creator profile if you'd like, and choose email or WhatsApp as your preferred contact method. We'll discuss your goals, content needs and package options with you before you get started.",
     },
+    ...FAQ_EXTRA,
   ];
   return (
     <section id="faq" className="py-16 sm:py-20">
@@ -573,13 +575,13 @@ function Footer() {
               Hire a dedicated personal video editor for Instagram, YouTube, TikTok, LinkedIn and more. Top 1% talent, matched in 24 to 48 hours.
             </p>
             <div className="mt-6 flex gap-3">
-              <a href="https://instagram.com" target="_blank" rel="noreferrer" aria-label="Instagram" className="grid h-10 w-10 place-items-center rounded-full bg-white text-ink shadow-sm transition-colors hover:bg-brand-pink hover:text-ink">
+              <a href="https://www.instagram.com/scoobieofficial_/" target="_blank" rel="noreferrer" aria-label="Instagram" className="grid h-10 w-10 place-items-center rounded-full bg-white text-ink shadow-sm transition-colors hover:bg-brand-pink hover:text-ink">
                 <Instagram className="h-4 w-4" />
               </a>
               <a href="https://youtube.com" target="_blank" rel="noreferrer" aria-label="YouTube" className="grid h-10 w-10 place-items-center rounded-full bg-white text-ink shadow-sm transition-colors hover:bg-primary-brand hover:text-white">
                 <Youtube className="h-4 w-4" />
               </a>
-              <a href="https://linkedin.com" target="_blank" rel="noreferrer" aria-label="LinkedIn" className="grid h-10 w-10 place-items-center rounded-full bg-white text-ink shadow-sm transition-colors hover:bg-brand-blue hover:text-white">
+              <a href="https://www.linkedin.com/company/scoobieofficial/" target="_blank" rel="noreferrer" aria-label="LinkedIn" className="grid h-10 w-10 place-items-center rounded-full bg-white text-ink shadow-sm transition-colors hover:bg-brand-blue hover:text-white">
                 <Linkedin className="h-4 w-4" />
               </a>
               <a href="mailto:hello@hirescoobie.com" aria-label="Email" className="grid h-10 w-10 place-items-center rounded-full bg-white text-ink shadow-sm transition-colors hover:bg-brand-yellow hover:text-ink">
@@ -625,7 +627,7 @@ function Footer() {
           <span>© {new Date().getFullYear()} Scoobie. All rights reserved.</span>
           <div className="flex gap-6">
             <a href="#" className="hover:text-ink">Privacy</a>
-            <a href="#" className="hover:text-ink">Terms</a>
+            <Link to="/terms" className="hover:text-ink">Terms</Link>
             <a href="#" className="hover:text-ink">Cookies</a>
           </div>
         </div>
@@ -672,6 +674,7 @@ function HomePage() {
       <Footer />
       <ChooserModal open={chooserOpen} onClose={() => setChooserOpen(false)} />
       <BookingModal />
+      <ProjectModal />
       <QuizModal />
     </main>
   );

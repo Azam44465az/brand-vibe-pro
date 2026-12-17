@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as InstagramRouteImport } from './routes/instagram'
 import { Route as OtherRouteImport } from './routes/other'
+import { Route as TermsRouteImport } from './routes/terms'
 import { Route as YoutubeRouteImport } from './routes/youtube'
 import { Route as ApiVerifyEmailRouteImport } from './routes/api/verify-email'
 import { Route as BlogIndexRouteImport } from './routes/blog.index'
@@ -30,6 +31,11 @@ const InstagramRoute = InstagramRouteImport.update({
 const OtherRoute = OtherRouteImport.update({
   id: '/other',
   path: '/other',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TermsRoute = TermsRouteImport.update({
+  id: '/terms',
+  path: '/terms',
   getParentRoute: () => rootRouteImport,
 } as any)
 const YoutubeRoute = YoutubeRouteImport.update({
@@ -57,6 +63,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/instagram': typeof InstagramRoute
   '/other': typeof OtherRoute
+  '/terms': typeof TermsRoute
   '/youtube': typeof YoutubeRoute
   '/api/verify-email': typeof ApiVerifyEmailRoute
   '/blog/$slug': typeof BlogSlugRoute
@@ -66,6 +73,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/instagram': typeof InstagramRoute
   '/other': typeof OtherRoute
+  '/terms': typeof TermsRoute
   '/youtube': typeof YoutubeRoute
   '/api/verify-email': typeof ApiVerifyEmailRoute
   '/blog/$slug': typeof BlogSlugRoute
@@ -76,6 +84,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/instagram': typeof InstagramRoute
   '/other': typeof OtherRoute
+  '/terms': typeof TermsRoute
   '/youtube': typeof YoutubeRoute
   '/api/verify-email': typeof ApiVerifyEmailRoute
   '/blog/$slug': typeof BlogSlugRoute
@@ -87,6 +96,7 @@ export interface FileRouteTypes {
     | '/'
     | '/instagram'
     | '/other'
+    | '/terms'
     | '/youtube'
     | '/api/verify-email'
     | '/blog/$slug'
@@ -96,6 +106,7 @@ export interface FileRouteTypes {
     | '/'
     | '/instagram'
     | '/other'
+    | '/terms'
     | '/youtube'
     | '/api/verify-email'
     | '/blog/$slug'
@@ -105,6 +116,7 @@ export interface FileRouteTypes {
     | '/'
     | '/instagram'
     | '/other'
+    | '/terms'
     | '/youtube'
     | '/api/verify-email'
     | '/blog/$slug'
@@ -115,6 +127,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   InstagramRoute: typeof InstagramRoute
   OtherRoute: typeof OtherRoute
+  TermsRoute: typeof TermsRoute
   YoutubeRoute: typeof YoutubeRoute
   ApiVerifyEmailRoute: typeof ApiVerifyEmailRoute
   BlogSlugRoute: typeof BlogSlugRoute
@@ -142,6 +155,13 @@ declare module '@tanstack/react-router' {
       path: '/other'
       fullPath: '/other'
       preLoaderRoute: typeof OtherRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/terms': {
+      id: '/terms'
+      path: '/terms'
+      fullPath: '/terms'
+      preLoaderRoute: typeof TermsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/youtube': {
@@ -179,6 +199,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   InstagramRoute: InstagramRoute,
   OtherRoute: OtherRoute,
+  TermsRoute: TermsRoute,
   YoutubeRoute: YoutubeRoute,
   ApiVerifyEmailRoute: ApiVerifyEmailRoute,
   BlogSlugRoute: BlogSlugRoute,

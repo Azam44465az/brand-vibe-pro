@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import {
   Sparkles, Film, CheckCircle2, Zap, ArrowRight, Instagram,
   MessageCircle, Star, Clock, Users, TrendingUp, Heart, Rocket,
@@ -10,6 +10,8 @@ import { ContentRepurposing } from "../components/ContentRepurposing";
 import { ScoobieIcon, ScoobieWordmark } from "../components/Logo";
 import { SiteNav } from "../components/SiteNav";
 import { BookingModal, openBookingModal } from "../components/BookingModal";
+import { FAQ_EXTRA } from "../lib/faq-extra";
+import { ProjectModal, openProjectModal } from "../components/ProjectModal";
 import { FinalCTA } from "../components/FinalCTA";
 import { Button } from "../components/ui/button";
 import { PlatformQuizModal, openPlatformQuiz, type PlatformQuizConfig } from "../components/PlatformQuizModal";
@@ -70,8 +72,7 @@ function Nav() {
         { label: "Plans", href: "#pricing" },
         { label: "FAQ", href: "#faq" },
       ]}
-      secondary={{ label: "Blog", to: "/blog" }}
-      cta={{ label: "Talk to us", onClick: hire }}
+      cta={{ label: "Hire now", onClick: hire }}
     />
   );
 }
@@ -95,8 +96,11 @@ function Hero() {
         </p>
         <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
           <Button onClick={hire} className="group h-14 rounded-full px-7 text-base font-semibold">
-            Talk to us
+            Hire now
             <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+          </Button>
+          <Button onClick={() => openProjectModal()} variant="outline" className="h-14 rounded-full border-ink/20 bg-transparent px-7 text-base font-semibold text-ink">
+            Start a project
           </Button>
         </div>
         <div className="mt-6 flex items-center justify-center gap-2 text-sm text-muted-foreground">
@@ -364,6 +368,7 @@ function FAQ() {
     { q: "Can you turn my existing videos into more content?", a: "Yes. Scoobie Plus includes Content Repurposing & Distribution intelligence. We turn long-form videos and your existing content library into short-form clips, carousels, graphics, quotes and articles, tailored to different platforms and audiences. Repurposing and distribution are not included in Try Scoobie." },
     { q: "What are the benefits of Content Repurposing & Distribution?", a: "Included in Scoobie Plus, Content Repurposing & Distribution helps you get more value from content you already own. Expand beyond your primary platform, connect with new audiences and communities, create additional revenue opportunities, and grow your brand across platforms. It also reduces your reliance on a single channel or algorithm and saves time by making existing content work harder instead of starting from scratch." },
     { q: "Which package should I choose, and how do I get started?", a: "Choose Try Scoobie for dedicated, consistent video editing. Choose Scoobie Plus when you also need repurposing and distribution, advanced captions and animations, VFX and motion graphics, AI-powered content creation, or thumbnail and cover design. Both Talk to us buttons open the same form so we can discuss your goals and recommend the right fit." },
+    ...FAQ_EXTRA,
   ];
   return (
     <section id="faq" className="bg-cream py-24">
@@ -414,14 +419,14 @@ function Footer() {
             <div key={col.h}>
               <div className="font-display text-sm font-bold uppercase tracking-wider text-ink">{col.h}</div>
               <ul className="mt-4 space-y-2 text-sm text-muted-foreground">
-                {col.l.map(x => <li key={x}><a href="#" className="hover:text-ink">{x}</a></li>)}
+                {col.l.map(x => <li key={x}>{x === "Terms" ? <Link to="/terms" className="hover:text-ink">{x}</Link> : <a href="#" className="hover:text-ink">{x}</a>}</li>)}
               </ul>
             </div>
           ))}
         </div>
         <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-border pt-6 text-sm text-muted-foreground md:flex-row">
           <span>© {new Date().getFullYear()} Scoobie. All rights reserved.</span>
-          <div className="flex gap-4"><a href="#" className="hover:text-ink">Twitter</a><a href="#" className="hover:text-ink">Instagram</a><a href="#" className="hover:text-ink">LinkedIn</a></div>
+          <div className="flex gap-4"><a href="https://www.instagram.com/scoobieofficial_/" target="_blank" rel="noreferrer" className="hover:text-ink">Instagram</a><a href="https://www.linkedin.com/company/scoobieofficial/" target="_blank" rel="noreferrer" className="hover:text-ink">LinkedIn</a></div>
         </div>
       </div>
     </footer>
@@ -444,6 +449,7 @@ function Index() {
       <FinalCTA onHire={hire} />
       <Footer />
       <BookingModal defaultPlatform="Instagram" />
+      <ProjectModal />
       <PlatformQuizModal config={INSTAGRAM_QUIZ_CONFIG} />
     </main>
   );
