@@ -150,7 +150,7 @@ function Article() {
                 <Sparkles className="h-3 w-3" /> Ready to ship?
               </span>
               <h2 className="font-display mt-4 text-balance text-2xl font-extrabold leading-tight sm:text-3xl md:text-4xl">
-                Hire a <span className="text-accent-brand">personal video editor</span> — matched in 24 hours.
+                Hire a <span className="text-accent-brand">personal video editor</span> — matched in 24 to 48 hours.
               </h2>
             </div>
             <button

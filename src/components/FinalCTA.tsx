@@ -20,7 +20,7 @@ export function FinalCTA({
   description = "Tell us where you post and we'll match you with an editor who's shipped for that exact format.",
   primaryLabel = "Hire an editor",
   secondaryLabel = "Talk to us",
-  trustText = "Editors matched in 24 hours · Pause or cancel any time",
+  trustText = "Editors matched in 24 to 48 hours · 3-month plans, billed monthly",
   image = ctaCreators,
   imageAlt = "Three creators sitting together on an orange couch, reviewing video edits on their laptops in a sunlit studio",
 }: FinalCTAProps) {

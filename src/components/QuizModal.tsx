@@ -408,7 +408,7 @@ export function QuizModal() {
                 </button>
               </div>
               <p className="mt-3 text-center text-xs text-muted-foreground">
-                No credit card · Pause or cancel anytime · Checkout coming soon
+                No credit card · 3-month plans, billed monthly · Checkout coming soon
               </p>
             </div>
           )}
@@ -508,7 +508,7 @@ function computeRecommendation({
     ...formats.map((f) => `${f}: ${volumes[f]}`),
     `${turnaround} turnaround`,
     tier === "Starter" ? "2 revision rounds per video" : "Strategy calls & hook reviews",
-    tier === "Scale" ? "Custom SLAs & priority queue" : "One workspace for briefs & approvals",
+    tier === "Scale" ? "Custom SLAs & priority queue" : "Briefs & approvals on a shared Trello board",
   ];
 
   return { tier, name, priceLabel, summary, included };

@@ -369,7 +369,7 @@ export function PlatformQuizModal({ config }: { config: PlatformQuizConfig }) {
                 </button>
               </div>
               <p className="mt-3 text-center text-xs text-muted-foreground">
-                {config.fixedPackages ? "No credit card · Month-to-month · 30 days’ notice" : "No credit card · Pause or cancel anytime · Checkout coming soon"}
+                {config.fixedPackages ? "No credit card · 3-month plans, billed monthly" : "No credit card · 3-month plans, billed monthly · Checkout coming soon"}
               </p>
             </div>
           )}
@@ -459,7 +459,7 @@ function computeRecommendation({
     ...formats.map((f) => `${f}: ${volumes[f]}`),
     `${turnaround} turnaround`,
     tier === "Starter" ? "2 revision rounds per video" : "Strategy calls & hook reviews",
-    tier === "Scale" ? "Custom SLAs & priority queue" : "One workspace for briefs & approvals",
+    tier === "Scale" ? "Custom SLAs & priority queue" : "Briefs & approvals on a shared Trello board",
   ];
 
   return { tier, name, priceLabel, summary, included };

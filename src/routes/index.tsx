@@ -2,7 +2,7 @@ import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import {
   Instagram, Youtube, Music2, Linkedin, Mic, Twitch, Sparkles, ArrowRight,
-  Star, CheckCircle2, MessageCircle, X, MoreHorizontal, ChevronDown,
+  CheckCircle2, MessageCircle, X, MoreHorizontal, ChevronDown,
   Rocket, Building2, Home, GraduationCap, ShoppingBag,
   Film, Scissors, Image as ImageIcon, Zap,
 } from "lucide-react";
@@ -200,10 +200,8 @@ function Hero({ onOpenChooser }: { onOpenChooser: () => void }) {
             </a>
           </div>
           <div className="mt-6 flex items-center gap-2 text-sm text-hero-muted">
-            <div className="flex">
-              {[...Array(5)].map((_, i) => <Star key={i} className="h-4 w-4 fill-hero-accent text-hero-accent" />)}
-            </div>
-            <span>4.9/5 from 2,000+ brands & creators</span>
+            <CheckCircle2 aria-hidden className="h-4 w-4 text-hero-accent" />
+          <span>50+ editors, screened and tested</span>
           </div>
         </div>
 
@@ -387,7 +385,7 @@ const workspaceCards = [
   },
   {
     title: "Effortless from brief to publish",
-    description: "Drop footage, leave time-stamped notes and approve cuts in one dashboard. No chasing DMs, no Drive mess — we handle the rest.",
+    description: "Share footage, review with Loom walkthroughs and timestamped notes, and approve cuts on a shared Trello board. We handle the rest.",
     image: workspaceBrief,
     alt: "Laptop displaying a video editing workspace against a sky-blue backdrop",
     position: "object-[72%_center] md:object-center",
@@ -401,10 +399,10 @@ function ThePlatform() {
       <div className="mx-auto max-w-7xl px-6">
         <div className="mx-auto max-w-3xl text-center">
           <h2 className="font-display mt-5 text-balance text-4xl font-extrabold text-ink md:text-6xl">
-            A collaboration workspace <span className="relative inline-block"><span aria-hidden className="absolute inset-x-[-0.15em] top-[0.15em] bottom-[-0.05em] bg-brand-pink rounded-sm" /><span className="relative">built for you and your editor</span></span>
+            A simple workflow <span className="relative inline-block"><span aria-hidden className="absolute inset-x-[-0.15em] top-[0.15em] bottom-[-0.05em] bg-brand-pink rounded-sm" /><span className="relative">built for you and your editor</span></span>
           </h2>
           <p className="mt-5 text-lg text-muted-foreground">
-            Brief, review and approve in one place. Hiring an editor has never been this easy.
+            Brief, review and approve with Loom and a shared Trello board. Hiring an editor has never been this easy.
           </p>
         </div>
 
@@ -438,7 +436,7 @@ function ThePlatform() {
 
 
 function ServiceBanner({ onOpenChooser }: { onOpenChooser: () => void }) {
-  const points = ["A dedicated editor who learns your style", "Content built for views, shares and watch time", "Reliable 48-hour delivery, every time", "One simple workspace from brief to publish", "Repurposing and mass distribution, built in"];
+  const points = ["A dedicated editor who learns your style", "Content built for views, shares and watch time", "Reliable 48-hour delivery, every time", "One clear workflow from brief to publish", "Repurposing and mass distribution, built in"];
   return (
     <section id="pricing" className="bg-background px-4 py-20 sm:px-6 sm:py-24">
       <div className="relative mx-auto max-w-7xl overflow-hidden rounded-3xl">
@@ -572,7 +570,7 @@ function Footer() {
               <ScoobieWordmark dotColor="var(--primary-brand)" />
             </Link>
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-muted-foreground">
-              Hire a dedicated personal video editor for Instagram, YouTube, TikTok, LinkedIn and more. Top 1% talent, matched in 24 hours.
+              Hire a dedicated personal video editor for Instagram, YouTube, TikTok, LinkedIn and more. Top 1% talent, matched in 24 to 48 hours.
             </p>
             <div className="mt-6 flex gap-3">
               <a href="https://instagram.com" target="_blank" rel="noreferrer" aria-label="Instagram" className="grid h-10 w-10 place-items-center rounded-full bg-white text-ink shadow-sm transition-colors hover:bg-brand-pink hover:text-ink">

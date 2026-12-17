@@ -13,7 +13,7 @@ export function HowItWorks({ platform }: { platform?: "Instagram" | "YouTube" })
     },
     {
       title: "Create together.",
-      description: "You bring the footage. Your editor brings the hooks, pacing and polish. Review every cut in one shared workspace.",
+      description: "You bring the footage. Your editor brings the hooks, pacing and polish. Review every cut with Loom walkthroughs and timestamped feedback on a shared Trello board.",
       image: collaborationImage,
       alt: "Content creator reviewing footage with her remote editor on a laptop",
       color: "bg-accent text-accent-foreground",

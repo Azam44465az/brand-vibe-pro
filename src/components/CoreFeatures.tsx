@@ -68,8 +68,8 @@ export function CoreFeatures() {
 
           <div className={`${card} md:col-span-3`}>
             <LayoutGrid className="h-12 w-12 text-secondary" />
-            <h3 className="font-display mt-6 text-2xl font-extrabold">One simple workspace</h3>
-            <p className="mt-3 text-primary-foreground/70">Brief, review and approve in one place. No DMs, no Drive mess.</p>
+            <h3 className="font-display mt-6 text-2xl font-extrabold">One clear workflow</h3>
+            <p className="mt-3 text-primary-foreground/70">Brief, review and approve with Loom walkthroughs, timestamped feedback and a shared Trello board.</p>
           </div>
         </div>
       </div>

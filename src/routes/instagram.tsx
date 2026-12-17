@@ -100,10 +100,8 @@ function Hero() {
           </Button>
         </div>
         <div className="mt-6 flex items-center justify-center gap-2 text-sm text-muted-foreground">
-          <div className="flex">
-            {[...Array(5)].map((_, i) => <Star key={i} className="h-4 w-4 fill-primary-brand text-primary-brand" />)}
-          </div>
-          <span>4.9/5 from 2,000+ brands</span>
+          <Users aria-hidden className="h-4 w-4 text-primary-brand" />
+          <span>50+ editors, screened and tested</span>
         </div>
 
         {/* preview cards */}
@@ -173,12 +171,12 @@ function FeatureBlocks() {
               <div className="grid h-12 w-12 place-items-center rounded-2xl bg-white/50">
                 <MessageCircle className="h-6 w-6" />
               </div>
-              <h3 className="font-display mt-6 text-3xl font-extrabold md:text-4xl">One dashboard. Zero chaos.</h3>
+              <h3 className="font-display mt-6 text-3xl font-extrabold md:text-4xl">One clear workflow. Zero chaos.</h3>
               <p className="mt-3 max-w-xl text-ink/75">
-                Drop footage, send briefs, leave time-stamped comments and approve cuts — all in one place. No more lost DMs or Google Drive mess.
+                Send briefs and footage, review cuts with Loom walkthroughs and timestamped feedback, and approve on a shared Trello board.
               </p>
               <div className="mt-8 flex flex-wrap gap-2">
-                {["Briefs", "Comments", "Versions", "Asset library", "Approvals"].map(t => (
+                {["Briefs", "Timestamped feedback", "Versions", "Shared files", "Approvals"].map(t => (
                   <span key={t} className="rounded-full bg-white/15 px-4 py-1.5 text-sm font-semibold">{t}</span>
                 ))}
               </div>

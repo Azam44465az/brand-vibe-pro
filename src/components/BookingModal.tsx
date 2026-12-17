@@ -413,7 +413,7 @@ if (step === 1) {
                   Let's get you <Highlight>matched</Highlight>.
                 </h2>
                 <p className="mt-2 text-sm text-muted-foreground">
-                  60 seconds. We reply within 24 hours with your editor.
+                  60 seconds. We reply within 24 hours.
                 </p>
  
                 {planName && (
