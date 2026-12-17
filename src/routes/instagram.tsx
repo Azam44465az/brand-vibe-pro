@@ -12,6 +12,7 @@ import { SiteNav } from "../components/SiteNav";
 import { BookingModal, openBookingModal } from "../components/BookingModal";
 import { organizationLd, serviceLd, faqLd, ldScripts } from "../lib/structured-data";
 import { FAQ_EXTRA } from "../lib/faq-extra";
+import { AskAIBar, AskAIFooter } from "../components/AskAI";
 import { ProjectModal, openProjectModal } from "../components/ProjectModal";
 import { FinalCTA } from "../components/FinalCTA";
 import { Button } from "../components/ui/button";
@@ -109,6 +110,7 @@ function Hero() {
           <Users aria-hidden className="h-4 w-4 text-primary-brand" />
           <span>50+ editors, screened and tested</span>
         </div>
+        <AskAIBar center />
 
         {/* preview cards */}
         <div data-instagram-previews className="relative mx-auto mt-16 grid max-w-5xl grid-cols-2 gap-4 md:grid-cols-4">
@@ -412,6 +414,7 @@ function Footer() {
               <ScoobieWordmark dotColor="var(--ink)" />
             </a>
             <p className="mt-3 text-sm text-muted-foreground">Your personal Instagram video editor, on demand.</p>
+            <AskAIFooter />
           </div>
           {[
             { h: "Product", l: ["Platform", "Editors", "Plans", "Reviews"] },

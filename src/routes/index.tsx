@@ -16,6 +16,7 @@ import { SiteNav } from "../components/SiteNav";
 import { BookingModal, openBookingModal } from "../components/BookingModal";
 import { organizationLd, serviceLd, faqLd, ldScripts } from "../lib/structured-data";
 import { FAQ_EXTRA } from "../lib/faq-extra";
+import { AskAIBar, AskAIFooter } from "../components/AskAI";
 import { ProjectModal, openProjectModal } from "../components/ProjectModal";
 import { QuizModal, openQuiz } from "../components/QuizModal";
 import { FinalCTA } from "../components/FinalCTA";
@@ -206,6 +207,7 @@ function Hero({ onOpenChooser }: { onOpenChooser: () => void }) {
             <CheckCircle2 aria-hidden className="h-4 w-4 text-hero-accent" />
           <span>50+ editors, screened and tested</span>
           </div>
+          <AskAIBar />
         </div>
 
         <div className="relative h-[560px] overflow-hidden lg:h-[640px]">
@@ -590,6 +592,7 @@ function Footer() {
                 <MessageCircle className="h-4 w-4" />
               </a>
             </div>
+            <AskAIFooter />
           </div>
 
           <div className="grid gap-8 sm:grid-cols-3 lg:col-span-7">
