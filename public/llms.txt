@@ -1,0 +1,51 @@
+# Scoobie
+
+> Scoobie is a video editing company where creators, brands, realtors and founders hire a personal video editor and content manager for Instagram and YouTube. The editor works exclusively on one brand, works in the client's timezone, and delivers content built for views, shares and retention. Scoobie does not provide white-label editing for agencies.
+
+## What Scoobie does
+
+- Each client gets a dedicated video editor and content manager (one person) who learns the brand's style and works only on that brand.
+- Editors are vetted through screening and testing. A quality assurance manager double-checks the work against Scoobie's standard processes.
+- Specialised high-retention formats: episodic series, serialized content, day-in-the-life and behind-the-scenes, social mini documentaries and storytelling, talk, game and interview shows, AI-generated content, and podcasting.
+- Content repurposing and distribution across platforms, depending on the plan.
+- Performance-focused editing: hooks, pacing, retention and storytelling.
+- Clients fully own the content Scoobie makes for them.
+
+## Who it is for
+
+Creators, personal brands, businesses, realtors, founders and CEOs who publish on Instagram and YouTube.
+
+## Ways to work with Scoobie
+
+- Quick Edit: $85 per video, 1 to 2 videos, delivered in 24 or 48 hours depending on complexity, 2 rounds of revisions. Paid at checkout, no monthly commitment.
+- Try Scoobie: monthly plan with a dedicated editor and content manager. 12 videos per month on Instagram and 4 long-form videos (up to 20 minutes) per month on YouTube. 48-hour standard turnaround. Price on request.
+- Scoobie Plus: everything in Try Scoobie, plus content repurposing and distribution, advanced creative work, AI-powered editing and content creation, thumbnail and cover design, longer long-form (up to 60 minutes), custom volume and a priority production queue. Price on request.
+- Start a Project: project-based editing for shows, series, talk shows and game shows, scoped and quoted per project.
+- Form a Partnership: for selected creators launching shows, podcasts, documentaries or episodic series. Partnership basis, terms apply.
+
+## Contract and payment
+
+- Try Scoobie and Scoobie Plus are a firm 3-month commitment, billed monthly. After the first 3 months the plan renews for another 3-month term unless cancelled before the term ends.
+- Payments by Visa, Mastercard or credit card, processed by Stripe. Monthly plans are charged upfront at the start of each billing period. If a payment fails, editing pauses until it goes through.
+- No refunds once work has started. A Quick Edit is refunded only if work has not started.
+- 2 revision rounds per video; additional revisions are accommodated when reasonable.
+
+## How it works
+
+- Editor matching usually takes 24 to 48 hours from the first message, followed by an intro conversation and a short alignment period.
+- Collaboration happens through Loom walkthroughs, written notes, timestamped feedback, a shared Trello board and WhatsApp, with files shared through Google Drive.
+
+## Key pages
+
+- [Home](https://hirescoobie.com/): overview, plans and FAQ
+- [Instagram video editing](https://hirescoobie.com/instagram): Scoobie for Instagram creators and brands
+- [YouTube video editing](https://hirescoobie.com/youtube): Scoobie for YouTube creators
+- [Terms of Service](https://hirescoobie.com/terms): contract, payment, refunds and ownership
+- [Blog](https://hirescoobie.com/blog): playbooks on hiring editors and scaling video
+- [Sitemap](https://hirescoobie.com/sitemap.xml)
+
+## Contact
+
+- Email: hello@hirescoobie.com
+- Instagram: https://www.instagram.com/scoobieofficial_/
+- LinkedIn: https://www.linkedin.com/company/scoobieofficial/
