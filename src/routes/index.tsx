@@ -14,6 +14,7 @@ import { ScoobieIcon, ScoobieWordmark } from "../components/Logo";
 import { SiteNav } from "../components/SiteNav";
 
 import { BookingModal, openBookingModal } from "../components/BookingModal";
+import { organizationLd, serviceLd, faqLd, ldScripts } from "../lib/structured-data";
 import { FAQ_EXTRA } from "../lib/faq-extra";
 import { ProjectModal, openProjectModal } from "../components/ProjectModal";
 import { QuizModal, openQuiz } from "../components/QuizModal";
@@ -36,6 +37,7 @@ import workspacePerform from "../assets/workspace-simple-perform.jpg";
 
 export const Route = createFileRoute("/")({
   head: () => ({
+    scripts: ldScripts(organizationLd, serviceLd("Instagram and YouTube", "/"), faqLd),
     meta: [
       { title: "Scoobie — Hire your personal video editor" },
       { name: "description", content: "Top 1% talent who understands your brand, works in your timezone, and delivers scroll-stopping content every time." },

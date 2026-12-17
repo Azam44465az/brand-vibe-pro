@@ -11,6 +11,7 @@ import { ContentRepurposing } from "../components/ContentRepurposing";
 import { ScoobieIcon, ScoobieWordmark } from "../components/Logo";
 import { SiteNav } from "../components/SiteNav";
 import { BookingModal, openBookingModal } from "../components/BookingModal";
+import { organizationLd, serviceLd, faqLd, ldScripts } from "../lib/structured-data";
 import { FAQ_EXTRA } from "../lib/faq-extra";
 import { ProjectModal, openProjectModal } from "../components/ProjectModal";
 import { FinalCTA } from "../components/FinalCTA";
@@ -42,6 +43,7 @@ const YOUTUBE_QUIZ_CONFIG: PlatformQuizConfig = {
 
 export const Route = createFileRoute("/youtube")({
   head: () => ({
+    scripts: ldScripts(serviceLd("YouTube", "/youtube"), faqLd),
     meta: [
       { title: "Scoobie — Hire your personal video editor for YouTube content" },
       { name: "description", content: "Top 1% talent who understands your brand, works in your timezone, and delivers scroll-stopping content every time." },
