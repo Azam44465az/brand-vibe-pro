@@ -421,7 +421,7 @@ function Footer() {
             <div key={col.h}>
               <div className="font-display text-sm font-bold uppercase tracking-wider text-ink">{col.h}</div>
               <ul className="mt-4 space-y-2 text-sm text-muted-foreground">
-                {col.l.map(x => <li key={x}>{x === "Terms" ? <Link to="/terms" className="hover:text-ink">{x}</Link> : <a href="#" className="hover:text-ink">{x}</a>}</li>)}
+                {col.l.map(x => <li key={x}>{x === "Terms" ? <Link to="/terms" className="hover:text-ink">{x}</Link> : x === "About" ? <Link to="/about" className="hover:text-ink">{x}</Link> : <a href="#" className="hover:text-ink">{x}</a>}</li>)}
               </ul>
             </div>
           ))}

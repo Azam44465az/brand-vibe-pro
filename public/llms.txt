@@ -40,6 +40,7 @@ Creators, personal brands, businesses, realtors, founders and CEOs who publish o
 - [Home](https://hirescoobie.com/): overview, plans and FAQ
 - [Instagram video editing](https://hirescoobie.com/instagram): Scoobie for Instagram creators and brands
 - [YouTube video editing](https://hirescoobie.com/youtube): Scoobie for YouTube creators
+- [About Scoobie](https://hirescoobie.com/about): who we are, what makes us different and how it works
 - [Terms of Service](https://hirescoobie.com/terms): contract, payment, refunds and ownership
 - [Blog](https://hirescoobie.com/blog): playbooks on hiring editors and scaling video
 - [Sitemap](https://hirescoobie.com/sitemap.xml)

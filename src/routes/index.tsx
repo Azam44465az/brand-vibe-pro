@@ -606,6 +606,7 @@ function Footer() {
             <div>
               <h4 className="font-display text-sm font-extrabold uppercase tracking-wider text-ink">Company</h4>
               <ul className="mt-5 space-y-3 text-sm text-muted-foreground">
+                <li><Link to="/about" className="hover:text-ink">About</Link></li>
                 <li><a href="#who" className="hover:text-ink">Who it's for</a></li>
                 <li><a href="#how" className="hover:text-ink">How it works</a></li>
                 <li><a href="#pricing" className="hover:text-ink">Pricing</a></li>
