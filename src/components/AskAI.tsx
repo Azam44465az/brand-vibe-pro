@@ -1,4 +1,3 @@
-import { Sparkles } from "lucide-react";
 import chatgptLogo from "../assets/ai/chatgpt.png";
 import claudeLogo from "../assets/ai/claude.png";
 import perplexityLogo from "../assets/ai/perplexity.png";
@@ -52,18 +51,15 @@ export function AskAIFooter() {
   );
 }
 
-/** Compact bar for the hero: label plus round assistant buttons. */
+/** Compact bar for the hero: label plus round assistant buttons. Stacks on phones, one row from sm up. */
 export function AskAIBar({ center = false }: { center?: boolean }) {
   return (
     <div
-      className={`mt-5 inline-flex flex-wrap items-center gap-x-3 gap-y-2 rounded-full border border-ink/10 bg-white/70 py-1.5 pl-4 pr-2 backdrop-blur ${
-        center ? "mx-auto" : ""
+      className={`mt-6 flex w-fit max-w-full flex-col gap-2.5 rounded-2xl border border-ink/10 bg-white/70 px-4 py-3 backdrop-blur sm:flex-row sm:items-center sm:gap-3 sm:rounded-full sm:py-1.5 sm:pr-2 ${
+        center ? "mx-auto items-center sm:items-center" : "items-start"
       }`}
     >
-      <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-ink">
-        <Sparkles aria-hidden className="h-3.5 w-3.5 text-primary-brand" />
-        Ask AI about Scoobie
-      </span>
+      <span className="text-sm font-semibold text-ink">Ask AI about Scoobie</span>
       <Buttons />
     </div>
   );
