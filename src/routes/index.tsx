@@ -21,6 +21,8 @@ import { ProjectModal, openProjectModal } from "../components/ProjectModal";
 import { QuizModal, openQuiz } from "../components/QuizModal";
 import { FinalCTA } from "../components/FinalCTA";
 import { Button } from "../components/ui/button";
+import instagramLogo from "../assets/brand/instagram.png";
+import youtubeLogo from "../assets/brand/youtube.png";
 import masonryFilming from "../assets/minimal-creator-phone.jpg";
 import masonryVlogging from "../assets/minimal-creator-sky.jpg";
 import masonryRecording from "../assets/minimal-creator-laptop.jpg";
@@ -61,8 +63,8 @@ function ChooserModal({ open, onClose }: { open: boolean; onClose: () => void })
     {
       label: "Instagram",
       tag: "Reels • Stories • Carousels",
-      desc: "Scroll-stopping reels and stories, shipped in your timezone.",
-      icon: <Instagram className="h-7 w-7" />,
+      desc: "Reels and stories built to be watched, shared and saved.",
+      icon: <img src={instagramLogo} alt="" className="h-7 w-7 object-contain" />,
       cardBg: "bg-brand-pink",
       textColor: "text-ink",
       onClick: () => navigate({ to: "/instagram" }),
@@ -70,16 +72,16 @@ function ChooserModal({ open, onClose }: { open: boolean; onClose: () => void })
     {
       label: "YouTube",
       tag: "Long-form • Shorts • Thumbnails",
-      desc: "Retention-optimized cuts, clean thumbnails, weekly uploads.",
-      icon: <Youtube className="h-7 w-7" />,
+      desc: "Cuts built for watch time, with thumbnails and weekly uploads.",
+      icon: <img src={youtubeLogo} alt="" className="h-7 w-7 object-contain" />,
       cardBg: "bg-berry-glow",
       textColor: "text-ink",
       onClick: () => navigate({ to: "/youtube" }),
     },
     {
       label: "Something else",
-      tag: "TikTok • LinkedIn • Podcasts",
-      desc: "Editing help for any other platform you create on.",
+      tag: "Any other platform",
+      desc: "TikTok, LinkedIn, podcasts and more.",
       icon: <MoreHorizontal className="h-7 w-7" />,
       cardBg: "bg-brand-yellow",
       textColor: "text-ink",
@@ -90,7 +92,7 @@ function ChooserModal({ open, onClose }: { open: boolean; onClose: () => void })
   return (
     <div className="fixed inset-0 z-[100] flex items-end justify-center sm:items-center sm:p-4 animate-in fade-in duration-200">
       <div className="absolute inset-0 bg-ink/70 backdrop-blur-sm" onClick={onClose} />
-      <div className="relative w-full max-w-5xl max-h-[95vh] sm:max-h-[92vh] overflow-y-auto rounded-t-[1.75rem] sm:rounded-[2.5rem] border-2 border-ink/10 bg-white p-5 pt-14 shadow-2xl sm:p-6 sm:pt-6 md:p-10">
+      <div className="relative w-full max-w-5xl max-h-[95vh] sm:max-h-[92vh] overflow-y-auto rounded-t-[1.75rem] sm:rounded-[2.5rem] border-2 border-ink/10 bg-white p-4 pt-12 shadow-2xl sm:p-6 sm:pt-6 md:p-10">
         <button
           onClick={onClose}
           aria-label="Close"
@@ -99,42 +101,36 @@ function ChooserModal({ open, onClose }: { open: boolean; onClose: () => void })
           <X className="h-4 w-4" />
         </button>
         <div className="text-center">
-          <span className="inline-flex items-center gap-2 rounded-full border border-border bg-white px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-ink shadow-sm">
-            <Sparkles className="h-3 w-3 text-brand-purple" />
-            Get started
-          </span>
-          <h2 className="font-display mt-4 text-balance text-2xl font-extrabold text-ink sm:text-3xl md:text-5xl">
-            What are you hiring an <span className="relative inline-block"><span aria-hidden className="absolute inset-x-[-0.15em] top-[0.15em] bottom-[-0.05em] bg-brand-yellow rounded-sm" /><span className="relative">editor</span></span> for?
+          <h2 className="font-display text-balance text-2xl font-extrabold text-ink sm:text-3xl md:text-5xl">
+            Which platform do you <span className="relative inline-block"><span aria-hidden className="absolute inset-x-[-0.15em] top-[0.15em] bottom-[-0.05em] bg-brand-yellow rounded-sm" /><span className="relative">create</span></span> on?
           </h2>
-          <p className="mx-auto mt-3 max-w-xl text-sm text-muted-foreground sm:text-base">
-            Pick your primary platform and we'll match you with a dedicated editor in 24 hours.
+          <p className="mx-auto mt-2 max-w-xl text-sm text-muted-foreground sm:mt-3 sm:text-base">
+            We'll match you with a dedicated editor in 24 to 48 hours.
           </p>
         </div>
-        <div className="mt-6 grid gap-3 sm:mt-8 sm:gap-4 md:grid-cols-3">
+        <div className="mt-5 grid gap-2.5 sm:mt-8 sm:gap-4 md:grid-cols-3">
           {options.map((o) => (
             <button
               key={o.label}
               onClick={o.onClick}
-              className={`${o.cardBg} ${o.textColor} group relative overflow-hidden rounded-2xl border-2 border-ink/10 p-5 text-left shadow-[0_6px_0_0_rgba(20,20,60,0.15)] transition-all hover:-translate-y-1 sm:rounded-[1.75rem] sm:p-6 sm:shadow-[0_8px_0_0_rgba(20,20,60,0.15)]`}
+              className={`${o.cardBg} ${o.textColor} group relative overflow-hidden rounded-2xl border-2 border-ink/10 p-3.5 text-left shadow-[0_4px_0_0_rgba(20,20,60,0.15)] transition-all hover:-translate-y-1 sm:rounded-[1.75rem] sm:p-6 sm:shadow-[0_8px_0_0_rgba(20,20,60,0.15)]`}
             >
-              <div className="flex items-center gap-4 md:block">
+              <div className="flex items-center gap-3.5 md:block">
                 <div className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-white text-ink shadow-sm sm:h-12 sm:w-12">
                   {o.icon}
                 </div>
-                <div className="md:mt-6">
+                <div className="min-w-0 flex-1 md:mt-6">
                   <div className="text-[10px] font-bold uppercase tracking-wider opacity-70 sm:text-[11px]">{o.tag}</div>
                   <div className="font-display mt-0.5 text-xl font-extrabold sm:text-2xl md:mt-1">{o.label}</div>
                 </div>
+                <ArrowRight aria-hidden className="h-5 w-5 shrink-0 md:hidden" />
               </div>
-              <p className={`mt-3 text-sm md:mt-2 ${o.textColor === "text-white" ? "text-white/80" : "text-ink/70"}`}>{o.desc}</p>
-              <div className="mt-4 inline-flex items-center gap-2 text-sm font-semibold sm:mt-5">
+              <p className={`mt-2 hidden text-sm md:block ${o.textColor === "text-white" ? "text-white/80" : "text-ink/70"}`}>{o.desc}</p>
+              <div className="mt-5 hidden items-center gap-2 text-sm font-semibold md:inline-flex">
                 Continue <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
               </div>
             </button>
           ))}
-        </div>
-        <div className="mt-5 text-center text-xs text-muted-foreground sm:mt-6">
-          Not sure? Pick <button onClick={onClose} className="font-semibold underline hover:text-ink">Something else</button> to explore all platforms.
         </div>
       </div>
     </div>
