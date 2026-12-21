@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import {
   Instagram, Youtube, Linkedin, Mic, Sparkles, ArrowRight,
   CheckCircle2, MessageCircle, X, MoreHorizontal, ChevronDown,
-  Rocket, Building2, Home, GraduationCap, ShoppingBag,
+  Rocket, Home, Scale, Landmark, Stethoscope,
   Film, Scissors, Image as ImageIcon, Zap,
 } from "lucide-react";
 import { Carousel } from "../components/Carousel";
@@ -326,9 +326,9 @@ function WhoFor() {
     { i: <Rocket className="h-6 w-6" />, t: "Founders", d: "Build a personal brand without lifting a finger.", c: "bg-soft-blue" },
     { i: <Sparkles className="h-6 w-6" />, t: "Creators", d: "Ship 3x more content and stay consistent.", c: "bg-soft-pink" },
     { i: <Home className="h-6 w-6" />, t: "Realtors", d: "Tour videos and listings that actually convert.", c: "bg-soft-yellow" },
-    { i: <ShoppingBag className="h-6 w-6" />, t: "DTC brands", d: "Product content at the speed of social.", c: "bg-soft-green" },
-    { i: <GraduationCap className="h-6 w-6" />, t: "Coaches", d: "Tip-of-the-day clips and storytelling videos.", c: "bg-soft-purple" },
-    { i: <Building2 className="h-6 w-6" />, t: "Agencies", d: "White-label editing capacity on tap.", c: "bg-cream" },
+    { i: <Scale className="h-6 w-6" />, t: "Lawyers", d: "Educational videos that build trust before the first call.", c: "bg-soft-green" },
+    { i: <Landmark className="h-6 w-6" />, t: "Financial advisors", d: "Explain money topics simply and show up consistently.", c: "bg-soft-purple" },
+    { i: <Stethoscope className="h-6 w-6" />, t: "Doctors", d: "Patient education clips that build your authority.", c: "bg-cream" },
   ];
   return (
     <section id="who" className="py-24">
