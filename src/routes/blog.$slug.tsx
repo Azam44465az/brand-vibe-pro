@@ -26,7 +26,7 @@ export const Route = createFileRoute("/blog/$slug")({
     const p = loaderData.post;
     return {
       meta: [
-        { title: `${p.title} — Scoobie Blog` },
+        { title: p.seoTitle ?? `${p.title} — Scoobie Blog` },
         { name: "description", content: p.excerpt },
         { property: "og:title", content: p.title },
         { property: "og:description", content: p.excerpt },

@@ -9,10 +9,10 @@ import { ScoobieIcon, ScoobieWordmark } from "@/components/Logo";
 export const Route = createFileRoute("/blog/")({
   head: () => ({
     meta: [
-      { title: "Scoobie — Playbooks for editors, creators & brands" },
-      { name: "description", content: "Field notes from our editor network — how to brief, hire and scale video for Instagram, YouTube and everywhere else you post." },
-      { property: "og:title", content: "Scoobie — Playbooks for editors, creators & brands" },
-      { property: "og:description", content: "Field notes from our editor network — how to brief, hire and scale video for Instagram, YouTube and everywhere else you post." },
+      { title: "Scoobie Blog | Video Editing Playbooks for Creators" },
+      { name: "description", content: "Practical guides on briefing editors, hiring for Instagram Reels, YouTube retention editing and choosing between in-house, freelance and service." },
+      { property: "og:title", content: "Scoobie Blog | Video Editing Playbooks for Creators" },
+      { property: "og:description", content: "Practical guides on briefing editors, hiring for Instagram Reels, YouTube retention editing and choosing between in-house, freelance and service." },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "https://hirescoobie.com/blog" },
       { name: "twitter:card", content: "summary_large_image" },

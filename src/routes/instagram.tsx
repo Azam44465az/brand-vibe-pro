@@ -50,10 +50,10 @@ export const Route = createFileRoute("/instagram")({
   head: () => ({
     scripts: ldScripts(serviceLd("Instagram", "/instagram"), faqLd),
     meta: [
-      { title: "Scoobie — Hire your personal video editor for Instagram content" },
-      { name: "description", content: "Top 1% talent who understands your brand, works in your timezone, and delivers scroll-stopping content every time." },
-      { property: "og:title", content: "Scoobie — Hire your personal video editor for Instagram content" },
-      { property: "og:description", content: "Top 1% talent who understands your brand, works in your timezone, and delivers scroll-stopping content every time." },
+      { title: "Instagram Video Editor for Hire | Scoobie" },
+      { name: "description", content: "A dedicated Instagram video editor for Reels, carousels and series. Matched in 24-48 hours, 2 revision rounds per video, Quick Edit from $85." },
+      { property: "og:title", content: "Instagram Video Editor for Hire | Scoobie" },
+      { property: "og:description", content: "A dedicated Instagram video editor for Reels, carousels and series. Matched in 24-48 hours, 2 revision rounds per video, Quick Edit from $85." },
       { property: "og:url", content: "https://hirescoobie.com/instagram" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -121,7 +121,7 @@ function Hero() {
             { image: creatorTablet, alt: "Creator planning content on her tablet against a minimal blue background", t: "Carousels", i: <Sparkles className="h-6 w-6" /> },
           ].map((p, i) => (
             <div key={p.t} className={`relative aspect-[9/12] overflow-hidden rounded-3xl bg-secondary text-primary-foreground shadow-[0_8px_0_0_var(--border)] transition-transform motion-safe:hover:rotate-0 ${i % 2 ? "rotate-3" : "-rotate-3"}`}>
-              <img src={p.image} alt={p.alt} width={768} height={1024} className="absolute inset-0 h-full w-full object-cover" />
+              <img src={p.image} alt={p.alt} width={768} height={1024} {...(i === 0 ? { fetchPriority: "high" as const } : { loading: "lazy" as const })} className="absolute inset-0 h-full w-full object-cover" />
               <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-ink/85 via-transparent to-transparent" />
               <div className="relative flex h-full flex-col justify-between p-4 sm:p-5">
                 <div className="grid h-10 w-10 place-items-center rounded-xl bg-surface text-ink">{p.i}</div>
