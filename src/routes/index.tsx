@@ -45,10 +45,10 @@ export const Route = createFileRoute("/")({
   head: () => ({
     scripts: ldScripts(organizationLd, serviceLd("Instagram and YouTube", "/"), faqLd),
     meta: [
-      { title: "Scoobie — Hire your personal video editor" },
-      { name: "description", content: "Top 1% talent who understands your brand, works in your timezone, and delivers scroll-stopping content every time." },
-      { property: "og:title", content: "Scoobie — Hire your personal video editor" },
-      { property: "og:description", content: "Top 1% talent who understands your brand, works in your timezone, and delivers scroll-stopping content every time." },
+      { title: "Scoobie | Personal Video Editor for Instagram & YouTube" },
+      { name: "description", content: "Hire a dedicated video editor and content manager for Instagram and YouTube. 48-hour turnaround, one-off Quick Edit at $85 per video, 3-month plans." },
+      { property: "og:title", content: "Scoobie | Personal Video Editor for Instagram & YouTube" },
+      { property: "og:description", content: "Hire a dedicated video editor and content manager for Instagram and YouTube. 48-hour turnaround, one-off Quick Edit at $85 per video, 3-month plans." },
       { property: "og:url", content: "https://hirescoobie.com/" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -211,7 +211,7 @@ function Hero({ onOpenChooser }: { onOpenChooser: () => void }) {
 
         <div className="relative h-[560px] overflow-hidden lg:h-[640px]">
           <div className="grid h-full grid-cols-3 gap-3 [-webkit-mask-image:linear-gradient(to_bottom,transparent,black_14%,black_86%,transparent)] [mask-image:linear-gradient(to_bottom,transparent,black_14%,black_86%,transparent)]">
-            <MasonryColumn items={[
+            <MasonryColumn priority items={[
               { img: masonryFilming, h: "h-[280px]", label: "Filming your first take" },
               { img: masonryReview, h: "h-[360px]", label: "Reviewed together" },
             ]} />
@@ -231,12 +231,12 @@ function Hero({ onOpenChooser }: { onOpenChooser: () => void }) {
 }
 
 
-function MasonryColumn({ items, offset }: { items: { img: string; h: string; label: string }[]; offset?: boolean }) {
+function MasonryColumn({ items, offset, priority }: { items: { img: string; h: string; label: string }[]; offset?: boolean; priority?: boolean }) {
   return (
     <div className={`flex flex-col gap-3 ${offset ? "mt-10" : ""}`}>
       {items.map((item, i) => (
         <div key={i} className={`group relative overflow-hidden rounded-2xl ${item.h} bg-hero-card`}>
-          <img src={item.img} alt={item.label} width={768} height={1024} className="h-full w-full object-cover" />
+          <img src={item.img} alt={item.label} width={768} height={1024} {...(priority && i === 0 ? { fetchPriority: "high" as const } : { loading: "lazy" as const })} className="h-full w-full object-cover" />
         </div>
       ))}
     </div>
@@ -646,12 +646,9 @@ function Footer() {
 }
 
 function HomePage() {
+  // The chooser opens only from CTAs: an auto-opening overlay hid the hero on load
+  // (Google treats it as an intrusive interstitial on mobile).
   const [chooserOpen, setChooserOpen] = useState(false);
-
-  useEffect(() => {
-    const t = setTimeout(() => setChooserOpen(true), 350);
-    return () => clearTimeout(t);
-  }, []);
 
   useEffect(() => {
     if (!chooserOpen) return;

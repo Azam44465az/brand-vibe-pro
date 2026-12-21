@@ -46,10 +46,10 @@ export const Route = createFileRoute("/youtube")({
   head: () => ({
     scripts: ldScripts(serviceLd("YouTube", "/youtube"), faqLd),
     meta: [
-      { title: "Scoobie — Hire your personal video editor for YouTube content" },
-      { name: "description", content: "Top 1% talent who understands your brand, works in your timezone, and delivers scroll-stopping content every time." },
-      { property: "og:title", content: "Scoobie — Hire your personal video editor for YouTube content" },
-      { property: "og:description", content: "Top 1% talent who understands your brand, works in your timezone, and delivers scroll-stopping content every time." },
+      { title: "YouTube Video Editor for Hire | Scoobie" },
+      { name: "description", content: "A dedicated YouTube editor for long-form, shows and podcasts. Retention-focused edits, 48-hour standard turnaround, 2 revision rounds per video." },
+      { property: "og:title", content: "YouTube Video Editor for Hire | Scoobie" },
+      { property: "og:description", content: "A dedicated YouTube editor for long-form, shows and podcasts. Retention-focused edits, 48-hour standard turnaround, 2 revision rounds per video." },
       { property: "og:url", content: "https://hirescoobie.com/youtube" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -414,7 +414,7 @@ function Footer() {
             <ul className="mt-4 space-y-2 text-sm text-muted-foreground">
               <li><Link to="/instagram" className="hover:text-ink">Instagram</Link></li>
               <li><Link to="/youtube" className="hover:text-ink">YouTube</Link></li>
-              <li><Link to="/other" className="hover:text-ink">Other platforms</Link></li>
+              <li><Link to="/" className="hover:text-ink">Other platforms</Link></li>
             </ul>
           </div>
           {[

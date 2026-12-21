@@ -1,6 +1,8 @@
 export type BlogPost = {
   slug: string;
   title: string;
+  /** Shorter title for search results (<= 60 chars); falls back to title. */
+  seoTitle?: string;
   excerpt: string;
   category: string;
   author: string;
@@ -16,6 +18,7 @@ export type BlogPost = {
 export const POSTS: BlogPost[] = [
   {
     slug: "hire-video-editor-instagram-reels",
+    seoTitle: "How to Hire an Instagram Reels Editor | Scoobie Blog",
     title: "How to hire a video editor for Instagram Reels (without wasting 6 weeks)",
     excerpt:
       "A founder-tested playbook for finding, testing and onboarding a personal Reels editor in 7 days — hooks, retention edits, brand fit and pricing benchmarks.",
@@ -52,6 +55,7 @@ export const POSTS: BlogPost[] = [
   },
   {
     slug: "youtube-retention-editing-2026",
+    seoTitle: "YouTube Retention Editing Guide 2026 | Scoobie Blog",
     title: "The retention-first YouTube edit: a 2026 field guide",
     excerpt:
       "What actually moves YouTube AVD in 2026 — B-roll density, pattern interrupts, chapter pacing and the pre-title 8 seconds that decide everything.",
@@ -86,6 +90,7 @@ export const POSTS: BlogPost[] = [
   },
   {
     slug: "editor-brief-template",
+    seoTitle: "1-Page Editor Brief Template | Scoobie Blog",
     title: "The 1-page editor brief that saves 4 hours per video",
     excerpt:
       "A copy-paste creative brief template that gives your editor everything they need — footage links, references, hooks, and non-negotiables — in one scroll.",
@@ -118,6 +123,7 @@ export const POSTS: BlogPost[] = [
   },
   {
     slug: "in-house-vs-freelance-vs-service",
+    seoTitle: "In-House vs Freelance vs Editing Service | Scoobie Blog",
     title: "In-house editor vs freelancer vs editing-as-a-service: an honest comparison",
     excerpt:
       "Real numbers on cost, quality, ramp-up time and risk across the three most common ways brands staff video editing in 2026.",
