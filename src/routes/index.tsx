@@ -1,7 +1,7 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import {
-  Instagram, Youtube, Music2, Linkedin, Mic, Twitch, Sparkles, ArrowRight,
+  Instagram, Youtube, Linkedin, Mic, Sparkles, ArrowRight,
   CheckCircle2, MessageCircle, X, MoreHorizontal, ChevronDown,
   Rocket, Building2, Home, GraduationCap, ShoppingBag,
   Film, Scissors, Image as ImageIcon, Zap,
@@ -23,6 +23,9 @@ import { FinalCTA } from "../components/FinalCTA";
 import { Button } from "../components/ui/button";
 import instagramLogo from "../assets/brand/instagram.png";
 import youtubeLogo from "../assets/brand/youtube.png";
+import tiktokLogo from "../assets/brand/tiktok.png";
+import linkedinLogo from "../assets/brand/linkedin.png";
+import twitchLogo from "../assets/brand/twitch.png";
 import masonryFilming from "../assets/minimal-creator-phone.jpg";
 import masonryVlogging from "../assets/minimal-creator-sky.jpg";
 import masonryRecording from "../assets/minimal-creator-laptop.jpg";
@@ -245,12 +248,12 @@ function MasonryColumn({ items, offset }: { items: { img: string; h: string; lab
 
 function Platforms({ onOpenChooser }: { onOpenChooser: () => void }) {
   const platforms = [
-    { i: <Instagram className="h-7 w-7" />, t: "Instagram", d: "Reels, stories, carousels.", chip: "bg-brand-pink text-ink", to: "/instagram" as const, cta: "Instagram page" },
-    { i: <Youtube className="h-7 w-7" />, t: "YouTube", d: "Long-form, Shorts, thumbnails.", chip: "bg-primary-brand text-white", to: "/youtube" as const, cta: "YouTube page" },
-    { i: <Music2 className="h-7 w-7" />, t: "TikTok", d: "Short-form, trend-ready cuts.", chip: "bg-ink text-white" },
-    { i: <Linkedin className="h-7 w-7" />, t: "LinkedIn", d: "Founder videos and talking-head clips.", chip: "bg-brand-blue text-white" },
+    { logo: instagramLogo, t: "Instagram", d: "Reels, stories, carousels.", to: "/instagram" as const, cta: "Instagram page" },
+    { logo: youtubeLogo, t: "YouTube", d: "Long-form, Shorts, thumbnails.", to: "/youtube" as const, cta: "YouTube page" },
+    { logo: tiktokLogo, t: "TikTok", d: "Short-form, trend-ready cuts." },
+    { logo: linkedinLogo, t: "LinkedIn", d: "Founder videos and talking-head clips." },
     { i: <Mic className="h-7 w-7" />, t: "Podcasts", d: "Full-episode edits and viral clip Shorts.", chip: "bg-brand-purple text-white" },
-    { i: <Twitch className="h-7 w-7" />, t: "Twitch & VODs", d: "Highlight reels and stream recaps.", chip: "bg-brand-green text-ink" },
+    { logo: twitchLogo, t: "Twitch & VODs", d: "Highlight reels and stream recaps." },
   ];
 
   return (
@@ -269,9 +272,13 @@ function Platforms({ onOpenChooser }: { onOpenChooser: () => void }) {
           {platforms.map((p) => {
             const inner = (
               <>
-                <div className={`${p.chip} grid h-14 w-14 place-items-center rounded-2xl shadow-sm`}>
-                  {p.i}
-                </div>
+                {p.logo ? (
+                  <img src={p.logo} alt={`${p.t} logo`} width={56} height={56} loading="lazy" className="h-14 w-14 object-contain" />
+                ) : (
+                  <div className={`${p.chip} grid h-14 w-14 place-items-center rounded-2xl shadow-sm`}>
+                    {p.i}
+                  </div>
+                )}
                 <div className="mt-6">
                   <div className="font-display text-2xl font-extrabold text-ink">{p.t}</div>
                   <p className="mt-2 text-sm text-ink/70">{p.d}</p>
